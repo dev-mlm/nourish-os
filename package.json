@@ -1,0 +1,21 @@
+{
+  "name": "grocery-brain",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "brain": "tsx src/run-brain.ts",
+    "sync-prefs": "tsx src/sync-preferences.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "openai": "^7.77.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.9.3"
+  }
+}
