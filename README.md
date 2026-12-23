@@ -1,6 +1,6 @@
 # Grocery Brain for nourish-os
 
-Grocery Brain turns meal plans into shopping carts for Muse. OpenAI extracts ingredients, combines quantities and matches aliases. TypeScript applies saved brand, dietary and vendor preferences and separates regular items from specialty items. Muse can read the resulting cart from Git or receive it over HTTPS.
+Grocery Brain turns meal plans into shopping carts for Muse. OpenAI extracts ingredients, combines quantities and matches aliases. TypeScript applies saved brand, dietary and vendor preferences and separates regular items from specialty items. Muse reads the resulting cart from Git on a schedule and builds the store cart from it.
 
 ## Repository structure
 
@@ -42,7 +42,7 @@ Preserve the tracked `data/preferences.json` and `data/output/latest_cart.json` 
 
 ### Run locally
 
-These commands update local data files. Use a disposable checkout for experiments. Neither command commits or delivers a cart.
+These commands update local data files. Use a disposable checkout for experiments. Neither command commits a cart.
 
 1. Create the two example meal plans below or substitute your own existing paths. Export `OPENAI_API_KEY` in the shell. The processor sends the plans and a preference glossary to OpenAI and may incur charges. Separate paths in `MEAL_PLAN_FILES` with newlines.
 
@@ -65,10 +65,8 @@ Configure repository secrets under **Settings → Secrets and variables → Acti
 | Secret | Use |
 | --- | --- |
 | `OPENAI_API_KEY` | Required for meal plan processing. |
-| `MUSE_WEBHOOK_URL` | Optional HTTPS endpoint for cart delivery. Omit it to skip delivery. |
-| `MUSE_WEBHOOK_SECRET` | Required when a URL is configured. Muse must accept this token via `Authorization: Bearer <token>`. |
 
-Confirm Bearer authentication with the receiver before enabling delivery. Use a separate GitHub credential for dispatches from Muse.
+Muse has no webhook endpoint, so there is no push delivery: the committed cart in Git is the handoff, and Muse reads it on its scheduled check. Use a separate GitHub credential for dispatches from Muse.
 
 ## Process Meal Plan
 
@@ -76,13 +74,13 @@ Push a meal plan such as `data/meal-plans/week.md` to a branch. [Process Meal Pl
 
 To process one existing plan, go to **Actions → Process Meal Plan → Run workflow**, select a branch, enter the required `meal_plan` string (for example, `data/meal-plans/week.md`) and run the workflow.
 
-The job processes selected files together from the latest target branch. An empty selection skips generation, commit and delivery. For a new cart, the job checks its ID and matching history snapshot, then commits the following files to the triggering branch:
+The job processes selected files together from the latest target branch. An empty selection skips generation and commit. For a new cart, the job checks its ID and matching history snapshot, then commits the following files to the triggering branch:
 
 - `data/output/latest_cart.json` with the cart ID, generation time, source files and item lists.
 - `data/output/history/YYYY-MM-DD_<first eight characters of cartId>.json` with the same contents.
 - `data/preferences.json` if the processor learned new preferences.
 
-After a successful push, the job optionally sends the published JSON to Muse. A delivery failure leaves the Git commit intact. Check the cart ID against Muse's records before retrying. Muse can retrieve the saved cart from Git without generating another one.
+After a successful push, the published cart waits in Git until Muse's next scheduled check reads it and builds the store cart. Check the cart ID against Muse's records before retrying. Muse can retrieve the saved cart from Git without generating another one.
 
 ## Update Brain Preferences
 
