@@ -24,8 +24,6 @@
 
 ### 🔧 Housekeeping
 
-- [ ] **Clean up test branches** — delete `dry-run-2026-12-23`, `muse-access-test-2026-12-23`, `fix/workflow-structure`, and `remove-webhook-delivery` once nothing references them.
-- [ ] **Remove unused secrets** — delete `MUSE_WEBHOOK_URL` / `MUSE_WEBHOOK_SECRET` from repo secrets if they were ever created; nothing reads them anymore.
 - [ ] **Failure alerting** — decide how a failed Actions run (bad plan, OpenAI error, push race) surfaces instead of silently producing no cart.
 - [ ] **Watch OpenAI cost** — the processor calls `gpt-4o` per run and retries can reprocess; confirm the per-run cost is acceptable at weekly cadence.
 
