@@ -1,0 +1,30 @@
+name: Update Brain Preferences
+
+on:
+  repository_dispatch:
+    types: [muse-preference-update]
+
+permissions:
+  contents: write
+
+jobs:
+  update-db:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/heads/${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Apply and publish preference updates
+        env:
+          TARGET_BRANCH: ${{ github.event.repository.default_branch }}
+          PREFERENCE_UPDATES: ${{ toJson(github.event.client_payload.updates) }}
+        run: node scripts/preferences-job.mjs

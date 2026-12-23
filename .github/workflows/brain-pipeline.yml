@@ -1,0 +1,44 @@
+name: Process Meal Plan
+
+on:
+  push:
+    branches: ['**']
+    paths: ['data/meal-plans/**']
+  workflow_dispatch:
+    inputs:
+      meal_plan:
+        description: Existing repository-relative file under data/meal-plans/
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  generate-grocery-list:
+    if: github.ref_type == 'branch' && !github.event.deleted
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Generate and publish cart
+        id: cart
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: node scripts/brain-job.mjs
+
+      - name: Deliver published cart to Muse
+        if: steps.cart.outputs.published == 'true'
+        env:
+          MUSE_WEBHOOK_URL: ${{ secrets.MUSE_WEBHOOK_URL }}
+          MUSE_WEBHOOK_SECRET: ${{ secrets.MUSE_WEBHOOK_SECRET }}
+        run: node scripts/send-cart.mjs

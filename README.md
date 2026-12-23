@@ -1,230 +1,100 @@
-# Grocery Brain: Automated Meal-to-Cart Pipeline
+# Grocery Brain for nourish-os
 
-An automated, Git-backed grocery normalization and routing engine. **Grocery Brain** turns raw meal plan files into structured, preference-aware shopping payloads for **Muse** (the edge price-optimization and cart-execution device).
+Grocery Brain turns meal plans into shopping carts for Muse. OpenAI extracts ingredients, combines quantities and matches aliases. TypeScript applies saved brand, dietary and vendor preferences and separates regular items from specialty items. Muse can read the resulting cart from Git or receive it over HTTPS.
 
-The system uses a **Two-Stage Hybrid Architecture**:
-1. **AI Semantic Extraction (OpenAI Structured Outputs):** Categorizes ingredients, deduplicates items across recipes, normalizes retail units, and links synonyms against a compact canonical glossary.
-2. **Deterministic Preference Merging (TypeScript):** Enforces saved brand mandates, dietary tags, blacklisted substitutes, and store/vendor routing rules from `data/preferences.json` without LLM hallucination risk.
-
----
-
-## System Architecture
+## Repository structure
 
 ```text
-[Push Meal Plan to data/meal-plans/]
-                 │
-                 ▼
-┌──────────────────────────────────────────────────────────┐
-│ GitHub Actions: Brain Pipeline (brain-pipeline.yml)      │
-│  1. Load compact glossary (id + name + aliases)          │
-│  2. OpenAI Structured Output -> Normalize, Dedupe, Link  │
-│  3. TypeScript Merger -> Apply preferences.json rules    │
-│  4. Split Output -> normalItems[] vs specialtyItems[]    │
-│  5. Atomic Git Pull --rebase & Commit latest_cart.json   │
-└────────────────┬─────────────────────────────────────────┘
-                 │ (HMAC Webhook Push or Git Poll)
-                 ▼
-┌──────────────────────────────────────────────────────────┐
-│ Edge Device: Muse                                        │
-│  1. Query Walmart & Instacart catalogs                   │
-│  2. Score All-Walmart vs. All-Instacart vs. Split Cart   │
-│  3. Present lowest total landed cost UI & substitutions  │
-└────────────────┬─────────────────────────────────────────┘
-                 │ (repository_dispatch via Fine-Grained PAT)
-                 ▼
-[GitHub Actions: Sync Preferences (sync-preferences.yml)]
-```
-
----
-
-## Repository Structure
-
-```text
-grocery-system/
-├── .github/
-│   └── workflows/
-│       ├── brain-pipeline.yml        # Triggered on new/updated meal plan files
-│       └── sync-preferences.yml      # Triggered by Muse via repository_dispatch
+nourish-os/
+├── .github/workflows/
+│   ├── brain-pipeline.yml
+│   └── sync-preferences.yml
 ├── data/
-│   ├── meal-plans/                   # Drop Markdown/JSON/text meal plans here
-│   │   └── .gitkeep
-│   ├── preferences.json              # Git-backed Brain Database (StoredPreference[])
+│   ├── meal-plans/
+│   ├── preferences.json
 │   └── output/
-│       ├── latest_cart.json          # Active payload consumed by Muse
-│       └── history/                  # Timestamped archive of generated carts
+│       ├── latest_cart.json
+│       └── history/              # Created on first generation
+├── scripts/                      # Workflow helpers
 ├── src/
-│   ├── schema.ts                     # Enums, TypeScript interfaces, and Zod schemas
-│   ├── run-brain.ts                  # Hybrid AI + Deterministic processor
-│   └── sync-preferences.ts           # Upsert & alias-merging script for Muse feedback
+│   ├── run-brain.ts
+│   ├── schema.ts
+│   └── sync-preferences.ts
+├── tests/
 ├── package.json
-├── tsconfig.json
-└── README.md
+├── package-lock.json
+└── tsconfig.json
 ```
 
----
+## Local setup
 
-## Local Installation & Configuration
-
-### Prerequisites
-* **Node.js:** `v22.x` or later
-* **npm:** `v10.x` or later
-* An **OpenAI API Key** with access to `gpt-4o-2024-08-06` (or newer Structured Outputs models)
-
-### 1. Initialize & Install Packages
-
-Clone the repository and install the runtime and development dependencies:
+Use Node.js 22 and npm. Set `GITHUB_OWNER` to the GitHub account or organization that owns the repository. Run all application commands from the repository root.
 
 ```bash
-git clone https://github.com/<YOUR_USERNAME>/grocery-system.git
-cd grocery-system
-
-# Install runtime dependencies
-npm install openai zod
-
-# Install TypeScript & execution devDependencies
-npm install -D typescript tsx @types/node
-```
-
-### 2. Configure `package.json`
-
-Ensure your `package.json` uses ES Modules (`"type": "module"`) and defines the workflow scripts:
-
-```json
-{
-  "name": "grocery-brain",
-  "version": "2.0.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "brain": "tsx src/run-brain.ts",
-    "sync-prefs": "tsx src/sync-preferences.ts",
-    "typecheck": "tsc --noEmit"
-  },
-  "dependencies": {
-    "openai": "^4.77.0",
-    "zod": "^3.24.1"
-  },
-  "devDependencies": {
-    "@types/node": "^22.10.2",
-    "tsx": "^4.19.2",
-    "typescript": "^5.7.2"
-  }
-}
-```
-
-### 3. Configure `tsconfig.json`
-
-Create a `tsconfig.json` in the project root configured for Node 22 ESM resolution:
-
-```json
-{
-  "compilerOptions": {
-    "target": "ES2022",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "lib": ["ES2023"],
-    "strict": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
-    "resolveJsonModule": true,
-    "noEmit": true
-  },
-  "include": ["src/**/*"]
-}
-```
-
-### 4. Bootstrap Data Directories
-
-Initialize the Git-backed preference database and input directory if they do not exist yet:
-
-```bash
-mkdir -p data/meal-plans data/output/history
-touch data/meal-plans/.gitkeep
-echo "[]" > data/preferences.json
-```
-
-Verify your setup compiles cleanly:
-
-```bash
+git clone "https://github.com/${GITHUB_OWNER}/nourish-os.git"
+cd nourish-os
+npm ci
 npm run typecheck
+node --test tests/*.test.mjs
 ```
 
----
+Preserve the tracked `data/preferences.json` and `data/output/latest_cart.json` during setup. The initial cart may be empty until the first successful generation.
 
-## Secrets & Key Management
+### Run locally
 
-### GitHub Repository Secrets
-Navigate to **Settings → Secrets and variables → Actions** in your GitHub repository and configure:
+These commands update local data files. Use a disposable checkout for experiments. Neither command commits or delivers a cart.
 
-| Secret Name | Required | Description |
-| :--- | :--- | :--- |
-| `OPENAI_API_KEY` | **Yes** | OpenAI Project API key (recommended: set a monthly spend cap in OpenAI billing). |
-| `MUSE_WEBHOOK_URL` | Optional | Public HTTPS endpoint for Muse (e.g., via Tailscale Funnel or Cloudflare Tunnel) for instant push delivery. |
-| `MUSE_WEBHOOK_SECRET` | Optional | 32-byte hex secret (`openssl rand -hex 32`) used to sign `X-Brain-Signature-256` HMAC headers. |
-
-> **Note on `GITHUB_TOKEN`:** You do **not** need to create a secret for `GITHUB_TOKEN`. GitHub Actions automatically injects an ephemeral token scoped to `contents: write` for committing `latest_cart.json` and `preferences.json` without triggering recursive workflow loops.
-
-### Muse Edge Device Credentials
-On your local Muse device, generate a **GitHub Fine-Grained Personal Access Token (PAT)**:
-1. Go to **GitHub Settings → Developer settings → Personal access tokens → Fine-grained tokens**.
-2. Set **Repository access** to **Only select repositories** → select `grocery-system`.
-3. Under **Repository permissions**, grant:
-   * **Contents:** `Read and write` (required for `repository_dispatch` and polling `latest_cart.json`)
-   * **Metadata:** `Read-only`
-4. Set a 90-day expiration and store the token in Muse's local `.env` or OS keychain as `MUSE_GITHUB_PAT`.
-
----
-
-## Usage & Workflows
-
-### 1. Generating a Cart from a Meal Plan
-Add any Markdown, text, or JSON meal plan file into `data/meal-plans/` and push to `main`:
+1. Create the two example meal plans below or substitute your own existing paths. Export `OPENAI_API_KEY` in the shell. The processor sends the plans and a preference glossary to OpenAI and may incur charges. Separate paths in `MEAL_PLAN_FILES` with newlines.
 
 ```bash
-cat << 'EOF' > data/meal-plans/2026-12-20-week.md
-# Dinner 1: Chickpea Spinach Curry
-- 2 cans (15 oz) garbanzo beans
-- 1 bag baby spinach
-- 1 can coconut milk
-- 3 cloves garlic
-
-# Dinner 2: Garlic Lemon Pasta
-- 1 lb spaghetti
-- 4 cloves garlic
-- 2 lemons
-EOF
-
-git add data/meal-plans/2026-12-20-week.md
-git commit -m "plan: add week of 2026-12-20"
-git push origin main
+MEAL_PLAN_FILES="$(printf '%s\n' 'data/meal-plans/week.md' 'data/meal-plans/snacks.txt')" npm run brain
 ```
 
-**What happens next:**
-1. `.github/workflows/brain-pipeline.yml` detects the new meal plan file.
-2. `src/run-brain.ts` merges the 7 cloves of garlic into `1 COUNT` Garlic Bulb, links `"garbanzo beans"` to `"Chickpeas"` if present in `preferences.json`, and applies saved brand/vendor rules.
-3. Newly discovered items are seeded into `data/preferences.json` with safe defaults.
-4. `data/output/latest_cart.json` (plus a snapshot in `data/output/history/`) is committed back to the repo and optionally POSTed to `MUSE_WEBHOOK_URL`.
-
-You can also re-run any existing meal plan manually from the GitHub UI under **Actions → Brain - Process Meal Plan → Run workflow**.
-
-### 2. Running Locally (Testing / Dry Run)
-To test the Brain locally before pushing:
+2. To apply preference changes locally, provide an array of patches matching [the preference schema](src/schema.ts). Each entry needs a name.
 
 ```bash
-OPENAI_API_KEY="sk-..." \
-MEAL_PLAN_FILES="data/meal-plans/2026-12-20-week.md" \
-npm run brain
+PREFERENCE_UPDATES='[{"name":"Chickpeas","aliases":["Garbanzo Beans"],"requiredVendor":"INSTACART"}]' npm run sync-prefs
 ```
 
-### 3. Updating Preferences from Muse
-When you adjust a brand preference, lock an item to a vendor, or blacklist a substitute in the Muse UI, Muse sends a `repository_dispatch` event to update `data/preferences.json`:
+## Configure GitHub Actions
+
+Enable Actions and put both workflow files on the default branch so manual runs and Muse dispatches are available. Ensure the selected branch also contains the workflow and its helpers. Both workflows request `contents: write` through GitHub's automatic `GITHUB_TOKEN`. Check repository permissions and branch rules before relying on direct bot pushes.
+
+Configure repository secrets under **Settings → Secrets and variables → Actions**.
+
+| Secret | Use |
+| --- | --- |
+| `OPENAI_API_KEY` | Required for meal plan processing. |
+| `MUSE_WEBHOOK_URL` | Optional HTTPS endpoint for cart delivery. Omit it to skip delivery. |
+| `MUSE_WEBHOOK_SECRET` | Required when a URL is configured. Muse must accept this token via `Authorization: Bearer <token>`. |
+
+Confirm Bearer authentication with the receiver before enabling delivery. Use a separate GitHub credential for dispatches from Muse.
+
+## Process Meal Plan
+
+Push a meal plan such as `data/meal-plans/week.md` to a branch. [Process Meal Plan](.github/workflows/brain-pipeline.yml) runs for branch pushes matching `data/meal-plans/**`. It compares the entire push, selecting added and modified files and rename destinations. A new branch is compared against an empty tree, so all eligible plans can be included. Deletions and `.gitkeep` placeholders are ignored. Use regular files without symbolic links.
+
+To process one existing plan, go to **Actions → Process Meal Plan → Run workflow**, select a branch, enter the required `meal_plan` string (for example, `data/meal-plans/week.md`) and run the workflow.
+
+The job processes selected files together from the latest target branch. An empty selection skips generation, commit and delivery. For a new cart, the job checks its ID and matching history snapshot, then commits the following files to the triggering branch:
+
+- `data/output/latest_cart.json` with the cart ID, generation time, source files and item lists.
+- `data/output/history/YYYY-MM-DD_<first eight characters of cartId>.json` with the same contents.
+- `data/preferences.json` if the processor learned new preferences.
+
+After a successful push, the job optionally sends the published JSON to Muse. A delivery failure leaves the Git commit intact. Check the cart ID against Muse's records before retrying. Muse can retrieve the saved cart from Git without generating another one.
+
+## Update Brain Preferences
+
+[Update Brain Preferences](.github/workflows/sync-preferences.yml) handles a `repository_dispatch` of type `muse-preference-update` on the default branch. The job applies the `client_payload.updates` array and commits only changed preferences. Aliases are merged. Send `null` to clear a `requiredVendor` or `preferredInstacartStore` lock.
+
+On Muse, store a fine-grained GitHub token scoped to `nourish-os` with **Contents → Read and write** as `MUSE_GITHUB_PAT`. Set `GITHUB_OWNER` as above. This example sends a real update.
 
 ```bash
-curl -X POST https://api.github.com/repos/<YOUR_USERNAME>/grocery-system/dispatches \
+curl --fail-with-body -X POST "https://api.github.com/repos/${GITHUB_OWNER}/nourish-os/dispatches" \
   -H "Accept: application/vnd.github+json" \
   -H "Authorization: Bearer $MUSE_GITHUB_PAT" \
-  -H "X-GitHub-Api-Version: 2022-11-28" \
+  -H "Content-Type: application/json" \
   -d '{
     "event_type": "muse-preference-update",
     "client_payload": {
@@ -233,10 +103,9 @@ curl -X POST https://api.github.com/repos/<YOUR_USERNAME>/grocery-system/dispatc
           "name": "Chickpeas",
           "aliases": ["Garbanzo Beans", "Ceci Beans"],
           "preferredBrands": ["Eden Organic"],
-          "dietaryTags": ["organic", "no-salt-added"],
           "allowSubstitutions": false,
           "isSpecialty": true,
-          "specialtyReasons": ["BRAND_MANDATE", "HIGHER_QUALITY"],
+          "specialtyReasons": ["BRAND_MANDATE"],
           "requiredVendor": "INSTACART",
           "preferredInstacartStore": "Sprouts"
         }
@@ -245,31 +114,8 @@ curl -X POST https://api.github.com/repos/<YOUR_USERNAME>/grocery-system/dispatc
   }'
 ```
 
-*(To clear an existing `requiredVendor` or `preferredInstacartStore` lock, pass `null` for those fields in the update payload.)*
+## Concurrent writes and recovery
 
----
+Both workflows can update preferences. Each attempt starts from the latest remote branch in a clean runner checkout, regenerates the cart or reapplies the original updates, commits as a bot and pushes normally. If a push fails and the branch has advanced, the job waits briefly and retries, up to three attempts total. No force pushes are used. Reprocessing can incur additional model charges. Event ordering and exactly-once processing are not guaranteed.
 
-## Webhook Verification on Muse (Optional)
-
-If you configure `MUSE_WEBHOOK_URL` and `MUSE_WEBHOOK_SECRET`, Muse should verify the `X-Brain-Signature-256` header against the raw request body before processing a cart:
-
-```typescript
-import crypto from "node:crypto";
-
-export function verifyBrainSignature(
-    rawBody: Buffer,
-    signatureHeader: string | undefined,
-    secret: string
-): boolean {
-    if (!signatureHeader?.startsWith("sha256=")) return false;
-    const expected =
-        "sha256=" + crypto.createHmac("sha256", secret).update(rawBody).digest("hex");
-    return crypto.timingSafeEqual(Buffer.from(signatureHeader), Buffer.from(expected));
-}
-```
-
----
-
-## Concurrency & Git Safety
-
-Both `brain-pipeline.yml` and `sync-preferences.yml` share the GitHub Actions concurrency group `grocery-git-state-lock` (`cancel-in-progress: false`) and execute `git pull --rebase origin main` prior to pushing. Simultaneous meal-plan commits and Muse preference updates are queued sequentially without merge conflicts or lost writes.
+For a failed write, inspect the failed Actions step and the target branch's recent commits. Verify whether the intended change landed, then check branch rules, token permissions, input validity and competing updates. Once the cause is resolved, use **Re-run failed jobs** for a still-current event or submit a corrected dispatch or manual plan. Avoid replaying an old patch over newer preferences.
