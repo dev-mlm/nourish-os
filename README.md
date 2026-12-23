@@ -1,5 +1,34 @@
 # Grocery Brain for nourish-os
 
+## ✅ To Do
+
+> **Status:** Core pipeline proven end to end (Dec 23, 2026 dry run: meal plan → GitHub Actions → cart JSON in Git → Walmart cart built by Muse). What remains is turning the dry run into a weekly routine.
+
+### 🔜 Next up
+
+- [ ] **Connect meal-plan creation** — decide how plans get written (e.g. via ChatGPT) and land in `data/meal-plans/` in a format the pipeline handles well; settle on a template so ingredients and quantities parse cleanly.
+- [ ] **Pick the weekly run day and time** — one fixed slot when the system runs and Muse checks Git for the new cart, timed so the store cart is ready to review before shopping day.
+- [ ] **Decide the branch strategy** — does every run need a fresh branch, or do meal plans and carts live on `main`? (The workflow triggers on any branch; the dry run used a throwaway branch so `main` stayed clean.)
+
+### 🛒 Store & checkout
+
+- [ ] **Choose the default store** — Walmart, Instacart, or split by item type; confirm delivery vs. pickup and the delivery address/window Muse should price against.
+- [ ] **Route specialty items** — decide where `specialtyItems` go (e.g. a named Instacart store) since the dry run had none and that path is untested.
+- [ ] **Set the approval flow** — Muse builds the cart automatically but never checks out without explicit approval; decide how long a built cart stays valid before prices/stock need a refresh.
+
+### 🧠 Preferences & data
+
+- [ ] **Seed `data/preferences.json`** — it is still `[]`; add the brands, dietary rules, substitution policy, and vendor locks that make carts match how we actually shop.
+- [ ] **Decide how preference updates flow** — `sync-preferences.yml` only triggers on `repository_dispatch`, which Muse cannot send; either keep a separate credential for dispatches or have Muse write `data/preferences.json` directly with approval.
+- [ ] **Plan data retention** — how long meal plans and `data/output/history/` snapshots accumulate before pruning.
+
+### 🔧 Housekeeping
+
+- [ ] **Failure alerting** — decide how a failed Actions run (bad plan, OpenAI error, push race) surfaces instead of silently producing no cart.
+- [ ] **Watch OpenAI cost** — the processor calls `gpt-4o` per run and retries can reprocess; confirm the per-run cost is acceptable at weekly cadence.
+
+---
+
 Grocery Brain turns meal plans into shopping carts for Muse. OpenAI extracts ingredients, combines quantities and matches aliases. TypeScript applies saved brand, dietary and vendor preferences and separates regular items from specialty items. Muse reads the resulting cart from Git on a schedule and builds the store cart from it.
 
 ## Repository structure
