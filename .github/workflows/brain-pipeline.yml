@@ -31,14 +31,6 @@ jobs:
       - run: npm ci
 
       - name: Generate and publish cart
-        id: cart
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: node scripts/brain-job.mjs
-
-      - name: Deliver published cart to Muse
-        if: steps.cart.outputs.published == 'true'
-        env:
-          MUSE_WEBHOOK_URL: ${{ secrets.MUSE_WEBHOOK_URL }}
-          MUSE_WEBHOOK_SECRET: ${{ secrets.MUSE_WEBHOOK_SECRET }}
-        run: node scripts/send-cart.mjs
