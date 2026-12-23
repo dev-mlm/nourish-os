@@ -1,8 +1,8 @@
 import { execFileSync } from "node:child_process";
-import { appendFileSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { setTimeout as delay } from "node:timers/promises";
 
-const { GITHUB_REF: branch, GITHUB_OUTPUT: output } = process.env;
+const { GITHUB_REF: branch } = process.env;
 const latest = "data/output/latest_cart.json";
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
 
@@ -36,8 +36,8 @@ function generate(files) {
 }
 
 async function publish() {
-  if (!branch?.startsWith("refs/heads/") || !output) {
-    throw new Error("Expected a branch run with GitHub step outputs.");
+  if (!branch?.startsWith("refs/heads/")) {
+    throw new Error("Expected a branch run.");
   }
   git("check-ref-format", branch);
   const initial = git("rev-parse", "HEAD");
@@ -64,7 +64,6 @@ async function publish() {
       await delay(250 * attempt);
       continue;
     }
-    appendFileSync(output, "published=true\n");
     return;
   }
 }
