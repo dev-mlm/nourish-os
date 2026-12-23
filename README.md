@@ -66,7 +66,7 @@ Configure repository secrets under **Settings → Secrets and variables → Acti
 | --- | --- |
 | `OPENAI_API_KEY` | Required for meal plan processing. |
 
-Muse has no webhook endpoint, so there is no push delivery: the committed cart in Git is the handoff, and Muse reads it on its scheduled check. Use a separate GitHub credential for dispatches from Muse.
+Muse reads the latest committed cart from Git on its scheduled check. Use a separate GitHub credential for dispatches from Muse.
 
 ## Process Meal Plan
 
