@@ -44,7 +44,14 @@ function eligible(file) {
     const stat = lstatSync(current, { throwIfNoEntry: false });
     if (!stat) return false;
     if (stat.isSymbolicLink()) throw new Error("Symbolic links are not allowed");
-    if (current === file) return stat.isFile();
+    if (current === file) {
+      if (!stat.isFile()) return false;
+      // Structured plans are published with their cart by the approval job.
+      // This also excludes history on a new branch and truncated planner files.
+      const text = readFileSync(file, "utf8");
+      if (/nourish-week-v|["']configDigest["']\s*:/.test(text)) return false;
+      return true;
+    }
     if (!stat.isDirectory()) return false;
   }
 }
