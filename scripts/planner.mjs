@@ -52,9 +52,15 @@ try {
     "Shopping cutoff passed",
     "Draft invalid or expired",
   ]);
+  // Generation shape errors carry only the stage name, never household
+  // content, so they are safe to print verbatim.
+  const generationError =
+    /^Invalid or incomplete \w+ response$/.test(error.message ?? "") ||
+    error.message === "Incomplete, duplicate or unexpected slot response" ||
+    error.message === "Conflicting recipe version";
   console.error(
     "Planning failed.",
-    reasons.has(error.message)
+    reasons.has(error.message) || generationError
       ? error.message
       : (fields ??
           "Check authorization, current revision, cap, provider, shopping cutoff and branch tip."),
