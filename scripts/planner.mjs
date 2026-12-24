@@ -50,6 +50,7 @@ try {
     "Weekly API cap exhausted",
     "Existing plan protected",
     "Shopping cutoff passed",
+    "Draft invalid or expired",
   ]);
   console.error(
     "Planning failed.",
@@ -58,5 +59,7 @@ try {
       : (fields ??
           "Check authorization, current revision, cap, provider, shopping cutoff and branch tip."),
   );
+  if (error.validationIssues?.length)
+    console.error("Validation issues:", JSON.stringify(error.validationIssues));
   process.exitCode = 1;
 }

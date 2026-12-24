@@ -209,8 +209,17 @@ export async function run(
       plan = revision(await p.repair(input, plan, issues));
       issues = validate(plan);
     }
-    if (errors(issues) || rt.now() >= expiry)
-      throw Error("Draft invalid or expired");
+    if (errors(issues) || rt.now() >= expiry) {
+      // Attach a content-free summary so the runner log shows which
+      // validation rules failed without exposing household details.
+      const error = new Error("Draft invalid or expired") as Error & {
+        validationIssues?: { code: string; path: string; severity: string; scope: string }[];
+      };
+      error.validationIssues = issues
+        .filter((i) => i.severity === "error")
+        .map(({ code, path, severity, scope }) => ({ code, path, severity, scope }));
+      throw error;
+    }
     const next = Review.parse({
       plan,
       issues,
