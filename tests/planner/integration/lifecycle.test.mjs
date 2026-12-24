@@ -178,3 +178,24 @@ test("a veto survives failed options and blocks approval without another charge"
   await assert.rejects(act("event", approve), /veto/);
   assert.equal(files[latest].cartId, "old");
 });
+
+test("run-now before the weekly trigger creates one real review and waits for Muse", async () => {
+  const { rt, files, act, muse, calls } = household();
+  rt.now = () => new Date("2026-01-01T18:00Z");
+  assert.equal(await act("tick"), "idle");
+  assert.equal(await act("run-now"), "draft");
+  assert.deepEqual(files[view].requests, ["draft-ready"]);
+  assert.equal(await act("run-now"), "existing review");
+  assert.equal(calls.length, 3);
+  assert.equal(files[latest].cartId, "old");
+  assert.equal(await act("event", muse("manual", "approve")), "published");
+  assert.equal(await act("run-now"), "already published");
+  assert.equal(files[state].completed.length, 1);
+  assert.equal(calls.length, 3);
+});
+test("manual planning after shopping cutoff rolls forward during the catch-up window", async () => {
+  const { rt, act } = household();
+  rt.now = () => new Date("2026-01-04T08:00Z");
+  assert.equal((await act("dry-run")).week.start, "2026-01-12");
+  assert.equal(await act("tick"), "idle");
+});

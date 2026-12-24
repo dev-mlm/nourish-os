@@ -7,6 +7,7 @@ export function authorize(env: NodeJS.ProcessEnv, body: unknown) {
       !branch ||
       env.GITHUB_ACTIONS !== "true" ||
       env.PLANNER_ENABLED !== "true" ||
+      env.PLANNER_AUTO_ENABLED !== "true" ||
       env.GITHUB_REF !== "refs/heads/" + branch
     )
       throw Error("Unauthorized schedule");
@@ -50,7 +51,13 @@ export function authorize(env: NodeJS.ProcessEnv, body: unknown) {
     case "workflow_dispatch": {
       const { operation } = z
         .strictObject({
-          operation: z.enum(["dry-run", "regenerate", "recover", "tick"]),
+          operation: z.enum([
+            "run-now",
+            "dry-run",
+            "regenerate",
+            "recover",
+            "tick",
+          ]),
         })
         .parse(event.inputs);
       return { branch, action: operation };

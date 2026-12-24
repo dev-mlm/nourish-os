@@ -34,11 +34,38 @@ test("only allowed Muse principal on the default branch may dispatch an event", 
       client_payload: { event: approve, path: "/bad" },
     }),
   );
+  const schedule = {
+    ...env,
+    GITHUB_EVENT_NAME: "schedule",
+    DEFAULT_BRANCH: "main",
+  };
+  for (const flag of [undefined, "false", "1"]) {
+    assert.throws(
+      () => authorize({ ...schedule, PLANNER_AUTO_ENABLED: flag }, {}),
+      /Unauthorized schedule/,
+    );
+    const manual = {
+      ...env,
+      GITHUB_EVENT_NAME: "workflow_dispatch",
+      PLANNER_AUTO_ENABLED: flag,
+    };
+    assert.equal(
+      authorize(manual, { ...body, inputs: { operation: "run-now" } }).action,
+      "run-now",
+    );
+    assert.equal(
+      authorize({ ...env, PLANNER_AUTO_ENABLED: flag }, body).action,
+      "event",
+    );
+    assert.throws(() =>
+      authorize(
+        { ...manual, PLANNER_ENABLED: "false" },
+        { ...body, inputs: { operation: "run-now" } },
+      ),
+    );
+  }
   assert.equal(
-    authorize(
-      { ...env, GITHUB_EVENT_NAME: "schedule", DEFAULT_BRANCH: "main" },
-      {},
-    ).action,
+    authorize({ ...schedule, PLANNER_AUTO_ENABLED: "true" }, {}).action,
     "tick",
   );
 });

@@ -4,9 +4,9 @@
 
 > **Status:** Core pipeline proven end to end (Dec 23, 2026 dry run: meal plan → GitHub Actions → cart JSON in Git → Walmart cart built by Muse). What remains is turning the dry run into a weekly routine.
 
-### Weekly planning rollout
+### Run the weekly planner manually
 
-The weekly planner is implemented and tested offline. Live scheduling and the external Muse review UI still need operator setup. See [activation and recovery](#weekly-meal-planner) and the [Muse protocol](docs/muse-meal-planner.md).
+Follow [one-time setup](#weekly-meal-planner), then choose **Actions → Weekly meal planner → Run workflow → run-now** on the default branch. Leave `PLANNER_AUTO_ENABLED` unset until you want automatic generation. This runs the real planner and waits for approval through [Muse](docs/muse-meal-planner.md).
 
 ### 🛒 Store & checkout
 
@@ -156,7 +156,17 @@ For a failed write, inspect the failed Actions step and the target branch's rece
 1. Use a private repository with trusted writers. From the project root after `npm ci`, copy [config.example.json](data/meal-planner/config.example.json) to `data/meal-planner/config.json`. The example household size, meal choices, calorie targets and 10% tolerance are illustrative. Edit them before use. Run `npm run planner -- dry-run` locally to validate settings and inspect dates, slots and eligibility without a key, writes or network calls.
 2. Deploy the code, workflows and reviewed settings on the default branch. Allow the planner job to write contents directly to that branch. Set the Actions secret `OPENAI_API_KEY`. Confirm current [GPT-5.4 mini pricing](https://developers.openai.com/api/docs/models/gpt-5.4-mini), account access, standard global processing and the desired cap first.
 3. Connect an authenticated household UI using the [Muse client guide](docs/muse-meal-planner.md). Provision a dedicated server-side dispatch credential restricted to this repository with Contents read and write. Set Actions variable `MUSE_ACTOR_ID` to its numeric GitHub sender ID. GitHub controls who can dispatch, and the workflow checks repository, branch and actor. Protect the credentials, workflow definitions and state from untrusted writers. Muse must poll views, deliver notifications, collect decisions, reconcile acknowledgements and request feedback.
-4. Set repository variable `PLANNER_ENABLED` to `true` only when ready for paid runs. The workflow otherwise skips its job. Check the default branch and run **Weekly meal planner → dry-run**. Use **tick** for the same check and actions as a scheduled invocation. No process here purchases groceries. Meal approval and store checkout are separate decisions.
+4. Set the Actions repository variable `PLANNER_ENABLED=true` for the planner and Muse. **Leave `PLANNER_AUTO_ENABLED` unset or set it to `false` for manual testing.** Scheduled jobs skip before checkout. Existing deployments also need to opt in to scheduled runs.
+
+### Run a real week on demand
+
+Open **Actions → Weekly meal planner → Run workflow**, select the default branch and choose **run-now**. This works outside the normal generation window and can incur real API charges. It creates a draft for the next week still open for review. A repeat run leaves the current review or published cart intact. If you prefer the GitHub CLI, run `gh workflow run meal-planner.yml -f operation=run-now`.
+
+Check the draft under `data/meal-planner/views/` and verify Muse displays it. Try a veto, select a replacement and explicitly approve the new revision. Verify the published status and matching cart ID in `data/output/latest_cart.json`. This is the real cart feed, so a connected Muse instance may build a store cart. Checkout remains a separate decision.
+
+Set **`PLANNER_AUTO_ENABLED=true`** when ready for scheduled checks. Set it back to `false` to pause them while keeping manual runs and Muse decisions available. Setting `PLANNER_ENABLED=false` stops all planner jobs including Muse events. Neither switch cancels jobs already running or changes the separate manual grocery workflow.
+
+**dry-run** checks dates and eligibility without calling OpenAI. **tick** manually performs the same due check and view refresh as a scheduled job, including week-end feedback reminders. It can generate a draft when due. Feedback can still be submitted on published plans with scheduling off. Use **regenerate** and **recover** only as described below.
 
 ### Settings and timing
 

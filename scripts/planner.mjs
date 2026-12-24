@@ -43,10 +43,20 @@ try {
   );
 } catch (error) {
   const fields = error.issues?.map((i) => i.path.join("."));
+  const reasons = new Set([
+    "Config changed. Regenerate.",
+    "Previous paid attempt. Use regenerate.",
+    "Missing OPENAI_API_KEY",
+    "Weekly API cap exhausted",
+    "Existing plan protected",
+    "Shopping cutoff passed",
+  ]);
   console.error(
     "Planning failed.",
-    fields ??
-      "Check authorization, current revision, cap, provider, shopping cutoff and branch tip.",
+    reasons.has(error.message)
+      ? error.message
+      : (fields ??
+          "Check authorization, current revision, cap, provider, shopping cutoff and branch tip."),
   );
   process.exitCode = 1;
 }

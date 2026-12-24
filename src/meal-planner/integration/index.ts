@@ -28,7 +28,13 @@ const State = z.strictObject({
     }),
   ),
 });
-export type Action = "tick" | "dry-run" | "regenerate" | "recover" | "event";
+export type Action =
+  | "run-now"
+  | "tick"
+  | "dry-run"
+  | "regenerate"
+  | "recover"
+  | "event";
 const errors = (issues: Issue[]) => issues.some((i) => i.severity === "error");
 
 export async function run(
@@ -98,7 +104,18 @@ export async function run(
     save(target);
     return "feedback";
   }
-  const week = target?.plan.week ?? p.resolveWeek(config, now);
+  let week = target?.plan.week ?? p.resolveWeek(config, now);
+  // The scheduled catch-up window can overlap shopping day. Manual runs
+  // should offer the next reviewable week without reopening expired plans.
+  if (
+    (action === "run-now" || action === "regenerate" || action === "dry-run") &&
+    now >= localMidnight(week.shopping, config.zone)
+  ) {
+    week = p.resolveWeek(
+      config,
+      new Date(Date.parse(week.trigger) + 86_400_000),
+    );
+  }
   const { start } = week;
   const old = target ?? reviews.find((r) => r.plan.week.start === start);
   const expiry = localMidnight(week.shopping, config.zone);
@@ -115,6 +132,14 @@ export async function run(
   if (action === "dry-run")
     return { week, due, expiresAt: expiry.toISOString() };
   if (action === "tick" && !due) return "idle";
+  if (action === "run-now") {
+    if (old?.published) return "already published";
+    if (old && old.plan.configDigest !== digest(config))
+      throw Error("Config changed. Regenerate.");
+    if (old?.approval) return "approval recorded, use recover";
+    if (old) return "existing review";
+    if (attempted) throw Error("Previous paid attempt. Use regenerate.");
+  }
   if (old?.published || state.completed.some((c) => c.start === start))
     throw Error("Already published");
   if (now >= expiry) throw Error("Shopping cutoff passed");

@@ -14,7 +14,7 @@ Poll the default branch for `data/meal-planner/views/YYYY-MM-DD.json`, keyed by 
 
 ## Dispatch
 
-The operator enables the **Weekly meal planner** workflow by setting the repository variables `MUSE_ACTOR_ID` to the numeric GitHub sender ID and `PLANNER_ENABLED` to `true`. Use the authorized server-side identity to POST to GitHub's `/repos/{owner}/{repo}/dispatches` endpoint. The client sends exactly one event per request. Use a unique event ID, UTC timestamp and the binding from the displayed view. This illustrative digest must be replaced with the actual view digest.
+The operator enables the **Weekly meal planner** workflow by setting the repository variables `MUSE_ACTOR_ID` to the numeric GitHub sender ID and `PLANNER_ENABLED` to `true`. Manual generation with **run-now** and all Muse decisions work while `PLANNER_AUTO_ENABLED` is unset or false. Use the authorized server-side identity to POST to GitHub's `/repos/{owner}/{repo}/dispatches` endpoint. The client sends exactly one event per request. Use a unique event ID, UTC timestamp and the binding from the displayed view. This illustrative digest must be replaced with the actual view digest.
 
 ```json
 {
