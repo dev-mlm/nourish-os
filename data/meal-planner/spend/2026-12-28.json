@@ -141,5 +141,18 @@
     "output": 1084,
     "status": "complete",
     "usd": 0.00577275
+  },
+  {
+    "id": "6bd821aa-8138-4561-9a90-65d305ab8987",
+    "purpose": "components",
+    "model": "gpt-5.4-mini",
+    "inputRate": 0.75,
+    "outputRate": 4.5,
+    "maxInput": 400000,
+    "maxOutput": 7144,
+    "input": null,
+    "output": null,
+    "status": "reserved",
+    "usd": 0.332148
   }
 ]
