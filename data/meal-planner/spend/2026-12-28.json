@@ -1,0 +1,15 @@
+[
+  {
+    "id": "e2eeb103-dab3-4457-8245-cb896fab3d2c",
+    "purpose": "menu",
+    "model": "gpt-5.4-mini",
+    "inputRate": 0.75,
+    "outputRate": 4.5,
+    "maxInput": 400000,
+    "maxOutput": 5104,
+    "input": null,
+    "output": null,
+    "status": "reserved",
+    "usd": 0.322968
+  }
+]
