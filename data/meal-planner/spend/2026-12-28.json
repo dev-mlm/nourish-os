@@ -46,9 +46,9 @@
     "outputRate": 4.5,
     "maxInput": 400000,
     "maxOutput": 12024,
-    "input": null,
-    "output": null,
-    "status": "reserved",
-    "usd": 0.354108
+    "input": 9117,
+    "output": 2467,
+    "status": "complete",
+    "usd": 0.01793925
   }
 ]
