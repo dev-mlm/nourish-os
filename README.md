@@ -4,11 +4,9 @@
 
 > **Status:** Core pipeline proven end to end (Dec 23, 2026 dry run: meal plan → GitHub Actions → cart JSON in Git → Walmart cart built by Muse). What remains is turning the dry run into a weekly routine.
 
-### 🔜 Next up
+### Weekly planning rollout
 
-- [ ] **Connect meal-plan creation** — decide how plans get written (e.g. via ChatGPT) and land in `data/meal-plans/` in a format the pipeline handles well; settle on a template so ingredients and quantities parse cleanly.
-- [ ] **Pick the weekly run day and time** — one fixed slot when the system runs and Muse checks Git for the new cart, timed so the store cart is ready to review before shopping day.
-- [ ] **Decide the branch strategy** — does every run need a fresh branch, or do meal plans and carts live on `main`? (The workflow triggers on any branch; the dry run used a throwaway branch so `main` stayed clean.)
+The weekly planner is implemented and tested offline. Live scheduling and the external Muse review UI still need operator setup. See [activation and recovery](#weekly-meal-planner) and the [Muse protocol](docs/muse-meal-planner.md).
 
 ### 🛒 Store & checkout
 
@@ -25,7 +23,7 @@
 ### 🔧 Housekeeping
 
 - [ ] **Failure alerting** — decide how a failed Actions run (bad plan, OpenAI error, push race) surfaces instead of silently producing no cart.
-- [ ] **Watch OpenAI cost** — the processor calls `gpt-4o` per run and retries can reprocess; confirm the per-run cost is acceptable at weekly cadence.
+- [ ] **Watch OpenAI cost** — manual processing calls `gpt-5.4-mini` per run and retries can reprocess; confirm the per-run cost is acceptable at weekly cadence.
 
 ---
 
@@ -36,9 +34,12 @@ Grocery Brain turns meal plans into shopping carts for Muse. OpenAI extracts ing
 ```text
 nourish-os/
 ├── .github/workflows/
+│   ├── meal-planner.yml
+│   ├── planner-tests.yml
 │   ├── brain-pipeline.yml
 │   └── sync-preferences.yml
 ├── data/
+│   ├── meal-planner/
 │   ├── meal-plans/
 │   ├── preferences.json
 │   └── output/
@@ -46,6 +47,7 @@ nourish-os/
 │       └── history/              # Created on first generation
 ├── scripts/                      # Workflow helpers
 ├── src/
+│   ├── meal-planner/
 │   ├── run-brain.ts
 │   ├── schema.ts
 │   └── sync-preferences.ts
@@ -87,7 +89,7 @@ PREFERENCE_UPDATES='[{"name":"Chickpeas","aliases":["Garbanzo Beans"],"requiredV
 
 ## Configure GitHub Actions
 
-Enable Actions and put both workflow files on the default branch so manual runs and Muse dispatches are available. Ensure the selected branch also contains the workflow and its helpers. Both workflows request `contents: write` through GitHub's automatic `GITHUB_TOKEN`. Check repository permissions and branch rules before relying on direct bot pushes.
+Enable Actions and put the workflow files on the default branch so manual runs and Muse dispatches are available. Ensure the selected branch also contains the workflow and its helpers. The publication workflows request `contents: write` through GitHub's automatic `GITHUB_TOKEN`. Check repository permissions and branch rules before relying on direct bot pushes.
 
 Configure repository secrets under **Settings → Secrets and variables → Actions**.
 
@@ -143,6 +145,54 @@ curl --fail-with-body -X POST "https://api.github.com/repos/${GITHUB_OWNER}/nour
 
 ## Concurrent writes and recovery
 
-Both workflows can update preferences. Each attempt starts from the latest remote branch in a clean runner checkout, regenerates the cart or reapplies the original updates, commits as a bot and pushes normally. If a push fails and the branch has advanced, the job waits briefly and retries, up to three attempts total. No force pushes are used. Reprocessing can incur additional model charges. Event ordering and exactly-once processing are not guaranteed.
+The legacy manual and preference workflows can update preferences. Each attempt starts from the latest remote branch in a clean runner checkout, regenerates the cart or reapplies the original updates, commits as a bot and pushes normally. If a push fails and the branch has advanced, the job waits briefly and retries, up to three attempts total. No force pushes are used. Reprocessing can incur additional model charges. Event ordering and exactly-once processing are not guaranteed.
 
 For a failed write, inspect the failed Actions step and the target branch's recent commits. Verify whether the intended change landed, then check branch rules, token permissions, input validity and competing updates. Once the cause is resolved, use **Re-run failed jobs** for a still-current event or submit a corrected dispatch or manual plan. Avoid replaying an old patch over newer preferences.
+
+## Weekly meal planner
+
+### Activation
+
+1. Use a private repository with trusted writers. From the project root after `npm ci`, copy [config.example.json](data/meal-planner/config.example.json) to `data/meal-planner/config.json`. The example household size, meal choices, calorie targets and 10% tolerance are illustrative. Edit them before use. Run `npm run planner -- dry-run` locally to validate settings and inspect dates, slots and eligibility without a key, writes or network calls.
+2. Deploy the code, workflows and reviewed settings on the default branch. Allow the planner job to write contents directly to that branch. Set the Actions secret `OPENAI_API_KEY`. Confirm current [GPT-5.4 mini pricing](https://developers.openai.com/api/docs/models/gpt-5.4-mini), account access, standard global processing and the desired cap first.
+3. Connect an authenticated household UI using the [Muse client guide](docs/muse-meal-planner.md). Provision a dedicated server-side dispatch credential restricted to this repository with Contents read and write. Set Actions variable `MUSE_ACTOR_ID` to its numeric GitHub sender ID. GitHub controls who can dispatch, and the workflow checks repository, branch and actor. Protect the credentials, workflow definitions and state from untrusted writers. Muse must poll views, deliver notifications, collect decisions, reconcile acknowledgements and request feedback.
+4. Set repository variable `PLANNER_ENABLED` to `true` only when ready for paid runs. The workflow otherwise skips its job. Check the default branch and run **Weekly meal planner → dry-run**. Use **tick** for the same check and actions as a scheduled invocation. No process here purchases groceries. Meal approval and store checkout are separate decisions.
+
+### Settings and timing
+
+Weekdays use Sunday 0 through Saturday 6. Include only selected days and meals in `schedule`. Each meal value and each entry of `snacks` is a per-person calorie target for everyone. An empty snack array means zero snacks. Tolerance is a fraction. Use `random` for cuisine variety. List exclusions explicitly. Set `microwave` false when the equipment is unavailable. Specify `shoppingDate` as a one-time ISO date after generation and by week start. Remove it after publication for the next cycle.
+
+The workflow checks every 15 minutes. By default a draft is due Saturday at 04:00 America/Denver for Sunday shopping and a Monday start. A delayed tick can start within 24 hours of the trigger, before shopping day begins locally. GitHub scheduling can be delayed. DST gaps shift forward and repeated times use the first occurrence. Approval expires at the beginning of shopping day. No timeout grants approval. The next tick after seven days from week start at 00:00 UTC exposes the feedback reminder. Missing feedback has no effect on eligibility.
+
+### Costs, safety and estimates
+
+The planner generates a menu, coordinates reuse and requests recipes in groups of up to 12. It runs independent checks and at most two repair rounds. One paid generation attempt per plan week can start automatically. A veto requests up to two alternatives. Each option includes affected meals and is validated before display. Selection creates a new revision. Only explicit approval of the exact plan ID, revision and digest can publish.
+
+The default USD 10 ceiling covers planner model calls for one local plan start date, including manual regenerations, options and repairs. The [meter](src/meal-planner/integration/meter.ts) pins the model choice and standard rates of USD 0.75 input and USD 4.50 output per million tokens. It reserves the full 400,000 token context as input plus the request output limit before calling OpenAI. It settles using reported tokens with no cache discount. Ambiguous failures retain the reservation. SDK retries are disabled. Unknown models fail closed. Recheck prices before enabling and when provider terms change. The cap assumes those rates and excludes taxes, unrelated usage and the separate legacy manual grocery workflow. Generated carts are calculated locally without further model charges.
+
+The optional `groceryUSD` target is an advisory ingredient budget. Null leaves it unset and zero is explicit. For independent estimates supply `data/meal-planner/evidence.json` as an array of records matching this illustrative shape. Use null for unknown figures.
+
+```json
+[{"name":"example","unit":"G","kcalPerUnit":null,"usdPerUnit":null,"freshDays":null,"source":"example only"}]
+```
+
+Evidence matches the ingredient name and canonical unit. Estimates allocate batch energy by cooked yield and omit package rounding from cost. Review unverified calories, freshness and waste warnings. English ingredient and instruction checks cannot certify allergens or detect every conflict. Check labels and restrictions before approving. Assumed staples do not imply available stock. Generated carts group aliases and convert compatible mass or US liquid units, rounding package counts up after aggregation. Unknown items start in OTHER. Conflicting aliases or incompatible measures require correction.
+
+### State and recovery
+
+- `data/meal-planner/state.json` holds v1 reviews, accepted events, published recipe versions, raw feedback, favorites and completion records. History uses four to six prior calendar weeks. Favorites retain exact recipes beyond the history window. Substitutions and waste inform suggestions only. Views, pantry sidecars and spend ledgers live beside state under `views/`, `pantry/` and `spend/`, each keyed by week start. Keep this data private. Git retains past versions. OpenAI receives settings, relevant history, recipes and feedback summaries. Never include credentials in those fields.
+- Approval is checkpointed first. One subsequent Git commit publishes `data/meal-plans/YYYY-MM-DD.json`, the latest cart, matching history, preferences, pantry sidecar, view and completion record. Existing input files are protected. Generated records bypass manual selection on pushes and cannot be submitted through the manual CLI. Keep using separate Markdown or text files for manual plans.
+- Inspect the remote view, completion record, spend ledger and Actions run after failure. A competing push stops the stale writer. Refresh from the default branch and retry an unacknowledged event with its original ID. GitHub may replace queued runs, so Muse must reconcile each event. For recorded approval without completion, use **recover** before cutoff. It rechecks the plan and current preferences and skips completed work. Never republish by copying a generated file into the manual workflow.
+- After a failed paid draft, changed config or infeasible veto, use **regenerate** to generate the resolved upcoming week before cutoff. Check **dry-run** for the target first. Regeneration costs count toward the same cap. A successful replacement invalidates earlier decisions. A failed attempt leaves the previous draft intact. Investigate stranded reservations against provider usage before any manual reconciliation. Never clear spend to retry.
+- To disable, unset `PLANNER_ENABLED` and check for running jobs. Keep spend and completion records. Back up the private branch before upgrades. Unsupported schema versions fail validation. Migrate a copy with explicit version mapping, rerun offline checks and require a new review for changed plans. Roll back code and matching state together, preserving later charges and published cart IDs. A Git revert cannot cancel any external store action.
+
+### Offline checks
+
+```sh
+npm run typecheck
+npm run build
+node --test tests/*.test.mjs
+node --import tsx --test tests/planner/*/*.test.mjs
+```
+
+The TypeScript build uses the repository's no-emit configuration. [Lifecycle tests](tests/planner/integration/lifecycle.test.mjs) use a synthetic household, fake clock, mocked model and simulated Muse events. [Publication tests](tests/planner/integration/repository.test.mjs) use disposable local Git repositories. These checks exercise the local boundary only.

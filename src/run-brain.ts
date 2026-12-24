@@ -11,7 +11,8 @@ import {
   StoredPreference
 } from "./schema.js";
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+import { buildOptimizedSearchQuery, manualContent } from "./meal-planner/grocery/index.js";
+import { pathToFileURL } from "node:url";
 
 function loadPreferences(dbPath: string): StoredPreference[] {
   if (!fs.existsSync(dbPath)) return [];
@@ -19,25 +20,7 @@ function loadPreferences(dbPath: string): StoredPreference[] {
   return raw ? JSON.parse(raw) : [];
 }
 
-function buildOptimizedSearchQuery(
-  baseQuery: string,
-  preferredBrands?: string[],
-  dietaryTags?: string[]
-): string {
-  const parts: string[] = [];
-  if (preferredBrands?.length) parts.push(preferredBrands[0]);
-  if (dietaryTags?.length) {
-    for (const tag of dietaryTags) {
-      if (!baseQuery.toLowerCase().includes(tag.toLowerCase())) {
-        parts.push(tag);
-      }
-    }
-  }
-  parts.push(baseQuery);
-  return parts.join(" ").replace(/\s+/g, " ").trim();
-}
-
-async function main() {
+export async function main(client?: Pick<OpenAI, "chat">) {
   const rawFilesInput = process.env.MEAL_PLAN_FILES || "";
   const files = rawFilesInput
     .split("\n")
@@ -50,7 +33,7 @@ async function main() {
   }
 
   const combinedPlans = files
-    .map((file) => `--- SOURCE FILE: ${path.basename(file)} ---\n${fs.readFileSync(file, "utf-8")}`)
+    .map((file) => `--- SOURCE FILE: ${path.basename(file)} ---\n${manualContent(fs.readFileSync(file, "utf-8"))}`)
     .join("\n\n");
 
   const dbPath = path.resolve("data/preferences.json");
@@ -74,9 +57,9 @@ async function main() {
     aliases: p.aliases ?? []
   }));
 
+  const openai = client ?? new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
   const completion = await openai.chat.completions.parse({
-    model: "gpt-4o-2024-08-06",
-    temperature: 0.1,
+    model: "gpt-5.4-mini",
     messages: [
       {
         role: "system",
@@ -219,7 +202,9 @@ async function main() {
   );
 }
 
-main().catch((err) => {
-  console.error("Brain execution failed:", err);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((err) => {
+    console.error("Brain execution failed:", err);
+    process.exitCode = 1;
+  });
+}

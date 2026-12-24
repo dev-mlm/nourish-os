@@ -1,0 +1,60 @@
+
+---
+SELECTIONS
+
+1. System Design:
+  - Option B (Multi-stage meal generation) with the data structures necessary to support
+    Option C (Persistent recipe library).
+
+2. Implement a separate configuration file for the meal planning brain.
+
+---
+QUESTION ANSWERS
+
+1. The number of people eating the meals should be configurable.
+2. Everyone should have the same calorie and dietary requirements.
+3. The days of the week to plan for should be configurable.
+4. Breakfast, lunches, dinners, and snacks should all be independently configurable by day.
+5. Calorie targets should be per person.
+6. Calorie target deviation should be configurable.
+7. Assume no allergies, dietary restrictions, or universally disliked ingredients until
+   the user specifies otherwise.
+8. Microwave reheating of lunches should be configurable. Assume true by default.
+9. The one-day prepared food rule means the following calendar day.
+10. Grocery purchase date should be configurable, but assume Sunday by default.
+11. The meal plan start day should be configurable, but assume Monday by default.
+12. The weekly grocery budget should be configurable by default, but assume no budget by default.
+13. Available cooking equipment should be configurable, but assume [pots, pans, oven,
+    stove, air fryer, microwave, insta-pot] by default.
+14. The max acceptable active prep time should be configurable, but assume 20 mins by
+    default.
+15. The max acceptable total cooking time should be configurable, but assume 60 mins by default.
+16. A dedicated weekly meal preparation session should be configurable, but assume it is
+    not acceptable by default.
+17. Frozen, canned, and pre-cut ingredients should be treated equally.
+18. Assumed pantry staples should be configurable, but use your best judgement for the
+    default list.
+19. Every dinner within a week should be unique.
+20. Repeating breakfast and snacks is desirable.
+21. Favorite meals should be exempt from the four-to-six-week repetition restrictions.
+22. The system should maintain a permanent collection of favorite recipes.
+23. Feedback should be collected per household through Muse.
+24. The system should learn from grocery substitutions, unused ingredients, and meal
+    ratings.
+25. The day of week, time, and timezone to trigger generation should be configurable, but
+    assume Saturday, 4 am, mountain time by default. This allows plan to be ready for
+    review when the user awakes on Saturday morning.
+26. Generated plans should require approval before grocery processing. This review and
+    approval should be handled through Muse.
+27. Muse should be the primary interface for reviewing plans and providing feedback.
+28. Users should be able to veto individual meals before shopping. When this occurs, the
+    system should provide meal replacement options that align with system requirements
+    like ingredient reuse and waste.
+29. The system should automatically proceed if no weekly feedback is received.
+30. Notifications for new meal plan availability should be handled through Muse.
+31. Assume "ChatGPT" refers to the same OpenAI API integration already used by the Grocery
+    Brain.
+32. The max weekly API cost should be configurable, but assume $10 by default.
+33. Independently calculated nutritional accuracy is moderately important.
+34. Manually created meal plans should continue to be supported.
+35. The system does not tract actual household food inventory.

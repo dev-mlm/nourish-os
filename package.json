@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "brain": "tsx src/run-brain.ts",
-    "sync-prefs": "tsx src/sync-preferences.ts",
+    "brain": "node --import tsx src/run-brain.ts",
+    "planner": "node --import tsx scripts/planner.mjs",
+    "sync-prefs": "node --import tsx src/sync-preferences.ts",
     "build": "tsc",
     "typecheck": "tsc --noEmit"
   },

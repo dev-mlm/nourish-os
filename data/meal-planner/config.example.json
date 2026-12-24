@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "people": 2,
+  "schedule": [
+    { "day": 1, "breakfast": 400, "lunch": 500, "dinner": 600, "snacks": [150, 200] },
+    { "day": 2, "breakfast": 400, "lunch": 500, "dinner": 600, "snacks": [150] },
+    { "day": 3, "lunch": 500, "dinner": 600, "snacks": [] },
+    { "day": 4, "lunch": 500, "dinner": 600 },
+    { "day": 5, "lunch": 500, "dinner": 600 },
+    { "day": 6, "dinner": 600 },
+    { "day": 0, "dinner": 600 }
+  ],
+  "tolerance": 0.1,
+  "cuisines": ["random"],
+  "goals": [],
+  "dislikes": [],
+  "allergens": [],
+  "restrictions": [],
+  "microwave": true,
+  "prepSession": false,
+  "activeMinutes": 20,
+  "totalMinutes": 60,
+  "equipment": ["pots", "pans", "oven", "stove", "air fryer", "microwave", "Instant Pot"],
+  "staples": ["salt", "black pepper", "neutral cooking oil"],
+  "groceryUSD": null,
+  "apiUSD": 10,
+  "historyWeeks": 6,
+  "zone": "America/Denver",
+  "triggerDay": 6,
+  "triggerTime": "04:00",
+  "shoppingDay": 0,
+  "startDay": 1
+}

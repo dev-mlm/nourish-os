@@ -97,3 +97,14 @@ test("unsafe push paths fail before producing any output", t => {
   symlinkSync("a", path(plans + "link"));
   run({ before: after, after: commit() }, null);
 });
+
+test("approved weeks never run again on push, new branch or manual dispatch", t => {
+  const {base,write,commit,run}=fixture(t);
+  const file=plans+"2026-01-05.json";
+  write(file, JSON.stringify({kind:"nourish-week-v1"}));
+  write(plans+"bad.json", '{"kind":"nourish-week-v1"');
+  write(plans+"manual.md","Dinner");
+  const after=commit();
+  for(const before of [base,zero])run({before,after},[plans+"manual.md"]);
+  run({inputs:{meal_plan:file}},null);
+});
