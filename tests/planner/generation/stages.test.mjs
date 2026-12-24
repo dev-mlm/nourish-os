@@ -145,18 +145,33 @@ test("veto and targeted repair only update the dependency chain", async () => {
   assert.equal(repaired[2], plan.meals[2]);
 });
 
-test("refusals, malformed responses, inconsistent patches and spend errors stop without retry", async () => {
+test("refusals and spend errors stop without retry, shape failures retry once", async () => {
   for (const value of [
     budgetFailure,
     new Error("refusal"),
-    null,
-    { menu: [menu[0], ...menu.slice(0, -1)] },
     { menu: [{ ...menu[0], favoriteId: "forged" }, ...menu.slice(1)] },
   ]) {
     const { input, calls } = setup(value);
     await assert.rejects(generateMenu(input));
     assert.equal(calls.length, 1);
   }
+  // Malformed and slot-mismatched responses are stochastic shape failures:
+  // one metered retry, then the error propagates.
+  for (const value of [
+    null,
+    { menu: [menu[0], ...menu.slice(0, -1)] },
+  ]) {
+    const { input, calls } = setup(value, value);
+    await assert.rejects(generateMenu(input));
+    assert.equal(calls.length, 2);
+  }
+  // A shape failure followed by a valid response succeeds on the retry.
+  const recovered = setup(null, { menu });
+  assert.deepEqual(
+    (await generateMenu(recovered.input)).map((row) => row.slotId),
+    menu.map((row) => row.slotId),
+  );
+  assert.equal(recovered.calls.length, 2);
   for (const options of [
     [],
     [option, option],

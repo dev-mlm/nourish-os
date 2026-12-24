@@ -77,6 +77,23 @@ function ordered<T extends { slotId: string }>(ids: string[], rows: T[]): T[] {
   return ids.map((id) => byId.get(id)!);
 }
 
+// Model output shape failures are stochastic. Retry the stage once; the
+// retry is metered and capped like any other call. Spend, refusal and
+// truncation errors still propagate immediately.
+async function once<T>(stage: () => Promise<T>): Promise<T> {
+  try {
+    return await stage();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    if (
+      /^Invalid or incomplete \w+ response$/.test(message) ||
+      message === "Incomplete, duplicate or unexpected slot response"
+    )
+      return stage();
+    throw error;
+  }
+}
+
 function favorite(input: Input, id: string): Recipe {
   const recipe = input.context.favorites.find((r) => r.id === id);
   if (!recipe) throw new Error("Unknown favorite");
@@ -85,7 +102,8 @@ function favorite(input: Input, id: string): Recipe {
 
 export const generateMenu: Ports["generateMenu"] = async (input) => {
   const ids = input.week.slots.map((slot) => slot.id);
-  const { menu } = await ask(
+  const { menu } = await once(async () => {
+    const result = await ask(
     input,
     "menu",
     `
@@ -94,8 +112,10 @@ Set favoriteId only to select an exact saved recipe, otherwise null.`,
     {},
     z.strictObject({ menu: Menu }),
     1024 + ids.length * 240,
-  );
-  return ordered(ids, menu).map((row) =>
+    );
+    return { menu: ordered(ids, result.menu) };
+  });
+  return menu.map((row) =>
     row.favoriteId
       ? { ...row, title: favorite(input, row.favoriteId).title }
       : row,
@@ -104,7 +124,8 @@ Set favoriteId only to select an exact saved recipe, otherwise null.`,
 
 export const planComponents: Ports["planComponents"] = async (input, menu) => {
   const ids = input.week.slots.map((slot) => slot.id);
-  const { coordination } = await ask(
+  const { coordination } = await once(async () => {
+    const result = await ask(
     input,
     "components",
     `
@@ -114,8 +135,10 @@ cooked amounts at producer and consumer. Keep selected favorites unchanged.`,
     { menu: ordered(ids, menu) },
     z.strictObject({ coordination: Coordination }),
     1024 + ids.length * 360,
-  );
-  return ordered(ids, coordination);
+    );
+    return { coordination: ordered(ids, result.coordination) };
+  });
+  return coordination;
 };
 
 const mealsSchema = z.strictObject({ meals: z.array(Meal) });
@@ -147,15 +170,18 @@ export const generateRecipes: Ports["generateRecipes"] = async (
   const notes = ordered(ids, coordination);
   for (let i = 0; i < needed.length; i += 12) {
     const requested = needed.slice(i, i + 12);
-    const result = await ask(
-      input,
-      "recipes",
-      recipeRules,
-      { menu, coordination: notes, requested, fixed: [...meals] },
-      mealsSchema,
-      1024 + requested.length * 2200,
-    );
-    meals.push(...ordered(requested, result.meals));
+    const batch = await once(async () => {
+      const result = await ask(
+        input,
+        "recipes",
+        recipeRules,
+        { menu, coordination: notes, requested, fixed: [...meals] },
+        mealsSchema,
+        1024 + requested.length * 2200,
+      );
+      return ordered(requested, result.meals);
+    });
+    meals.push(...batch);
   }
   return consistent(ordered(ids, meals), input.context.favorites);
 };
@@ -266,7 +292,8 @@ export const repair: Ports["repair"] = async (input, plan, issues) => {
   let meals = plan.meals;
   for (let i = 0; i < ids.length; i += 12) {
     const requested = ids.slice(i, i + 12);
-    const result = await ask(
+    meals = await once(async () => {
+      const result = await ask(
       input,
       "repair",
       recipeRules +
@@ -276,8 +303,9 @@ unaffected dependencies and include every requested meal, even if unchanged.`,
       { plan: { ...plan, meals }, issues: errors, requested },
       mealsSchema,
       1024 + requested.length * 2200,
-    );
-    meals = merge(input, meals, requested, result.meals);
+      );
+      return merge(input, meals, requested, result.meals);
+    });
   }
   return meals;
 };
