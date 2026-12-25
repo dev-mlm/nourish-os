@@ -1,3 +1,4 @@
+import { RecipeCatalog } from "../generation/identity.js";
 import { diagnostics } from "./diagnostics.js";
 import { z } from "zod";
 import {
@@ -5,6 +6,7 @@ import {
   Memory,
   Plan,
   Review,
+  RecipeVersion,
   Evidence,
   type Ports,
   type Runtime,
@@ -20,6 +22,7 @@ const statePath = root + "state.json";
 const State = z.strictObject({
   version: z.literal(1),
   reviews: z.array(Review),
+  recipeVersions: z.array(RecipeVersion).default([]),
   memory: Memory,
   completed: z.array(
     z.strictObject({
@@ -55,12 +58,24 @@ export async function run(
     },
   );
   const { reviews } = state;
+  // Seed old v1 state from existing reviews. Retain fingerprints even when
+  // regeneration replaces a draft or selection discards the other options.
+  const book = new RecipeCatalog(state.recipeVersions, state.memory.favorites);
+  function remember(review: Review, includeOptions = false) {
+    for (const { recipe } of review.plan.meals) book.remember(recipe);
+    if (includeOptions)
+      for (const option of review.options)
+        for (const { recipe } of option.meals) book.remember(recipe);
+  }
+  for (const r of reviews) remember(r);
   const accepted = reviews.filter((r) => r.published).map((r) => r.plan);
   function view(r: Review) {
     return root + "views/" + r.plan.week.start + ".json";
   }
   function save(r: Review, extra: Record<string, unknown> = {}) {
     Review.parse(r);
+    remember(r, event?.type === "veto");
+    state.recipeVersions = book.snapshot();
     rt.publish({
       ...extra,
       [statePath]: state,
@@ -158,7 +173,13 @@ export async function run(
   const model: Model = {
     call: (req) => rt.model(start, config.apiUSD).call(req),
   };
-  const input = { config, week, context, model };
+  const input = {
+    config,
+    week,
+    context,
+    model,
+    recipeVersions: book.snapshot(),
+  };
   const checks = {
     config,
     week,

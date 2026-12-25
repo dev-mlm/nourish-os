@@ -174,6 +174,14 @@ Weekdays use Sunday 0 through Saturday 6. Include only selected days and meals i
 
 The workflow checks every 15 minutes. By default a draft is due Saturday at 04:00 America/Denver for Sunday shopping and a Monday start. A delayed tick can start within 24 hours of the trigger, before shopping day begins locally. GitHub scheduling can be delayed. DST gaps shift forward and repeated times use the first occurrence. Approval expires at the beginning of shopping day. No timeout grants approval. The next tick after seven days from week start at 00:00 UTC exposes the feedback reminder. Missing feedback has no effect on eligibility.
 
+### Recipe identity and repetition
+
+The planner assigns recipe IDs and versions locally after ingredient assembly. New recipes start at version 1 with an ID derived from the exact recipe content. Returning to identical content reuses its known ID and version. A repair to an existing dish receives the next unused version. Replacements, distinct variations and adaptations of a favorite get separate identities unless they match an existing recipe. Saved favorites and prior approvals remain unchanged.
+
+Matching breakfasts and snacks are generated once when the meal type, calorie target, title and description agree and neither slot has prepared-food dependencies. Each scheduled occurrence still contributes its own groceries. A veto changes only the chosen slot and its dependents. Dinner uniqueness and the history cooldown are checked independently.
+
+The first state write indexes existing recipes from reviews and favorites. The local `recipeVersions` index in `data/meal-planner/state.json` keeps IDs, versions and content fingerprints across regeneration. It is excluded from model requests. Preserve it with the rest of planner state.
+
 ### Ingredient reuse and equipment
 
 The coordination step schedules extra cooked portions before recipe writing. Each batch has measured raw inputs, a cooked yield and a portion for each consumer on the following local calendar day. The planner counts the raw inputs once and derives the reserved total and prepared lines. Ordinary cooking uses no reservation. The planner rejects same-meal references, skipped-day reuse and allocations above the yield. Repairs preserve valid reservations or request standalone meals when a dependency is broken. Replacements preserve the scheduled links and quantities.

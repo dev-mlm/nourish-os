@@ -5,7 +5,7 @@ import {
   week,
   plan,
   fake,
-  approve,
+  bodies,
   coordination,
   drafts,
 } from "../fixtures/index.mjs";
@@ -38,7 +38,9 @@ function household(settings = config) {
     recipes: { meals: drafts(plan.meals) },
     repair: { meals: drafts([plan.meals[0]]) },
     options: {
-      options: [{ id: "turkey", impact: "Same quantities", meals: changes }],
+      options: [
+        { id: "turkey", impact: "Same quantities", meals: bodies(changes) },
+      ],
       explanation: "Only one available",
     },
   };
@@ -69,7 +71,7 @@ test("Denver Saturday through Muse veto, approval, atomic recovery and household
   assert.deepEqual((await act("dry-run")).week, week);
   assert.equal(await act("tick"), "draft");
   assert.equal(await act("tick"), "idle");
-  assert.equal(files[view].digest, approve.digest);
+  const approve = muse("a", "approve");
   assert.deepEqual(
     calls.map((r) => r.purpose),
     ["menu", "components", "recipes"],
@@ -134,8 +136,9 @@ test("Denver Saturday through Muse veto, approval, atomic recovery and household
   assert.ok(ctx.signals.length);
 });
 test("changed settings invalidate approval, regeneration increments revision", async () => {
-  const { files, act } = household();
+  const { files, act, muse } = household();
   await act("tick");
+  const approve = muse("a", "approve");
   files[root + "config.json"] = { ...config, goals: ["variety"] };
   await assert.rejects(act("event", approve), /Config changed/);
   await act("regenerate");
@@ -169,6 +172,7 @@ test("a paid failure does not retry on the next scheduled tick", async () => {
 test("a veto survives failed options and blocks approval without another charge", async () => {
   const { rt, act, muse, files } = household();
   await act("tick");
+  const approve = muse("a", "approve");
   const veto = muse("v", "veto", {
     slotId: menu[0].slotId,
     reason: "Change dinner",
@@ -231,4 +235,31 @@ test("reports validation details before a repair fails and meters both attempts"
     2,
   );
   assert.equal(files[state], undefined);
+});
+
+test("regeneration indexes legacy drafts and retains superseded versions locally", async () => {
+  const { files, act, calls } = household();
+  await act("tick");
+  const previous = files[state].reviews[0];
+  const legacy = previous.plan.meals[0].recipe;
+  legacy.id = "legacy-chicken";
+  legacy.version = 4;
+  const removed = previous.plan.meals[2].recipe;
+  removed.id = "legacy-other";
+  removed.version = 8;
+  removed.steps = ["Older instructions."];
+  // Simulate the v1 state saved before the fingerprint index existed.
+  delete files[state].recipeVersions;
+  await act("regenerate");
+  const next = files[view].plan;
+  assert.equal(next.meals[0].recipe.id, legacy.id);
+  assert.equal(next.meals[0].recipe.version, 4);
+  assert.notEqual(next.meals[2].recipe.id, removed.id);
+  const index = files[state].recipeVersions;
+  assert.ok(index.some((r) => r.id === removed.id && r.version === 8));
+  assert.equal(index.length, next.meals.length + 1);
+  await act("regenerate");
+  assert.deepEqual(files[state].recipeVersions, index);
+  assert.deepEqual(files[view].plan.meals, next.meals);
+  assert.ok(calls.every((c) => !("recipeVersions" in c.input)));
 });

@@ -138,6 +138,14 @@ export const Recipe = z.strictObject({
   assembly: z.string(),
 });
 export type Recipe = z.infer<typeof Recipe>;
+export const RecipeContent = Recipe.omit({ id: true, version: true });
+export type RecipeContent = z.infer<typeof RecipeContent>;
+export const RecipeVersion = z.strictObject({
+  id: Id,
+  version: count,
+  fingerprint: hash,
+});
+export type RecipeVersion = z.infer<typeof RecipeVersion>;
 export const Meal = z.strictObject({ slotId: Id, recipe: Recipe });
 export type Meal = z.infer<typeof Meal>;
 export const Plan = z.strictObject({
@@ -280,6 +288,7 @@ export interface Model {
   call<T>(request: Request<T>): Promise<T>;
 }
 export type Input = {
+  recipeVersions?: readonly RecipeVersion[];
   config: Config;
   week: Week;
   context: Context;
