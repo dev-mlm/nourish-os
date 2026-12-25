@@ -1922,16 +1922,15 @@
     }
   ],
   "expiresAt": "2026-12-27T07:00:00.000Z",
-  "status": "draft",
-  "requests": [
-    "draft-ready"
-  ],
+  "status": "approved",
+  "requests": [],
   "feedbackAfter": "2027-01-04T00:00:00.000Z",
   "veto": null,
   "explanation": "",
   "options": [],
   "acceptedEventIds": [
     "veto-a667da6d76d14442",
-    "select-5ecddccccfd84b41"
+    "select-5ecddccccfd84b41",
+    "approve-eae6bb47ed094fea"
   ]
 }

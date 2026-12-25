@@ -1942,9 +1942,26 @@
           "digest": "d1aae53e83f86b882cf6fcf417c9ae6b647ca61fb99870f6da9613181438a340",
           "type": "select",
           "candidateId": "replacement-1"
+        },
+        {
+          "version": 1,
+          "eventId": "approve-eae6bb47ed094fea",
+          "at": "2026-12-25T15:11:04Z",
+          "planId": "week-2026-12-28",
+          "revision": 2,
+          "digest": "ee45632cdcf37f4ae6b49cc04241ec6ef1c9d63de919f7bed360ac7f32a21550",
+          "type": "approve"
         }
       ],
-      "approval": null,
+      "approval": {
+        "version": 1,
+        "eventId": "approve-eae6bb47ed094fea",
+        "at": "2026-12-25T15:11:04Z",
+        "planId": "week-2026-12-28",
+        "revision": 2,
+        "digest": "ee45632cdcf37f4ae6b49cc04241ec6ef1c9d63de919f7bed360ac7f32a21550",
+        "type": "approve"
+      },
       "veto": null,
       "options": [],
       "explanation": "",
