@@ -1,7 +1,8 @@
 import { z } from "zod";
 import {
   Meal,
-  Recipe,
+  type Recipe,
+  RecipeContent,
   RawLine,
   digest,
   type Coordination,
@@ -13,7 +14,7 @@ import {
 // Only the planner writes the ingredient graph. A model can supply additional
 // raw ingredients, including none for a lunch assembled entirely from leftovers.
 export const DraftMeal = Meal.extend({
-  recipe: Recipe.omit({ components: true }).extend({
+  recipe: RecipeContent.omit({ components: true }).extend({
     lines: z.array(RawLine),
   }),
 });
@@ -158,7 +159,7 @@ export function assemble(
   draft: z.infer<typeof DraftMeal>,
   schedule: Schedule,
   config: Config,
-): Meal {
+): { slotId: string; recipe: RecipeContent } {
   const { slotId, recipe } = draft;
   const { prepared, inputs, components } = schedule.get(slotId)!;
   const extras: Raw[] = [];

@@ -202,15 +202,24 @@ export const coordination = plan.meals.map(({ slotId, recipe }) => ({
   ),
 }));
 export function drafts(rows) {
-  return rows.map(({ slotId, recipe: { components, lines, ...recipe } }) => ({
+  return rows.map(
+    ({ slotId, recipe: { id, version, components, lines, ...recipe } }) => ({
+      slotId,
+      recipe: {
+        ...recipe,
+        lines: lines.filter(
+          (l) =>
+            l.kind !== "PREPARED" &&
+            !components.some((c) => c.rawNames.includes(l.name)),
+        ),
+      },
+    }),
+  );
+}
+
+export function bodies(rows) {
+  return rows.map(({ slotId, recipe: { id, version, ...recipe } }) => ({
     slotId,
-    recipe: {
-      ...recipe,
-      lines: lines.filter(
-        (l) =>
-          l.kind !== "PREPARED" &&
-          !components.some((c) => c.rawNames.includes(l.name)),
-      ),
-    },
+    recipe,
   }));
 }

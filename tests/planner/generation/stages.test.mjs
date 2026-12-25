@@ -10,6 +10,7 @@ import {
   budgetFailure,
   coordination,
   drafts,
+  bodies,
 } from "../fixtures/index.mjs";
 import {
   generateMenu,
@@ -65,7 +66,7 @@ test("coordinated week uses exact favorites and forwards household constraints",
   const result = await generateMenu(input);
   const notes = await planComponents(input, result);
   const meals = await generateRecipes(input, result, notes);
-  assert.deepEqual(meals, plan.meals);
+  assert.deepEqual(bodies(meals), bodies(plan.meals));
   assert.equal(meals[2].recipe, favorite.favorites[0]);
   assert.equal(result[2].title, favorite.favorites[0].title);
   assert.deepEqual(
@@ -105,10 +106,10 @@ test("skipped days and bounded generation batches", async () => {
   };
   const result = await generateRecipes(
     input,
-    rows.map((m) => ({ ...menu[3], slotId: m.slotId })),
+    rows.map((m) => ({ ...menu[3], title: m.slotId, slotId: m.slotId })),
     rows.map((m) => ({ ...coordination[3], slotId: m.slotId })),
   );
-  assert.deepEqual(result, rows);
+  assert.deepEqual(bodies(result), bodies(rows));
   assert.equal(calls.length, 2);
   assert.equal(calls[1].input.fixed.length, 12);
   assert.ok(!calls[0].input.week.slots.some((s) => s.date === "2026-01-06"));
@@ -120,7 +121,7 @@ changes[1].recipe.title = "Lemon chicken salad";
 const option = {
   id: "lemon",
   impact: "Uses lemon across both meals",
-  meals: changes,
+  meals: bodies(changes),
 };
 
 test("veto and targeted repair only update the dependency chain", async () => {
@@ -136,7 +137,10 @@ test("veto and targeted repair only update the dependency chain", async () => {
     changes.map((m) => m.slotId),
   );
   assert.deepEqual(calls[1].input.issues, [issue]);
-  assert.deepEqual(options[0].meals, repaired);
+  assert.deepEqual(bodies(options[0].meals), bodies(repaired));
+  assert.notEqual(options[0].meals[0].recipe.id, plan.meals[0].recipe.id);
+  assert.equal(options[0].meals[0].recipe.version, 1);
+  assert.equal(repaired[0].recipe.id, plan.meals[0].recipe.id);
   assert.equal(repaired[0].recipe.version, 2);
   assert.equal(repaired[1].recipe.version, 2);
   assert.equal(plan.meals[0].recipe.version, 1);
@@ -170,8 +174,8 @@ test("refusals and spend errors stop without retry, shape failures retry once", 
   for (const options of [
     [],
     [option, option],
-    [{ ...option, meals: plan.meals }],
-    [{ ...option, meals: [changes[0]] }],
+    [{ ...option, meals: bodies(plan.meals) }],
+    [{ ...option, meals: bodies([changes[0]]) }],
   ]) {
     const { input } = setup({
       options,
@@ -215,7 +219,7 @@ test("11-slot repair rejects a whole 17-slot week, diagnoses it and retries only
       message: injected,
     },
   ]);
-  assert.deepEqual(result, rows);
+  assert.deepEqual(bodies(result), bodies(rows));
   assert.equal(result[16], rows[16]);
   assert.equal(calls.length, 2);
   const [first, retry] = calls;
@@ -313,7 +317,7 @@ test("recipe wire format excludes graph fields and repeated inputs are counted o
   rows[0].recipe.lines[0].kind = "PURCHASE";
   const { input, calls } = setup({ meals: rows });
   const result = await generateRecipes(input, menu, coordination);
-  assert.deepEqual(result, plan.meals);
+  assert.deepEqual(bodies(result), bodies(plan.meals));
   const wire = JSON.stringify(zodResponseFormat(calls[0].schema, "recipes"));
   assert.doesNotMatch(wire, /PREPARED|componentId|components/);
   assert.equal(result[0].recipe.components[0].reserved, 220);
@@ -390,7 +394,7 @@ test("scheduled portions cross recipe batches and a DST boundary with exactly on
     rows.map((m) => ({ ...menu[0], slotId: m.slotId })),
     notes,
   );
-  assert.deepEqual(result, rows);
+  assert.deepEqual(bodies(result), bodies(rows));
   assert.equal(calls[1].input.allocations[0].prepared[0].amount, 220);
   assert.equal(
     result.flatMap((m) => m.recipe.lines).filter((l) => l.name === "chicken")

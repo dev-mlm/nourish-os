@@ -1,4 +1,11 @@
 import {
+  catalog,
+  RecipeCatalog,
+  repeats,
+  repeatedRepairs,
+  contentOf,
+} from "./identity.js";
+import {
   DraftMeal,
   AllocationError,
   scheduleReuse,
@@ -21,6 +28,7 @@ import {
   type Ports,
   type Purpose,
   type Recipe,
+  RecipeContent,
 } from "../contracts/index.js";
 
 const rules = `
@@ -51,8 +59,7 @@ minutes, servings including extras, people eating now, and estimated kcal per pe
 Use PURCHASE for all other raw inputs with consistent names, canonical retail units, dietary tags
 and precise amounts before retail rounding. Ordinary meals have no components. Cooking something for this meal never creates a reservation.
 A producer cannot consume its own reservation. Only the following calendar day can use it.
-Use stable descriptive recipe ids and version 1 for new recipes. Reuse ids only for identical
-recipes or revisions to that same recipe. Never edit a favorite in place.
+The planner assigns recipe identities and versions. Never edit a favorite in place.
 `;
 
 const allocationRules = `
@@ -115,7 +122,7 @@ const mealRows = (ids: string[], tools: string[]) =>
     .array(
       Meal.extend({
         slotId: slotId(ids),
-        recipe: Meal.shape.recipe.extend({ equipment: equipmentList(tools) }),
+        recipe: RecipeContent.extend({ equipment: equipmentList(tools) }),
       }),
     )
     .meta(count(ids));
@@ -227,7 +234,9 @@ export const generateMenu: Ports["generateMenu"] = async (input) => {
       "menu",
       `
 Design the complete menu, one entry per week slot. Describe main ingredients and method.
-Set favoriteId only to select an exact saved recipe, otherwise null.`,
+For intentional repeats of the same breakfast or snack, copy its title and description
+exactly. Describe variations explicitly. Set favoriteId only to select an exact saved recipe,
+otherwise null.`,
       { requested: ids, ...correction },
       z.strictObject({
         menu: z
@@ -267,11 +276,13 @@ with amounts in the cooked unit. Total consumption must fit the yield. Never all
 ingredient twice. Do not create a reservation for the portion eaten at the producer.
 Example: dinner cooks 600 g raw chicken, yield 440 G, consumer tomorrow-lunch 220.
 Incorrect: breakfast produces a component consumed by the same breakfast.
-Match fixed favorites exactly, including their existing component IDs and measured lines.`,
+Keep repeatOf slots identical to their source. Do not give those repeats slot-specific
+preparation or reservations. Match fixed favorites exactly, including their existing component IDs and measured lines.`,
       {
         menu: ordered(ids, menu),
         fixed: fixedMeals(input, menu),
         eligibleConsumers: eligibleConsumers(input.week),
+        repeatOf: Object.fromEntries(repeats(input.week, menu)),
         requested: ids,
         ...correction,
       },
@@ -294,32 +305,19 @@ Match fixed favorites exactly, including their existing component IDs and measur
   return coordination;
 };
 
-function consistent(meals: Meal[], known: Recipe[]): Meal[] {
-  const versions = new Map<string, string>();
-  for (const recipe of [...known, ...meals.map((m) => m.recipe)]) {
-    const key = recipe.id + "/" + recipe.version;
-    const hash = digest(recipe);
-    if (versions.has(key) && versions.get(key) !== hash)
-      throw new Error("Conflicting recipe version");
-    versions.set(key, hash);
-  }
-  return meals;
-}
-
 export const generateRecipes: Ports["generateRecipes"] = async (
   input,
   menu,
   coordination,
 ) => {
   const ids = input.week.slots.map((slot) => slot.id);
-  const meals: Meal[] = [];
-  const needed: string[] = [];
-  for (const { slotId, favoriteId } of ordered(ids, menu)) {
-    if (favoriteId) meals.push({ slotId, recipe: favorite(input, favoriteId) });
-    else needed.push(slotId);
-  }
+  const meals = fixedMeals(input, ordered(ids, menu));
   const notes = ordered(ids, Coordination.parse(coordination));
   const schedule = scheduleReuse(input.week, input.config, notes, meals);
+  const copies = repeats(input.week, menu, schedule);
+  const fixed = new Set(meals.map((m) => m.slotId));
+  const needed = ids.filter((id) => !fixed.has(id) && !copies.has(id));
+  const book = catalog(input);
   for (let i = 0; i < needed.length; i += 12) {
     const requested = needed.slice(i, i + 12);
     const batch = await once("recipes", 1 + i / 12, async (correction) => {
@@ -330,6 +328,7 @@ export const generateRecipes: Ports["generateRecipes"] = async (
         {
           menu,
           coordination: notes,
+          repeatOf: Object.fromEntries(copies),
           allocations: requested.map((slotId) => ({
             slotId,
             ...schedule.get(slotId),
@@ -345,9 +344,13 @@ export const generateRecipes: Ports["generateRecipes"] = async (
         assemble(row, schedule, input.config),
       );
     });
-    meals.push(...batch);
+    for (const { slotId, recipe } of batch)
+      meals.push({ slotId, recipe: book.identify(recipe) });
   }
-  return consistent(ordered(ids, meals), input.context.favorites);
+  const generated = new Map(meals.map((m) => [m.slotId, m.recipe]));
+  for (const [slotId, source] of copies)
+    meals.push({ slotId, recipe: generated.get(source)! });
+  return ordered(ids, meals);
 };
 
 // Include all consumers even when the producer's component IDs change.
@@ -375,30 +378,27 @@ function affected(plan: Plan, targets: string[]): string[] {
 }
 
 function merge(
-  input: Input,
+  book: RecipeCatalog,
   previous: Meal[],
   requested: string[],
-  changes: Meal[],
+  changes: { slotId: string; recipe: RecipeContent }[],
+  revisions: ReadonlySet<string>,
 ): Meal[] {
   const patch = new Map(
     ordered(requested, changes).map((m) => [m.slotId, m.recipe]),
   );
-  const next = previous.map((meal) => {
-    const recipe = patch.get(meal.slotId);
-    if (!recipe) return meal;
-    const old = meal.recipe;
-    if (recipe.id !== old.id) return { slotId: meal.slotId, recipe };
-    if (digest({ ...recipe, version: old.version }) === digest(old))
+  return previous.map((meal) => {
+    const content = patch.get(meal.slotId);
+    if (!content || digest(contentOf(meal.recipe)) === digest(content))
       return meal;
     return {
       slotId: meal.slotId,
-      recipe: { ...recipe, version: old.version + 1 },
+      recipe: book.identify(
+        content,
+        revisions.has(meal.slotId) ? meal.recipe : undefined,
+      ),
     };
   });
-  return consistent(next, [
-    ...input.context.favorites,
-    ...previous.map((m) => m.recipe),
-  ]);
 }
 
 export const proposeReplacements: Ports["proposeReplacements"] = async (
@@ -437,7 +437,7 @@ Never select an option. Return an empty options array if none work.`,
     for (const option of response.options) {
       for (const { slotId, recipe } of ordered(requested, option.meals)) {
         const original = plan.meals.find((m) => m.slotId === slotId)!.recipe;
-        const routes = (r: Recipe) => ({
+        const routes = (r: RecipeContent) => ({
           incoming: r.lines
             .filter((l) => l.kind === "PREPARED")
             .map(({ componentId, unit, amount }) => ({
@@ -466,8 +466,15 @@ Never select an option. Return an empty options array if none work.`,
       .replace(/[^\p{L}\p{N}]/gu, "");
   const seen = new Set([title(plan.meals)]);
   const ids = new Set<string>();
+  const book = catalog(input, plan.meals);
   const options = result.options.map((option) => {
-    const meals = merge(input, plan.meals, requested, option.meals);
+    const meals = merge(
+      book,
+      plan.meals,
+      requested,
+      option.meals,
+      new Set<string>(),
+    );
     if (ids.has(option.id) || seen.has(title(meals)))
       throw new Error("Duplicate replacement");
     ids.add(option.id);
@@ -485,13 +492,28 @@ export const repair: Ports["repair"] = async (input, plan, issues) => {
   const targets = errors.some((issue) => !issue.slotIds.length)
     ? plan.meals.map((m) => m.slotId)
     : errors.flatMap((issue) => issue.slotIds);
-  const ids = affected(plan, targets);
+  const affectedIds = affected(plan, targets);
+  const copies = repeatedRepairs(plan.week, plan.meals, affectedIds, errors);
+  const ids = affectedIds.filter((id) => !copies.has(id));
+  // Replacing a duplicate dinner or a meal in cooldown must also change
+  // the identity used by the independent history and uniqueness checks.
+  const revisions = new Set(
+    ids.filter(
+      (id) =>
+        !errors.some(
+          (issue) =>
+            ["dinner", "cooldown"].includes(issue.code) &&
+            issue.slotIds.includes(id),
+        ),
+    ),
+  );
   const reset = new Set(
     errors
       .filter((i) => accounting.has(i.code) || i.code === "excluded")
       .flatMap((i) => i.slotIds),
   );
   const schedule = repairSchedule(plan.meals, reset);
+  const book = catalog(input, plan.meals);
   let meals = plan.meals;
   for (let i = 0; i < ids.length; i += 12) {
     const requested = ids.slice(i, i + 12);
@@ -516,7 +538,7 @@ export const repair: Ports["repair"] = async (input, plan, issues) => {
           allocationRules +
           `
 Edit only editableMeals to resolve the supplied issues with minimal changes. Return exactly
-${requested.length} meals, including unchanged requested meals. Keep stable IDs for revisions.
+${requested.length} meals, including unchanged requested meals. Preserve the existing dish unless the issue requires replacing it.
 referenceOnly describes fixed ingredients and dependencies. Do not reproduce those meals.`,
         {
           editableMeals,
@@ -544,8 +566,14 @@ referenceOnly describes fixed ingredients and dependencies. Do not reproduce tho
       const corrected = ordered(requested, result.meals).map((row) =>
         assemble(row, schedule, input.config),
       );
-      return merge(input, meals, requested, corrected);
+      return merge(book, meals, requested, corrected, revisions);
     });
   }
-  return meals;
+  const correctedBySlot = new Map(meals.map((m) => [m.slotId, m.recipe]));
+  return meals.map((meal) => {
+    const source = copies.get(meal.slotId);
+    return source
+      ? { slotId: meal.slotId, recipe: correctedBySlot.get(source)! }
+      : meal;
+  });
 };
