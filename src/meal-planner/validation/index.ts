@@ -236,12 +236,14 @@ export const validatePlan: Ports["validatePlan"] = (
           "components",
         );
       let batchKcal = 0;
-      for (const rawName of c.rawNames.map(normal)) {
+      for (const [sourceIndex, rawName] of c.rawNames.map(normal).entries()) {
         if (!raw.has(rawName) || allocated.has(rawName))
           add(
             "source",
-            path,
-            "Each component raw name must identify an unallocated recipe input.",
+            path + ".rawNames." + sourceIndex,
+            !raw.has(rawName)
+              ? "Component source missing from measured raw lines."
+              : "Raw input already allocated to a component.",
             [slotId],
             "components",
           );
@@ -289,7 +291,9 @@ export const validatePlan: Ports["validatePlan"] = (
         add(
           "carryover",
           path,
-          "Only the following calendar day may consume a reservation.",
+          producer.slotId === slotId
+            ? "A meal cannot consume its own reservation."
+            : "Only the following calendar day may consume a reservation.",
           affected,
           "components",
         );

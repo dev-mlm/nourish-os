@@ -185,3 +185,32 @@ export function fake(outputs = [], files = {}) {
     ),
   };
 }
+
+// Model stages submit a schedule and only additional raw ingredients.
+export const coordination = plan.meals.map(({ slotId, recipe }) => ({
+  slotId,
+  instructions: "Use coordinated portions.",
+  reservations: recipe.components.map(
+    ({ id, name, yield: quantity, unit }) => ({
+      id,
+      name,
+      yield: quantity,
+      unit,
+      inputs: [recipe.lines[0]],
+      consumers: [{ slotId: plan.meals[1].slotId, amount: 220 }],
+    }),
+  ),
+}));
+export function drafts(rows) {
+  return rows.map(({ slotId, recipe: { components, lines, ...recipe } }) => ({
+    slotId,
+    recipe: {
+      ...recipe,
+      lines: lines.filter(
+        (l) =>
+          l.kind !== "PREPARED" &&
+          !components.some((c) => c.rawNames.includes(l.name)),
+      ),
+    },
+  }));
+}

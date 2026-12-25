@@ -51,6 +51,7 @@ try {
     "Existing plan protected",
     "Shopping cutoff passed",
     "Draft invalid or expired",
+    "Invalid ingredient allocation",
   ]);
   // Generation shape errors carry only the stage name, never household
   // content, so they are safe to print verbatim.

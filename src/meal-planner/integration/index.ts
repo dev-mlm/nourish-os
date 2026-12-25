@@ -1,3 +1,4 @@
+import { diagnostics } from "./diagnostics.js";
 import { z } from "zod";
 import {
   digest,
@@ -210,38 +211,16 @@ export async function run(
         "Planner validation before repair",
         JSON.stringify({
           round: i + 1,
-          issues: issues
-            .filter((issue) => issue.severity === "error")
-            .map(({ code, path, scope, slotIds }) => ({
-              code,
-              path,
-              scope,
-              slotIds,
-            })),
+          issues: diagnostics(plan, issues),
         }),
       );
       plan = revision(await p.repair(input, plan, issues));
       issues = validate(plan);
     }
     if (errors(issues) || rt.now() >= expiry) {
-      // Attach a content-free summary so the runner log shows which
-      // validation rules failed without exposing household details.
-      const error = new Error("Draft invalid or expired") as Error & {
-        validationIssues?: {
-          code: string;
-          path: string;
-          severity: string;
-          scope: string;
-        }[];
-      };
-      error.validationIssues = issues
-        .filter((i) => i.severity === "error")
-        .map(({ code, path, severity, scope }) => ({
-          code,
-          path,
-          severity,
-          scope,
-        }));
+      const error = Object.assign(new Error("Draft invalid or expired"), {
+        validationIssues: diagnostics(plan, issues),
+      });
       throw error;
     }
     const next = Review.parse({

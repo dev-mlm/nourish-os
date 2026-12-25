@@ -195,3 +195,45 @@ test("raw energy allocated between producer and consumer exactly once, cost and 
     2,
   );
 });
+
+test("basic utensils and cookware aliases do not allow unavailable appliances or hot lunches", () => {
+  assert.deepEqual(
+    check(
+      ([r]) =>
+        (r.equipment = [
+          "chef’s knife",
+          "cutting board",
+          "mixing bowls",
+          "measuring cups",
+          "large skillet",
+          "saucepan",
+          "stovetop",
+          "InstantPot",
+          "air-fryer",
+        ]),
+    ).errors,
+    [],
+  );
+  assert.ok(
+    check(([r]) => (r.equipment = ["blender"])).errors.includes("equipment"),
+  );
+  assert.ok(
+    check(([r], c) => {
+      r.equipment = ["skillet"];
+      c.config.equipment = ["oven"];
+    }).errors.includes("equipment"),
+  );
+  assert.ok(
+    check(([, r]) => (r.equipment = ["frying pan"])).errors.includes(
+      "lunch-cooking",
+    ),
+  );
+  assert.deepEqual(
+    check(([, r], c) => {
+      c.config.equipment = ["microwave"];
+      r.steps = ["Reheat cooked chicken in the microwave oven."];
+      r.equipment = ["microwave oven"];
+    }).errors.filter((e) => e === "lunch-cooking" || e === "reheat"),
+    [],
+  );
+});

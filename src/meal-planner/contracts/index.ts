@@ -108,6 +108,7 @@ export const Line = z.discriminatedUnion("kind", [
   }),
 ]);
 export type Line = z.infer<typeof Line>;
+export const RawLine = z.union([Line.options[0], Line.options[1]]);
 export const Component = z.strictObject({
   id: Id,
   name: str,
@@ -244,8 +245,21 @@ export const Menu = z.array(
   }),
 );
 export type Menu = z.infer<typeof Menu>;
+// Transient model contract. The planner derives rawNames, reserved totals
+// and PREPARED lines from this single schedule before writing v1 recipes.
+export const Reservation = Component.omit({
+  rawNames: true,
+  reserved: true,
+}).extend({
+  inputs: z.array(RawLine).min(1),
+  consumers: z.array(z.strictObject({ slotId: Id, amount: positive })).min(1),
+});
 export const Coordination = z.array(
-  z.strictObject({ slotId: Id, instructions: str }),
+  z.strictObject({
+    slotId: Id,
+    instructions: str,
+    reservations: z.array(Reservation),
+  }),
 );
 export type Coordination = z.infer<typeof Coordination>;
 export type Purpose =

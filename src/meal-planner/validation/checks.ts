@@ -7,10 +7,60 @@ export const normal = (value: string) =>
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
-export const equipment = (value: string) =>
-  normal(value)
-    .replace(/^insta pot$/, "instant pot")
-    .replace(/^(pot|pan)s$/, "$1");
+const aliasesByTool = new Map([
+  ["insta pot", "instant pot"],
+  ["instapot", "instant pot"],
+  ["instantpot", "instant pot"],
+  ["stovetop", "stove"],
+  ["stove top", "stove"],
+  ["cooktop", "stove"],
+  ["microwave oven", "microwave"],
+  ["airfryer", "air fryer"],
+  ["skillet", "pan"],
+  ["frying pan", "pan"],
+  ["saute pan", "pan"],
+  ["saucepan", "pot"],
+  ["baking sheet", "sheet pan"],
+  ["baking tray", "sheet pan"],
+]);
+export function equipment(value: string) {
+  const tool = normal(value)
+    .replace(/^(small|medium|large) /, "")
+    .replace(/^(pots|pans|skillets|saucepans)$/, (s) => s.slice(0, -1));
+  return aliasesByTool.get(tool) ?? tool;
+}
+// Ordinary hand utensils need no appliance setting. Never generalize an
+// unknown powered tool or special-purpose cookware to a basic implement.
+const basic =
+  /^(?:knife|knives|chef s knife|chef knife|cutting board|chopping board|mixing bowl|serving bowl|bowl|plate|fork|spoon|wooden spoon|spatula|tongs|whisk|ladle|measuring cup|measuring spoon|peeler|can opener|colander|strainer|grater|storage container)s?$/;
+const cookingTools = [
+  "microwave",
+  "oven",
+  "air fryer",
+  "stove",
+  "blender",
+  "grill",
+  "instant pot",
+  "slow cooker",
+  "food processor",
+  "rice cooker",
+  "toaster",
+  "toaster oven",
+  "pressure cooker",
+  "electric kettle",
+  "stand mixer",
+  "immersion blender",
+  "waffle iron",
+  "sheet pan",
+  "wok",
+  "dutch oven",
+  "pan",
+  "pot",
+];
+export function safeTool(tool: string) {
+  const name = equipment(tool);
+  return cookingTools.includes(name) ? name : "unrecognized tool";
+}
 
 const dairy =
   "dairy|milk|cream|yogurt|yoghurt|cheese|butter|whey|casein|ghee|feta|mozzarella|parmesan";
@@ -86,10 +136,14 @@ export function checkInstructions(
   ) => void,
 ) {
   const instructions = normal([...r.steps, r.assembly].join(" "));
-  const method = normal(r.method + " " + instructions);
+  const method = normal(r.method + " " + instructions)
+    .replace(/\bmicrowave oven\b/g, "microwave")
+    .replace(/\b(stove top|stovetop|cooktop)\b/g, "stove")
+    .replace(/\b(instapot|instantpot|insta pot)\b/g, "instant pot")
+    .replace(/\bairfryer\b/g, "air fryer");
   const available = config.equipment.map(equipment);
   for (const tool of r.equipment) {
-    if (!available.includes(equipment(tool)))
+    if (!basic.test(equipment(tool)) && !available.includes(equipment(tool)))
       report("equipment", "equipment", "Unavailable equipment: " + tool);
   }
   for (const tool of [
@@ -102,6 +156,9 @@ export function checkInstructions(
     "instant pot",
     "slow cooker",
     "food processor",
+    "rice cooker",
+    "toaster",
+    "pressure cooker",
   ]) {
     if (includes(method, tool) && !available.includes(tool))
       report("equipment", "steps", "Unavailable equipment: " + tool);
@@ -127,10 +184,13 @@ export function checkInstructions(
     )
       report("reheat", "steps", "Only enabled microwave reheating is allowed.");
     const cook =
-      /\b(cook|cooking|boil|boiling|saute|sauteing|fry|frying|bake|baking|poach|steam|grill|roast|toast|sear|simmer|broil|scramble|pan fry|stir fry|preheat|stove|oven|air fryer|instant pot|raw meat|raw chicken)\b/;
+      /\b(cook|cooking|boil|boiling|saute|sauteing|fry|frying|bake|baking|poach|steam|grill|roast|toast|sear|simmer|broil|scramble|pan fry|stir fry|preheat|stove|oven|air fryer|instant pot|raw meat|raw chicken|rice cooker|pressure cooker|slow cooker|stir frying|roasting|grilling|simmering|steaming)\b/;
     if (
       cook.test(
-        method.replace(/\b(no cook|no cooking|without cooking)\b/g, ""),
+        method.replace(
+          /\b(no cook|no cooking|without cooking|pre cooked|ready to eat)\b/g,
+          "",
+        ),
       ) ||
       /\b(microwave|heat) .*\b(until tender|until soft|until cooked|until done)\b/.test(
         method,
@@ -138,7 +198,9 @@ export function checkInstructions(
       r.equipment
         .map(equipment)
         .some((tool) =>
-          /^(pot|pan|stove|oven|instant pot|air fryer|grill)$/.test(tool),
+          /^(pot|pan|stove|oven|instant pot|air fryer|grill|rice cooker|slow cooker|pressure cooker|toaster|toaster oven|sheet pan|wok|dutch oven)$/.test(
+            tool,
+          ),
         ) ||
       /\bmicrowav\w* .*\b(raw|until cooked|until done)\b/.test(method)
     )
