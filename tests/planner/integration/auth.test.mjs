@@ -21,6 +21,15 @@ test("only allowed Muse principal on the default branch may dispatch an event", 
     client_payload: { event: approve },
   };
   assert.deepEqual(authorize(env, body).payload, approve);
+  assert.equal(authorize(env, body).diagnostics, false);
+  assert.equal(
+    authorize({ ...env, PLANNER_MUSE_DIAGNOSTICS: "true" }, body).diagnostics,
+    true,
+  );
+  assert.equal(
+    authorize({ ...env, PLANNER_MUSE_DIAGNOSTICS: "1" }, body).diagnostics,
+    false,
+  );
   for (const patch of [
     { MUSE_ACTOR_ID: "" },
     { GITHUB_REF: "refs/heads/dev" },

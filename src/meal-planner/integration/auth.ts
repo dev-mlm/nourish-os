@@ -46,7 +46,12 @@ export function authorize(env: NodeJS.ProcessEnv, body: unknown) {
       const { event: payload } = z
         .strictObject({ event: Event })
         .parse(event.client_payload);
-      return { branch, action: "event" as const, payload };
+      return {
+        branch,
+        action: "event" as const,
+        payload,
+        diagnostics: env.PLANNER_MUSE_DIAGNOSTICS === "true",
+      };
     }
     case "workflow_dispatch": {
       const { operation, diagnostics } = z

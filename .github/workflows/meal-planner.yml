@@ -45,10 +45,14 @@ jobs:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           PLANNER_AUTO_ENABLED: ${{ vars.PLANNER_AUTO_ENABLED }}
           PLANNER_ENABLED: ${{ vars.PLANNER_ENABLED }}
+          PLANNER_MUSE_DIAGNOSTICS: ${{ vars.PLANNER_MUSE_DIAGNOSTICS }}
           MUSE_ACTOR_ID: ${{ vars.MUSE_ACTOR_ID }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       - name: Upload planner diagnostics
-        if: failure() && steps.planner.outcome == 'failure' && github.event_name == 'workflow_dispatch' && inputs.diagnostics
+        if: >-
+          failure() && steps.planner.outcome == 'failure' &&
+          ((github.event_name == 'workflow_dispatch' && inputs.diagnostics) ||
+           (github.event_name == 'repository_dispatch' && vars.PLANNER_MUSE_DIAGNOSTICS == 'true'))
         uses: actions/upload-artifact@v4
         with:
           name: planner-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}

@@ -1,4 +1,5 @@
 import test from "node:test";
+import { withDiagnostics } from "../../../src/meal-planner/trace.ts";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import {
@@ -148,11 +149,88 @@ test("aliases aggregate before retail rounding, vendor and brand constraints ret
   );
 });
 
-test("incompatible amounts and pantry alias conflicts fail closed", async () => {
-  await assert.rejects(
-    buildCart(prepare(projection("ML")), [pref], now, model),
-    /units/,
+test("mixed carrots preserve amounts, attribution and a single reusable preference", async () => {
+  const purchases = [8, 8, 2].map((amount, i) => ({
+    ...line,
+    name: "carrots",
+    amount,
+    unit: i === 2 ? "COUNT" : "OZ",
+    title: i === 2 ? "Lo Mein" : "Wraps",
+  }));
+  const input = prepare({ purchases, pantry: [] });
+  const { cart, preferences } = await buildCart(input, [], now, model);
+  assert.equal(preferences.length, 1);
+  assert.deepEqual(
+    cart.normalItems.map((i) => [i.quantity, i.unit, i.sourceRecipes]),
+    [
+      [16, "OZ", ["Wraps"]],
+      [2, "COUNT", ["Lo Mein"]],
+    ],
   );
+  assert.equal(new Set(cart.normalItems.map((i) => i.id)).size, 2);
+  const next = await buildCart(input, preferences, now, model);
+  assert.deepEqual(next.cart.normalItems, cart.normalItems);
+  assert.deepEqual(next.preferences, preferences);
+});
+
+test("package counts combine with measured contents while other dimensions stay separate", async () => {
+  const mixed = projection("ML");
+  mixed.purchases.push(
+    { ...line, name: "Beans", amount: 1, unit: "CAN", title: "Rice" },
+    { ...line, name: "Pinto", amount: 0.001, unit: "L", title: "Soup" },
+  );
+  const { cart, preferences } = await buildCart(
+    prepare(mixed),
+    [pref],
+    now,
+    model,
+  );
+  assert.deepEqual(preferences, [pref]);
+  const [cans, volume] = cart.specialtyItems;
+  assert.deepEqual(
+    [cans.unit, cans.quantity, cans.packageSize],
+    ["CAN", 2, 300],
+  );
+  assert.deepEqual(
+    [volume.unit, volume.quantity, volume.sourceRecipes],
+    ["ML", 1.2, ["Soup"]],
+  );
+  assert.ok(!("packageSize" in volume));
+  assert.ok(!("packageSizeUnit" in volume));
+  assert.equal(volume.requiredVendor, pref.requiredVendor);
+  assert.equal(volume.allowSubstitutions, false);
+  assert.deepEqual(volume.dietaryTags, ["organic", "low sodium"]);
+});
+
+test("failed publication diagnostics include unit splits and malformed package details", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "cart-"));
+  t.after(() => rmSync(dir, { recursive: true }));
+  await assert.rejects(
+    withDiagnostics(dir, "event", async () => {
+      await buildCart(prepare(projection("ML")), [pref], now, model);
+      await buildCart(
+        prepare(projection("ML")),
+        [{ ...pref, packageSize: undefined }],
+        now,
+        model,
+      );
+    }),
+    /Incomplete package size/,
+  );
+  const report = JSON.parse(
+    readFileSync(join(dir, "planner-diagnostics.json"), "utf8"),
+  );
+  assert.deepEqual(
+    report.events.map((e) => e.reason),
+    ["split", "quantity-error"],
+  );
+  assert.equal(report.events[0].ingredient, "Beans");
+  assert.deepEqual(report.events[0].units, ["G", "ML"]);
+  assert.equal(report.failure.reason, "Incomplete package size");
+  assert.doesNotMatch(JSON.stringify(report), /Soup|Best|organic|INSTACART/);
+});
+
+test("pantry alias conflicts fail closed", async () => {
   const mixed = projection();
   mixed.pantry.push(mixed.purchases.pop());
   await assert.rejects(
