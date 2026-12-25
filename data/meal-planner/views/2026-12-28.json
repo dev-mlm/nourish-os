@@ -1903,7 +1903,7 @@
   "expiresAt": "2026-12-27T07:00:00.000Z",
   "status": "vetoed",
   "requests": [
-    "no-alternatives"
+    "alternatives-ready"
   ],
   "feedbackAfter": "2027-01-04T00:00:00.000Z",
   "veto": {
@@ -1917,8 +1917,2993 @@
     "slotId": "2027-01-02-dinner",
     "reason": "I don't like taco bowls."
   },
-  "explanation": "Checking alternatives. If processing fails, request regeneration.",
-  "options": [],
+  "explanation": "Two feasible replacements are available. Both preserve the dinner slot calories for 2 people at 600 kcal total, keep lunch/snack rules irrelevant here, and avoid any dependent-slot changes because 2027-01-02-dinner has no downstream consumers in the provided week scope. I did not select one.",
+  "options": [
+    {
+      "id": "replacement-1",
+      "impact": "Replaces the taco bowl dinner with a different Mexican-style chicken rice bowl using similar staples and produces no upstream or downstream reservation changes. Ingredient overlap stays high (chicken, rice, beans, salsa), but the texture profile shifts to roasted vegetables and avocado, reducing dependency on lettuce and cheese. No waste impact from linked meals because this slot has no consumers.",
+      "meals": [
+        {
+          "slotId": "2026-12-28-breakfast",
+          "recipe": {
+            "id": "recipe-49d4897850a549a44f68caa31a245c4f206b4a2dece2d0ac3fb92968a28a00af",
+            "version": 1,
+            "title": "Veggie Egg Muffins with Toast",
+            "cuisine": "American",
+            "method": "Bake egg muffins and toast bread; serve with fruit.",
+            "people": 2,
+            "servings": 2,
+            "calories": 400,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 15,
+            "totalMinutes": 30,
+            "equipment": [
+              "oven",
+              "microwave"
+            ],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "eggs",
+                "amount": 6,
+                "unit": "COUNT",
+                "display": "6 large eggs",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "baby spinach",
+                "amount": 2,
+                "unit": "OZ",
+                "display": "2 oz baby spinach",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "red bell pepper",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 red bell pepper, diced",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "shredded cheddar cheese",
+                "amount": 2,
+                "unit": "OZ",
+                "display": "2 oz shredded cheddar cheese",
+                "tags": [
+                  "dairy"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "whole-wheat bread",
+                "amount": 4,
+                "unit": "COUNT",
+                "display": "4 slices whole-wheat bread",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "apple",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 apple",
+                "tags": [
+                  "fruit"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Heat the oven to 375°F.",
+              "Whisk the eggs with spinach, bell pepper, cheese, salt, and pepper.",
+              "Divide into a greased muffin tin and bake until set.",
+              "Toast the bread.",
+              "Serve 3 muffins per person with toast and apple slices."
+            ],
+            "storage": "Cool any extra muffins, then refrigerate in a covered container and eat within 2 days.",
+            "assembly": "Plate the muffins, toast, and fruit together right before serving."
+          }
+        },
+        {
+          "slotId": "2026-12-28-lunch",
+          "recipe": {
+            "id": "recipe-ff01665be13bc9a9aadcc0b45f11b69c7fafcaf90887c61a4171e6a4410248ac",
+            "version": 1,
+            "title": "Turkey Hummus Wraps",
+            "cuisine": "Mediterranean",
+            "method": "Assemble cold wraps and serve with carrot sticks.",
+            "people": 2,
+            "servings": 2,
+            "calories": 500,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 10,
+            "totalMinutes": 10,
+            "equipment": [],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "whole-wheat tortillas",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 large whole-wheat tortillas",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "sliced turkey breast",
+                "amount": 8,
+                "unit": "OZ",
+                "display": "8 oz sliced turkey breast",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "hummus",
+                "amount": 4,
+                "unit": "OZ",
+                "display": "4 oz hummus",
+                "tags": [
+                  "spread"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "romaine lettuce",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 romaine leaves, chopped",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "cucumber",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 cucumber, sliced",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "carrots",
+                "amount": 8,
+                "unit": "OZ",
+                "display": "8 oz carrot sticks",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Lay out the tortillas.",
+              "Spread hummus over each tortilla.",
+              "Top with turkey, lettuce, and cucumber.",
+              "Roll tightly and cut in half.",
+              "Serve with carrot sticks on the side."
+            ],
+            "storage": "Best eaten immediately; refrigerate any wrapped leftovers and keep chilled for up to 1 day.",
+            "assembly": "Assemble the wraps just before eating and eat them cold."
+          }
+        },
+        {
+          "slotId": "2026-12-28-dinner",
+          "recipe": {
+            "id": "recipe-8c5d79136f12c5618d7a99858717e1f26e5cdc1279cb396c464173bb00a6301f",
+            "version": 1,
+            "title": "Sheet Pan Lemon Chicken with Potatoes and Green Beans",
+            "cuisine": "American",
+            "method": "Roast chicken and vegetables on one pan, then finish with lemon.",
+            "people": 2,
+            "servings": 3,
+            "calories": 600,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 15,
+            "totalMinutes": 45,
+            "equipment": [
+              "oven",
+              "pans"
+            ],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "chicken thighs",
+                "amount": 1.25,
+                "unit": "LB",
+                "display": "1.25 lb chicken thighs",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "baby potatoes",
+                "amount": 1.25,
+                "unit": "LB",
+                "display": "1.25 lb baby potatoes, halved",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "green beans",
+                "amount": 12,
+                "unit": "OZ",
+                "display": "12 oz green beans",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "lemon",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 lemon",
+                "tags": [
+                  "citrus"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "garlic",
+                "amount": 3,
+                "unit": "COUNT",
+                "display": "3 cloves garlic",
+                "tags": [
+                  "aromatic"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "olive oil",
+                "amount": 2,
+                "unit": "FL_OZ",
+                "display": "2 fl oz olive oil",
+                "tags": [
+                  "fat"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Heat the oven to 425°F.",
+              "Toss the potatoes and green beans with half the oil, garlic, salt, and pepper.",
+              "Arrange the chicken on a sheet pan and rub with the remaining oil.",
+              "Roast until the chicken is cooked through and the vegetables are tender.",
+              "Squeeze lemon over the pan before serving."
+            ],
+            "storage": "If any cooked chicken remains, cool it quickly and refrigerate for the next local day only.",
+            "assembly": "Serve the chicken with potatoes and green beans straight from the pan."
+          }
+        },
+        {
+          "slotId": "2026-12-28-snack-1",
+          "recipe": {
+            "id": "recipe-513d4419fdb5965056d233f79793ade75e509dc7f00a910b7548f08088a42b73",
+            "version": 1,
+            "title": "Greek Yogurt with Honey and Berries",
+            "cuisine": "Greek",
+            "method": "Portion yogurt and top with honey and berries.",
+            "people": 2,
+            "servings": 2,
+            "calories": 150,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 5,
+            "totalMinutes": 5,
+            "equipment": [],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "plain Greek yogurt",
+                "amount": 10,
+                "unit": "OZ",
+                "display": "10 oz plain Greek yogurt",
+                "tags": [
+                  "dairy"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "honey",
+                "amount": 1,
+                "unit": "FL_OZ",
+                "display": "1 fl oz honey",
+                "tags": [
+                  "sweetener"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "mixed berries",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 pint mixed berries",
+                "tags": [
+                  "fruit"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Divide the yogurt between two bowls.",
+              "Drizzle each bowl with honey.",
+              "Top with berries and serve immediately."
+            ],
+            "storage": "No storage needed; eat right away.",
+            "assembly": "Spoon into bowls and eat chilled."
+          }
+        },
+        {
+          "slotId": "2026-12-28-snack-2",
+          "recipe": {
+            "id": "recipe-88f45a410dc06915f46838c0d66e524b80a57a488aa88568d663cf4e63a2bd89",
+            "version": 1,
+            "title": "Apple Slices with Peanut Butter",
+            "cuisine": "American",
+            "method": "Slice apples and serve with peanut butter for dipping.",
+            "people": 2,
+            "servings": 2,
+            "calories": 200,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 5,
+            "totalMinutes": 5,
+            "equipment": [],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "apple",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 apples, sliced",
+                "tags": [
+                  "fruit"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "peanut butter",
+                "amount": 4,
+                "unit": "OZ",
+                "display": "4 oz peanut butter",
+                "tags": [
+                  "spread"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Slice the apples.",
+              "Portion the peanut butter into small dipping servings.",
+              "Serve immediately."
+            ],
+            "storage": "Best eaten fresh; cover any cut apples and refrigerate briefly if needed.",
+            "assembly": "Arrange the apple slices with peanut butter for dipping."
+          }
+        },
+        {
+          "slotId": "2026-12-29-breakfast",
+          "recipe": {
+            "id": "recipe-49d4897850a549a44f68caa31a245c4f206b4a2dece2d0ac3fb92968a28a00af",
+            "version": 1,
+            "title": "Veggie Egg Muffins with Toast",
+            "cuisine": "American",
+            "method": "Bake egg muffins and toast bread; serve with fruit.",
+            "people": 2,
+            "servings": 2,
+            "calories": 400,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 15,
+            "totalMinutes": 30,
+            "equipment": [
+              "oven",
+              "microwave"
+            ],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "eggs",
+                "amount": 6,
+                "unit": "COUNT",
+                "display": "6 large eggs",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "baby spinach",
+                "amount": 2,
+                "unit": "OZ",
+                "display": "2 oz baby spinach",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "red bell pepper",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 red bell pepper, diced",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "shredded cheddar cheese",
+                "amount": 2,
+                "unit": "OZ",
+                "display": "2 oz shredded cheddar cheese",
+                "tags": [
+                  "dairy"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "whole-wheat bread",
+                "amount": 4,
+                "unit": "COUNT",
+                "display": "4 slices whole-wheat bread",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "apple",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 apple",
+                "tags": [
+                  "fruit"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Heat the oven to 375°F.",
+              "Whisk the eggs with spinach, bell pepper, cheese, salt, and pepper.",
+              "Divide into a greased muffin tin and bake until set.",
+              "Toast the bread.",
+              "Serve 3 muffins per person with toast and apple slices."
+            ],
+            "storage": "Cool any extra muffins, then refrigerate in a covered container and eat within 2 days.",
+            "assembly": "Plate the muffins, toast, and fruit together right before serving."
+          }
+        },
+        {
+          "slotId": "2026-12-29-lunch",
+          "recipe": {
+            "id": "recipe-6000e8c71df629ecdecf7e071f7082aa200729b2149c2984d222df1e513f0453",
+            "version": 1,
+            "title": "Tuna Salad Pita Pockets",
+            "cuisine": "Mediterranean",
+            "method": "Mix tuna salad cold and stuff pita pockets.",
+            "people": 2,
+            "servings": 2,
+            "calories": 500,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 10,
+            "totalMinutes": 10,
+            "equipment": [],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "canned tuna",
+                "amount": 2,
+                "unit": "CAN",
+                "display": "2 cans tuna, drained",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "plain Greek yogurt",
+                "amount": 3,
+                "unit": "OZ",
+                "display": "3 oz plain Greek yogurt",
+                "tags": [
+                  "dairy"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "celery",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 celery stalks, chopped",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "lemon",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 lemon, juiced",
+                "tags": [
+                  "citrus"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "whole-wheat pitas",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 whole-wheat pitas",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "romaine lettuce",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 romaine leaves",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Mix the tuna, yogurt, celery, lemon juice, salt, and pepper in a bowl.",
+              "Split the pitas open.",
+              "Fill each pita with lettuce and tuna salad.",
+              "Serve immediately."
+            ],
+            "storage": "Keep leftover tuna salad refrigerated and use within 1 day.",
+            "assembly": "Assemble the pita pockets cold just before eating."
+          }
+        },
+        {
+          "slotId": "2026-12-29-dinner",
+          "recipe": {
+            "id": "recipe-a40a6287f655852f3d25834bfe125c6bb4a1fab599cec7f09a95f60164926637",
+            "version": 1,
+            "title": "Beef and Broccoli Rice Bowls",
+            "cuisine": "Chinese",
+            "method": "Cook rice, stir-fry beef and broccoli, then combine with sauce.",
+            "people": 2,
+            "servings": 3,
+            "calories": 600,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 20,
+            "totalMinutes": 40,
+            "equipment": [
+              "pots",
+              "pans",
+              "stove"
+            ],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "white rice",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 cup dry white rice",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "beef strips",
+                "amount": 12,
+                "unit": "OZ",
+                "display": "12 oz beef strips",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "broccoli florets",
+                "amount": 12,
+                "unit": "OZ",
+                "display": "12 oz broccoli florets",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "garlic",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 cloves garlic, minced",
+                "tags": [
+                  "aromatic"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "soy sauce",
+                "amount": 2,
+                "unit": "FL_OZ",
+                "display": "2 fl oz soy sauce",
+                "tags": [
+                  "condiment"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "fresh ginger",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 small piece fresh ginger, grated",
+                "tags": [
+                  "aromatic"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Cook the rice according to package directions.",
+              "Heat oil in a pan and sear the beef.",
+              "Add broccoli, garlic, and ginger and cook until crisp-tender.",
+              "Add soy sauce and toss everything together.",
+              "Serve the beef and broccoli over the rice."
+            ],
+            "storage": "Cool any extra rice and beef quickly and refrigerate for the next local day only.",
+            "assembly": "Spoon the rice into bowls and top with the beef and broccoli."
+          }
+        },
+        {
+          "slotId": "2026-12-29-snack-1",
+          "recipe": {
+            "id": "recipe-513d4419fdb5965056d233f79793ade75e509dc7f00a910b7548f08088a42b73",
+            "version": 1,
+            "title": "Greek Yogurt with Honey and Berries",
+            "cuisine": "Greek",
+            "method": "Portion yogurt and top with honey and berries.",
+            "people": 2,
+            "servings": 2,
+            "calories": 150,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 5,
+            "totalMinutes": 5,
+            "equipment": [],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "plain Greek yogurt",
+                "amount": 10,
+                "unit": "OZ",
+                "display": "10 oz plain Greek yogurt",
+                "tags": [
+                  "dairy"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "honey",
+                "amount": 1,
+                "unit": "FL_OZ",
+                "display": "1 fl oz honey",
+                "tags": [
+                  "sweetener"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "mixed berries",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 pint mixed berries",
+                "tags": [
+                  "fruit"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Divide the yogurt between two bowls.",
+              "Drizzle each bowl with honey.",
+              "Top with berries and serve immediately."
+            ],
+            "storage": "No storage needed; eat right away.",
+            "assembly": "Spoon into bowls and eat chilled."
+          }
+        },
+        {
+          "slotId": "2026-12-30-lunch",
+          "recipe": {
+            "id": "recipe-7e3e1a5d054a476f8a2c332563efe3bc008a8771f26cda4272c7b5fce196f554",
+            "version": 1,
+            "title": "Chicken Salad Sandwiches",
+            "cuisine": "American",
+            "method": "Mix chicken salad cold and build sandwiches.",
+            "people": 2,
+            "servings": 2,
+            "calories": 500,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 15,
+            "totalMinutes": 15,
+            "equipment": [],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "cooked chicken breast",
+                "amount": 10,
+                "unit": "OZ",
+                "display": "10 oz cooked chicken breast, chopped",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "celery",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 celery stalks, chopped",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "plain Greek yogurt",
+                "amount": 3,
+                "unit": "OZ",
+                "display": "3 oz plain Greek yogurt",
+                "tags": [
+                  "dairy"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "whole-grain bread",
+                "amount": 4,
+                "unit": "COUNT",
+                "display": "4 slices whole-grain bread",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "lettuce",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 lettuce leaves",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Mix the chicken, celery, yogurt, salt, and pepper.",
+              "Lay out the bread slices.",
+              "Divide the chicken salad onto two slices and add lettuce.",
+              "Top with the remaining bread slices and cut in half."
+            ],
+            "storage": "Keep any leftover chicken salad refrigerated and use within 1 day.",
+            "assembly": "Assemble the sandwiches cold right before eating."
+          }
+        },
+        {
+          "slotId": "2026-12-30-dinner",
+          "recipe": {
+            "id": "recipe-981602f913c3096bdb43769df8693ab790e42a11f094ec7fafc345bbd3fec529",
+            "version": 1,
+            "title": "Turkey Chili with Cornbread",
+            "cuisine": "American",
+            "method": "Simmer chili in one pot and warm cornbread to serve alongside.",
+            "people": 2,
+            "servings": 3,
+            "calories": 600,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 20,
+            "totalMinutes": 55,
+            "equipment": [
+              "pots",
+              "oven"
+            ],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "ground turkey",
+                "amount": 1,
+                "unit": "LB",
+                "display": "1 lb ground turkey",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "kidney beans",
+                "amount": 1,
+                "unit": "CAN",
+                "display": "1 can kidney beans, drained",
+                "tags": [
+                  "beans"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "diced tomatoes",
+                "amount": 1,
+                "unit": "CAN",
+                "display": "1 can diced tomatoes",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "yellow onion",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 yellow onion, diced",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "chili powder",
+                "amount": 1,
+                "unit": "FL_OZ",
+                "display": "1 fl oz chili powder",
+                "tags": [
+                  "spice"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "cornbread mix",
+                "amount": 1,
+                "unit": "BOX",
+                "display": "1 box cornbread mix",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Heat the oven and prepare the cornbread mix according to the package.",
+              "Brown the turkey in a pot with the onion.",
+              "Add tomatoes, beans, chili powder, salt, pepper, and enough water to simmer.",
+              "Cook until thickened and the flavors blend.",
+              "Bake or warm the cornbread and serve it with the chili."
+            ],
+            "storage": "Refrigerate any extra chili promptly and use within 1 day if reserved for a next-day meal.",
+            "assembly": "Ladle the chili into bowls and serve with cornbread on the side."
+          }
+        },
+        {
+          "slotId": "2026-12-31-lunch",
+          "recipe": {
+            "id": "recipe-382d978fd6cb386d52c7ead57ed5f04c662affb9a2207ded4ffdbd0d4dff302f",
+            "version": 1,
+            "title": "Caprese Chickpea Salad",
+            "cuisine": "Italian",
+            "method": "Toss the salad cold and serve with crackers.",
+            "people": 2,
+            "servings": 2,
+            "calories": 500,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 10,
+            "totalMinutes": 10,
+            "equipment": [],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "chickpeas",
+                "amount": 1,
+                "unit": "CAN",
+                "display": "1 can chickpeas, drained",
+                "tags": [
+                  "beans"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "cherry tomatoes",
+                "amount": 8,
+                "unit": "OZ",
+                "display": "8 oz cherry tomatoes, halved",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "fresh mozzarella",
+                "amount": 6,
+                "unit": "OZ",
+                "display": "6 oz fresh mozzarella, cubed",
+                "tags": [
+                  "dairy"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "fresh basil",
+                "amount": 1,
+                "unit": "BUNCH",
+                "display": "1 bunch fresh basil, torn",
+                "tags": [
+                  "herb"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "olive oil",
+                "amount": 1.5,
+                "unit": "FL_OZ",
+                "display": "1.5 fl oz olive oil",
+                "tags": [
+                  "fat"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "balsamic vinegar",
+                "amount": 1,
+                "unit": "FL_OZ",
+                "display": "1 fl oz balsamic vinegar",
+                "tags": [
+                  "condiment"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "crackers",
+                "amount": 1,
+                "unit": "BOX",
+                "display": "1 box crackers",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Combine the chickpeas, tomatoes, mozzarella, and basil in a bowl.",
+              "Drizzle with olive oil and balsamic vinegar.",
+              "Season with salt and pepper and toss gently.",
+              "Serve with crackers."
+            ],
+            "storage": "Best eaten the same day; refrigerate leftovers and use within 1 day.",
+            "assembly": "Spoon into bowls and serve with crackers on the side."
+          }
+        },
+        {
+          "slotId": "2026-12-31-dinner",
+          "recipe": {
+            "id": "recipe-89b17ddd95e0b7159d6fe215eb6f7e9fc020da6bba16c8dfabffca2b0139b2e3",
+            "version": 1,
+            "title": "Pork Tenderloin with Roasted Sweet Potatoes and Brussels Sprouts",
+            "cuisine": "American",
+            "method": "Roast pork and vegetables together until browned and tender.",
+            "people": 2,
+            "servings": 3,
+            "calories": 600,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 15,
+            "totalMinutes": 45,
+            "equipment": [
+              "oven",
+              "pans"
+            ],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "pork tenderloin",
+                "amount": 1.25,
+                "unit": "LB",
+                "display": "1.25 lb pork tenderloin",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "sweet potatoes",
+                "amount": 1.5,
+                "unit": "LB",
+                "display": "1.5 lb sweet potatoes, cubed",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "Brussels sprouts",
+                "amount": 12,
+                "unit": "OZ",
+                "display": "12 oz Brussels sprouts, halved",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "garlic",
+                "amount": 3,
+                "unit": "COUNT",
+                "display": "3 cloves garlic, minced",
+                "tags": [
+                  "aromatic"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "paprika",
+                "amount": 1,
+                "unit": "FL_OZ",
+                "display": "1 fl oz paprika",
+                "tags": [
+                  "spice"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "olive oil",
+                "amount": 2,
+                "unit": "FL_OZ",
+                "display": "2 fl oz olive oil",
+                "tags": [
+                  "fat"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Heat the oven to 425°F.",
+              "Toss the sweet potatoes and Brussels sprouts with oil, garlic, paprika, salt, and pepper.",
+              "Roast the vegetables until they start to brown.",
+              "Add the pork tenderloin to the pan and roast until cooked through.",
+              "Slice the pork and serve it with the vegetables."
+            ],
+            "storage": "If any pork remains, refrigerate it promptly and use only for the next local day.",
+            "assembly": "Slice the pork and plate it with the roasted vegetables."
+          }
+        },
+        {
+          "slotId": "2027-01-01-lunch",
+          "recipe": {
+            "id": "recipe-ff01665be13bc9a9aadcc0b45f11b69c7fafcaf90887c61a4171e6a4410248ac",
+            "version": 1,
+            "title": "Turkey Hummus Wraps",
+            "cuisine": "Mediterranean",
+            "method": "Assemble cold wraps and serve with carrot sticks.",
+            "people": 2,
+            "servings": 2,
+            "calories": 500,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 10,
+            "totalMinutes": 10,
+            "equipment": [],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "whole-wheat tortillas",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 large whole-wheat tortillas",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "sliced turkey breast",
+                "amount": 8,
+                "unit": "OZ",
+                "display": "8 oz sliced turkey breast",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "hummus",
+                "amount": 4,
+                "unit": "OZ",
+                "display": "4 oz hummus",
+                "tags": [
+                  "spread"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "romaine lettuce",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 romaine leaves, chopped",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "cucumber",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 cucumber, sliced",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "carrots",
+                "amount": 8,
+                "unit": "OZ",
+                "display": "8 oz carrot sticks",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Lay out the tortillas.",
+              "Spread hummus over each tortilla.",
+              "Top with turkey, lettuce, and cucumber.",
+              "Roll tightly and cut in half.",
+              "Serve with carrot sticks on the side."
+            ],
+            "storage": "Best eaten immediately; refrigerate any wrapped leftovers and keep chilled for up to 1 day.",
+            "assembly": "Assemble the wraps just before eating and eat them cold."
+          }
+        },
+        {
+          "slotId": "2027-01-01-dinner",
+          "recipe": {
+            "id": "recipe-5fa669e28be9e5a1f19034f6f1e23f54b3444925bdc131b1378e326ec394d94c",
+            "version": 1,
+            "title": "Salmon with Couscous and Roasted Asparagus",
+            "cuisine": "American",
+            "method": "Bake salmon, roast asparagus, and fluff couscous before serving.",
+            "people": 2,
+            "servings": 2,
+            "calories": 600,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 15,
+            "totalMinutes": 35,
+            "equipment": [
+              "oven",
+              "pots"
+            ],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "salmon fillets",
+                "amount": 12,
+                "unit": "OZ",
+                "display": "12 oz salmon fillets",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "couscous",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 cup dry couscous",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "asparagus",
+                "amount": 1,
+                "unit": "LB",
+                "display": "1 lb asparagus, trimmed",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "lemon",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 lemon",
+                "tags": [
+                  "citrus"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "olive oil",
+                "amount": 1.5,
+                "unit": "FL_OZ",
+                "display": "1.5 fl oz olive oil",
+                "tags": [
+                  "fat"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "garlic",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 cloves garlic",
+                "tags": [
+                  "aromatic"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Heat the oven to 425°F.",
+              "Toss the asparagus with half the oil, garlic, salt, and pepper and spread on a baking sheet.",
+              "Bake the salmon and asparagus until the salmon flakes and the asparagus is tender.",
+              "Prepare the couscous with hot water according to the package directions, then fluff with a fork.",
+              "Serve the salmon over couscous with roasted asparagus and lemon on top."
+            ],
+            "storage": "Eat immediately; if any salmon is intentionally left over, refrigerate it promptly and use only for the next local day.",
+            "assembly": "Spoon couscous onto plates, top with salmon, add asparagus, and finish with lemon juice."
+          }
+        },
+        {
+          "slotId": "2027-01-02-dinner",
+          "recipe": {
+            "id": "recipe-8a4414d770d069738242138c65eb88d58bd4b33bcc30e832ed1df5e40ce83087",
+            "version": 1,
+            "title": "Chicken Fajita Rice Bowls",
+            "cuisine": "Mexican",
+            "method": "Cook chicken and vegetables, then assemble bowls with rice and toppings.",
+            "people": 2,
+            "servings": 2,
+            "calories": 600,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 20,
+            "totalMinutes": 35,
+            "equipment": [
+              "pots",
+              "pans",
+              "stove"
+            ],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "chicken breast",
+                "amount": 12,
+                "unit": "OZ",
+                "display": "12 oz chicken breast",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "white rice",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 cup dry white rice",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "black beans",
+                "amount": 1,
+                "unit": "CAN",
+                "display": "1 can black beans, drained and rinsed",
+                "tags": [
+                  "beans"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "bell pepper",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 bell peppers, sliced",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "yellow onion",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 yellow onion, sliced",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "salsa",
+                "amount": 6,
+                "unit": "OZ",
+                "display": "6 oz salsa",
+                "tags": [
+                  "condiment"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "avocado",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 avocado, sliced",
+                "tags": [
+                  "fruit"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Cook the rice according to package directions.",
+              "Cook the chicken in a skillet with salt, pepper, and oil until done, then slice it.",
+              "Sauté the peppers and onion in the same skillet until tender-crisp.",
+              "Warm the black beans in the microwave or a small pot.",
+              "Build bowls with rice, chicken, beans, peppers, onion, salsa, and avocado.",
+              "Serve right away."
+            ],
+            "storage": "Best eaten fresh; refrigerate any leftover chicken separately and use only for the next local day.",
+            "assembly": "Layer rice in bowls, top with chicken and vegetables, then finish with salsa and avocado."
+          }
+        },
+        {
+          "slotId": "2027-01-03-dinner",
+          "recipe": {
+            "id": "recipe-a9f062fb85aed3e433eb5537a61bd6769ffe21b16b2baf6cc548a7421fff342f",
+            "version": 1,
+            "title": "Vegetable Lo Mein with Tofu",
+            "cuisine": "Chinese",
+            "method": "Cook noodles, stir-fry tofu and vegetables, then toss with sauce.",
+            "people": 2,
+            "servings": 2,
+            "calories": 600,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 20,
+            "totalMinutes": 35,
+            "equipment": [
+              "pots",
+              "pans",
+              "stove"
+            ],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "lo mein noodles",
+                "amount": 8,
+                "unit": "OZ",
+                "display": "8 oz lo mein noodles",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "firm tofu",
+                "amount": 14,
+                "unit": "OZ",
+                "display": "14 oz firm tofu, cubed",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "green cabbage",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 small green cabbage, shredded",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "carrots",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 carrots, julienned",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "scallions",
+                "amount": 1,
+                "unit": "BUNCH",
+                "display": "1 bunch scallions, sliced",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "soy sauce",
+                "amount": 2,
+                "unit": "FL_OZ",
+                "display": "2 fl oz soy sauce",
+                "tags": [
+                  "condiment"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "fresh ginger",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 small piece fresh ginger, grated",
+                "tags": [
+                  "aromatic"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "garlic",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 cloves garlic",
+                "tags": [
+                  "aromatic"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Cook the noodles according to package directions, then drain.",
+              "Crisp the tofu in a skillet with a little oil.",
+              "Add cabbage, carrots, scallions, garlic, and ginger and stir-fry until just tender.",
+              "Add soy sauce and toss in the noodles.",
+              "Serve hot right away."
+            ],
+            "storage": "Serve immediately; do not hold leftovers beyond this meal.",
+            "assembly": "Toss everything together in the pan and transfer to bowls."
+          }
+        }
+      ],
+      "changedSlots": [
+        "2027-01-02-dinner"
+      ]
+    },
+    {
+      "id": "replacement-2",
+      "impact": "Replaces the dinner with a non-taco Mexican skillet meal that keeps chicken and rice but swaps bowl assembly for stuffed peppers. This changes ingredient usage toward peppers and tomatoes, increasing roasted-vegetable volume while dropping lettuce and cheese. No downstream dependency changes because there are no consumer slots after this meal.",
+      "meals": [
+        {
+          "slotId": "2026-12-28-breakfast",
+          "recipe": {
+            "id": "recipe-49d4897850a549a44f68caa31a245c4f206b4a2dece2d0ac3fb92968a28a00af",
+            "version": 1,
+            "title": "Veggie Egg Muffins with Toast",
+            "cuisine": "American",
+            "method": "Bake egg muffins and toast bread; serve with fruit.",
+            "people": 2,
+            "servings": 2,
+            "calories": 400,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 15,
+            "totalMinutes": 30,
+            "equipment": [
+              "oven",
+              "microwave"
+            ],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "eggs",
+                "amount": 6,
+                "unit": "COUNT",
+                "display": "6 large eggs",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "baby spinach",
+                "amount": 2,
+                "unit": "OZ",
+                "display": "2 oz baby spinach",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "red bell pepper",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 red bell pepper, diced",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "shredded cheddar cheese",
+                "amount": 2,
+                "unit": "OZ",
+                "display": "2 oz shredded cheddar cheese",
+                "tags": [
+                  "dairy"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "whole-wheat bread",
+                "amount": 4,
+                "unit": "COUNT",
+                "display": "4 slices whole-wheat bread",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "apple",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 apple",
+                "tags": [
+                  "fruit"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Heat the oven to 375°F.",
+              "Whisk the eggs with spinach, bell pepper, cheese, salt, and pepper.",
+              "Divide into a greased muffin tin and bake until set.",
+              "Toast the bread.",
+              "Serve 3 muffins per person with toast and apple slices."
+            ],
+            "storage": "Cool any extra muffins, then refrigerate in a covered container and eat within 2 days.",
+            "assembly": "Plate the muffins, toast, and fruit together right before serving."
+          }
+        },
+        {
+          "slotId": "2026-12-28-lunch",
+          "recipe": {
+            "id": "recipe-ff01665be13bc9a9aadcc0b45f11b69c7fafcaf90887c61a4171e6a4410248ac",
+            "version": 1,
+            "title": "Turkey Hummus Wraps",
+            "cuisine": "Mediterranean",
+            "method": "Assemble cold wraps and serve with carrot sticks.",
+            "people": 2,
+            "servings": 2,
+            "calories": 500,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 10,
+            "totalMinutes": 10,
+            "equipment": [],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "whole-wheat tortillas",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 large whole-wheat tortillas",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "sliced turkey breast",
+                "amount": 8,
+                "unit": "OZ",
+                "display": "8 oz sliced turkey breast",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "hummus",
+                "amount": 4,
+                "unit": "OZ",
+                "display": "4 oz hummus",
+                "tags": [
+                  "spread"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "romaine lettuce",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 romaine leaves, chopped",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "cucumber",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 cucumber, sliced",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "carrots",
+                "amount": 8,
+                "unit": "OZ",
+                "display": "8 oz carrot sticks",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Lay out the tortillas.",
+              "Spread hummus over each tortilla.",
+              "Top with turkey, lettuce, and cucumber.",
+              "Roll tightly and cut in half.",
+              "Serve with carrot sticks on the side."
+            ],
+            "storage": "Best eaten immediately; refrigerate any wrapped leftovers and keep chilled for up to 1 day.",
+            "assembly": "Assemble the wraps just before eating and eat them cold."
+          }
+        },
+        {
+          "slotId": "2026-12-28-dinner",
+          "recipe": {
+            "id": "recipe-8c5d79136f12c5618d7a99858717e1f26e5cdc1279cb396c464173bb00a6301f",
+            "version": 1,
+            "title": "Sheet Pan Lemon Chicken with Potatoes and Green Beans",
+            "cuisine": "American",
+            "method": "Roast chicken and vegetables on one pan, then finish with lemon.",
+            "people": 2,
+            "servings": 3,
+            "calories": 600,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 15,
+            "totalMinutes": 45,
+            "equipment": [
+              "oven",
+              "pans"
+            ],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "chicken thighs",
+                "amount": 1.25,
+                "unit": "LB",
+                "display": "1.25 lb chicken thighs",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "baby potatoes",
+                "amount": 1.25,
+                "unit": "LB",
+                "display": "1.25 lb baby potatoes, halved",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "green beans",
+                "amount": 12,
+                "unit": "OZ",
+                "display": "12 oz green beans",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "lemon",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 lemon",
+                "tags": [
+                  "citrus"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "garlic",
+                "amount": 3,
+                "unit": "COUNT",
+                "display": "3 cloves garlic",
+                "tags": [
+                  "aromatic"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "olive oil",
+                "amount": 2,
+                "unit": "FL_OZ",
+                "display": "2 fl oz olive oil",
+                "tags": [
+                  "fat"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Heat the oven to 425°F.",
+              "Toss the potatoes and green beans with half the oil, garlic, salt, and pepper.",
+              "Arrange the chicken on a sheet pan and rub with the remaining oil.",
+              "Roast until the chicken is cooked through and the vegetables are tender.",
+              "Squeeze lemon over the pan before serving."
+            ],
+            "storage": "If any cooked chicken remains, cool it quickly and refrigerate for the next local day only.",
+            "assembly": "Serve the chicken with potatoes and green beans straight from the pan."
+          }
+        },
+        {
+          "slotId": "2026-12-28-snack-1",
+          "recipe": {
+            "id": "recipe-513d4419fdb5965056d233f79793ade75e509dc7f00a910b7548f08088a42b73",
+            "version": 1,
+            "title": "Greek Yogurt with Honey and Berries",
+            "cuisine": "Greek",
+            "method": "Portion yogurt and top with honey and berries.",
+            "people": 2,
+            "servings": 2,
+            "calories": 150,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 5,
+            "totalMinutes": 5,
+            "equipment": [],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "plain Greek yogurt",
+                "amount": 10,
+                "unit": "OZ",
+                "display": "10 oz plain Greek yogurt",
+                "tags": [
+                  "dairy"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "honey",
+                "amount": 1,
+                "unit": "FL_OZ",
+                "display": "1 fl oz honey",
+                "tags": [
+                  "sweetener"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "mixed berries",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 pint mixed berries",
+                "tags": [
+                  "fruit"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Divide the yogurt between two bowls.",
+              "Drizzle each bowl with honey.",
+              "Top with berries and serve immediately."
+            ],
+            "storage": "No storage needed; eat right away.",
+            "assembly": "Spoon into bowls and eat chilled."
+          }
+        },
+        {
+          "slotId": "2026-12-28-snack-2",
+          "recipe": {
+            "id": "recipe-88f45a410dc06915f46838c0d66e524b80a57a488aa88568d663cf4e63a2bd89",
+            "version": 1,
+            "title": "Apple Slices with Peanut Butter",
+            "cuisine": "American",
+            "method": "Slice apples and serve with peanut butter for dipping.",
+            "people": 2,
+            "servings": 2,
+            "calories": 200,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 5,
+            "totalMinutes": 5,
+            "equipment": [],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "apple",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 apples, sliced",
+                "tags": [
+                  "fruit"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "peanut butter",
+                "amount": 4,
+                "unit": "OZ",
+                "display": "4 oz peanut butter",
+                "tags": [
+                  "spread"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Slice the apples.",
+              "Portion the peanut butter into small dipping servings.",
+              "Serve immediately."
+            ],
+            "storage": "Best eaten fresh; cover any cut apples and refrigerate briefly if needed.",
+            "assembly": "Arrange the apple slices with peanut butter for dipping."
+          }
+        },
+        {
+          "slotId": "2026-12-29-breakfast",
+          "recipe": {
+            "id": "recipe-49d4897850a549a44f68caa31a245c4f206b4a2dece2d0ac3fb92968a28a00af",
+            "version": 1,
+            "title": "Veggie Egg Muffins with Toast",
+            "cuisine": "American",
+            "method": "Bake egg muffins and toast bread; serve with fruit.",
+            "people": 2,
+            "servings": 2,
+            "calories": 400,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 15,
+            "totalMinutes": 30,
+            "equipment": [
+              "oven",
+              "microwave"
+            ],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "eggs",
+                "amount": 6,
+                "unit": "COUNT",
+                "display": "6 large eggs",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "baby spinach",
+                "amount": 2,
+                "unit": "OZ",
+                "display": "2 oz baby spinach",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "red bell pepper",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 red bell pepper, diced",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "shredded cheddar cheese",
+                "amount": 2,
+                "unit": "OZ",
+                "display": "2 oz shredded cheddar cheese",
+                "tags": [
+                  "dairy"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "whole-wheat bread",
+                "amount": 4,
+                "unit": "COUNT",
+                "display": "4 slices whole-wheat bread",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "apple",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 apple",
+                "tags": [
+                  "fruit"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Heat the oven to 375°F.",
+              "Whisk the eggs with spinach, bell pepper, cheese, salt, and pepper.",
+              "Divide into a greased muffin tin and bake until set.",
+              "Toast the bread.",
+              "Serve 3 muffins per person with toast and apple slices."
+            ],
+            "storage": "Cool any extra muffins, then refrigerate in a covered container and eat within 2 days.",
+            "assembly": "Plate the muffins, toast, and fruit together right before serving."
+          }
+        },
+        {
+          "slotId": "2026-12-29-lunch",
+          "recipe": {
+            "id": "recipe-6000e8c71df629ecdecf7e071f7082aa200729b2149c2984d222df1e513f0453",
+            "version": 1,
+            "title": "Tuna Salad Pita Pockets",
+            "cuisine": "Mediterranean",
+            "method": "Mix tuna salad cold and stuff pita pockets.",
+            "people": 2,
+            "servings": 2,
+            "calories": 500,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 10,
+            "totalMinutes": 10,
+            "equipment": [],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "canned tuna",
+                "amount": 2,
+                "unit": "CAN",
+                "display": "2 cans tuna, drained",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "plain Greek yogurt",
+                "amount": 3,
+                "unit": "OZ",
+                "display": "3 oz plain Greek yogurt",
+                "tags": [
+                  "dairy"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "celery",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 celery stalks, chopped",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "lemon",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 lemon, juiced",
+                "tags": [
+                  "citrus"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "whole-wheat pitas",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 whole-wheat pitas",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "romaine lettuce",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 romaine leaves",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Mix the tuna, yogurt, celery, lemon juice, salt, and pepper in a bowl.",
+              "Split the pitas open.",
+              "Fill each pita with lettuce and tuna salad.",
+              "Serve immediately."
+            ],
+            "storage": "Keep leftover tuna salad refrigerated and use within 1 day.",
+            "assembly": "Assemble the pita pockets cold just before eating."
+          }
+        },
+        {
+          "slotId": "2026-12-29-dinner",
+          "recipe": {
+            "id": "recipe-a40a6287f655852f3d25834bfe125c6bb4a1fab599cec7f09a95f60164926637",
+            "version": 1,
+            "title": "Beef and Broccoli Rice Bowls",
+            "cuisine": "Chinese",
+            "method": "Cook rice, stir-fry beef and broccoli, then combine with sauce.",
+            "people": 2,
+            "servings": 3,
+            "calories": 600,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 20,
+            "totalMinutes": 40,
+            "equipment": [
+              "pots",
+              "pans",
+              "stove"
+            ],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "white rice",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 cup dry white rice",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "beef strips",
+                "amount": 12,
+                "unit": "OZ",
+                "display": "12 oz beef strips",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "broccoli florets",
+                "amount": 12,
+                "unit": "OZ",
+                "display": "12 oz broccoli florets",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "garlic",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 cloves garlic, minced",
+                "tags": [
+                  "aromatic"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "soy sauce",
+                "amount": 2,
+                "unit": "FL_OZ",
+                "display": "2 fl oz soy sauce",
+                "tags": [
+                  "condiment"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "fresh ginger",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 small piece fresh ginger, grated",
+                "tags": [
+                  "aromatic"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Cook the rice according to package directions.",
+              "Heat oil in a pan and sear the beef.",
+              "Add broccoli, garlic, and ginger and cook until crisp-tender.",
+              "Add soy sauce and toss everything together.",
+              "Serve the beef and broccoli over the rice."
+            ],
+            "storage": "Cool any extra rice and beef quickly and refrigerate for the next local day only.",
+            "assembly": "Spoon the rice into bowls and top with the beef and broccoli."
+          }
+        },
+        {
+          "slotId": "2026-12-29-snack-1",
+          "recipe": {
+            "id": "recipe-513d4419fdb5965056d233f79793ade75e509dc7f00a910b7548f08088a42b73",
+            "version": 1,
+            "title": "Greek Yogurt with Honey and Berries",
+            "cuisine": "Greek",
+            "method": "Portion yogurt and top with honey and berries.",
+            "people": 2,
+            "servings": 2,
+            "calories": 150,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 5,
+            "totalMinutes": 5,
+            "equipment": [],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "plain Greek yogurt",
+                "amount": 10,
+                "unit": "OZ",
+                "display": "10 oz plain Greek yogurt",
+                "tags": [
+                  "dairy"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "honey",
+                "amount": 1,
+                "unit": "FL_OZ",
+                "display": "1 fl oz honey",
+                "tags": [
+                  "sweetener"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "mixed berries",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 pint mixed berries",
+                "tags": [
+                  "fruit"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Divide the yogurt between two bowls.",
+              "Drizzle each bowl with honey.",
+              "Top with berries and serve immediately."
+            ],
+            "storage": "No storage needed; eat right away.",
+            "assembly": "Spoon into bowls and eat chilled."
+          }
+        },
+        {
+          "slotId": "2026-12-30-lunch",
+          "recipe": {
+            "id": "recipe-7e3e1a5d054a476f8a2c332563efe3bc008a8771f26cda4272c7b5fce196f554",
+            "version": 1,
+            "title": "Chicken Salad Sandwiches",
+            "cuisine": "American",
+            "method": "Mix chicken salad cold and build sandwiches.",
+            "people": 2,
+            "servings": 2,
+            "calories": 500,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 15,
+            "totalMinutes": 15,
+            "equipment": [],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "cooked chicken breast",
+                "amount": 10,
+                "unit": "OZ",
+                "display": "10 oz cooked chicken breast, chopped",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "celery",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 celery stalks, chopped",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "plain Greek yogurt",
+                "amount": 3,
+                "unit": "OZ",
+                "display": "3 oz plain Greek yogurt",
+                "tags": [
+                  "dairy"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "whole-grain bread",
+                "amount": 4,
+                "unit": "COUNT",
+                "display": "4 slices whole-grain bread",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "lettuce",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 lettuce leaves",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Mix the chicken, celery, yogurt, salt, and pepper.",
+              "Lay out the bread slices.",
+              "Divide the chicken salad onto two slices and add lettuce.",
+              "Top with the remaining bread slices and cut in half."
+            ],
+            "storage": "Keep any leftover chicken salad refrigerated and use within 1 day.",
+            "assembly": "Assemble the sandwiches cold right before eating."
+          }
+        },
+        {
+          "slotId": "2026-12-30-dinner",
+          "recipe": {
+            "id": "recipe-981602f913c3096bdb43769df8693ab790e42a11f094ec7fafc345bbd3fec529",
+            "version": 1,
+            "title": "Turkey Chili with Cornbread",
+            "cuisine": "American",
+            "method": "Simmer chili in one pot and warm cornbread to serve alongside.",
+            "people": 2,
+            "servings": 3,
+            "calories": 600,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 20,
+            "totalMinutes": 55,
+            "equipment": [
+              "pots",
+              "oven"
+            ],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "ground turkey",
+                "amount": 1,
+                "unit": "LB",
+                "display": "1 lb ground turkey",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "kidney beans",
+                "amount": 1,
+                "unit": "CAN",
+                "display": "1 can kidney beans, drained",
+                "tags": [
+                  "beans"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "diced tomatoes",
+                "amount": 1,
+                "unit": "CAN",
+                "display": "1 can diced tomatoes",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "yellow onion",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 yellow onion, diced",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "chili powder",
+                "amount": 1,
+                "unit": "FL_OZ",
+                "display": "1 fl oz chili powder",
+                "tags": [
+                  "spice"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "cornbread mix",
+                "amount": 1,
+                "unit": "BOX",
+                "display": "1 box cornbread mix",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Heat the oven and prepare the cornbread mix according to the package.",
+              "Brown the turkey in a pot with the onion.",
+              "Add tomatoes, beans, chili powder, salt, pepper, and enough water to simmer.",
+              "Cook until thickened and the flavors blend.",
+              "Bake or warm the cornbread and serve it with the chili."
+            ],
+            "storage": "Refrigerate any extra chili promptly and use within 1 day if reserved for a next-day meal.",
+            "assembly": "Ladle the chili into bowls and serve with cornbread on the side."
+          }
+        },
+        {
+          "slotId": "2026-12-31-lunch",
+          "recipe": {
+            "id": "recipe-382d978fd6cb386d52c7ead57ed5f04c662affb9a2207ded4ffdbd0d4dff302f",
+            "version": 1,
+            "title": "Caprese Chickpea Salad",
+            "cuisine": "Italian",
+            "method": "Toss the salad cold and serve with crackers.",
+            "people": 2,
+            "servings": 2,
+            "calories": 500,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 10,
+            "totalMinutes": 10,
+            "equipment": [],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "chickpeas",
+                "amount": 1,
+                "unit": "CAN",
+                "display": "1 can chickpeas, drained",
+                "tags": [
+                  "beans"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "cherry tomatoes",
+                "amount": 8,
+                "unit": "OZ",
+                "display": "8 oz cherry tomatoes, halved",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "fresh mozzarella",
+                "amount": 6,
+                "unit": "OZ",
+                "display": "6 oz fresh mozzarella, cubed",
+                "tags": [
+                  "dairy"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "fresh basil",
+                "amount": 1,
+                "unit": "BUNCH",
+                "display": "1 bunch fresh basil, torn",
+                "tags": [
+                  "herb"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "olive oil",
+                "amount": 1.5,
+                "unit": "FL_OZ",
+                "display": "1.5 fl oz olive oil",
+                "tags": [
+                  "fat"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "balsamic vinegar",
+                "amount": 1,
+                "unit": "FL_OZ",
+                "display": "1 fl oz balsamic vinegar",
+                "tags": [
+                  "condiment"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "crackers",
+                "amount": 1,
+                "unit": "BOX",
+                "display": "1 box crackers",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Combine the chickpeas, tomatoes, mozzarella, and basil in a bowl.",
+              "Drizzle with olive oil and balsamic vinegar.",
+              "Season with salt and pepper and toss gently.",
+              "Serve with crackers."
+            ],
+            "storage": "Best eaten the same day; refrigerate leftovers and use within 1 day.",
+            "assembly": "Spoon into bowls and serve with crackers on the side."
+          }
+        },
+        {
+          "slotId": "2026-12-31-dinner",
+          "recipe": {
+            "id": "recipe-89b17ddd95e0b7159d6fe215eb6f7e9fc020da6bba16c8dfabffca2b0139b2e3",
+            "version": 1,
+            "title": "Pork Tenderloin with Roasted Sweet Potatoes and Brussels Sprouts",
+            "cuisine": "American",
+            "method": "Roast pork and vegetables together until browned and tender.",
+            "people": 2,
+            "servings": 3,
+            "calories": 600,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 15,
+            "totalMinutes": 45,
+            "equipment": [
+              "oven",
+              "pans"
+            ],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "pork tenderloin",
+                "amount": 1.25,
+                "unit": "LB",
+                "display": "1.25 lb pork tenderloin",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "sweet potatoes",
+                "amount": 1.5,
+                "unit": "LB",
+                "display": "1.5 lb sweet potatoes, cubed",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "Brussels sprouts",
+                "amount": 12,
+                "unit": "OZ",
+                "display": "12 oz Brussels sprouts, halved",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "garlic",
+                "amount": 3,
+                "unit": "COUNT",
+                "display": "3 cloves garlic, minced",
+                "tags": [
+                  "aromatic"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "paprika",
+                "amount": 1,
+                "unit": "FL_OZ",
+                "display": "1 fl oz paprika",
+                "tags": [
+                  "spice"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "olive oil",
+                "amount": 2,
+                "unit": "FL_OZ",
+                "display": "2 fl oz olive oil",
+                "tags": [
+                  "fat"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Heat the oven to 425°F.",
+              "Toss the sweet potatoes and Brussels sprouts with oil, garlic, paprika, salt, and pepper.",
+              "Roast the vegetables until they start to brown.",
+              "Add the pork tenderloin to the pan and roast until cooked through.",
+              "Slice the pork and serve it with the vegetables."
+            ],
+            "storage": "If any pork remains, refrigerate it promptly and use only for the next local day.",
+            "assembly": "Slice the pork and plate it with the roasted vegetables."
+          }
+        },
+        {
+          "slotId": "2027-01-01-lunch",
+          "recipe": {
+            "id": "recipe-ff01665be13bc9a9aadcc0b45f11b69c7fafcaf90887c61a4171e6a4410248ac",
+            "version": 1,
+            "title": "Turkey Hummus Wraps",
+            "cuisine": "Mediterranean",
+            "method": "Assemble cold wraps and serve with carrot sticks.",
+            "people": 2,
+            "servings": 2,
+            "calories": 500,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 10,
+            "totalMinutes": 10,
+            "equipment": [],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "whole-wheat tortillas",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 large whole-wheat tortillas",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "sliced turkey breast",
+                "amount": 8,
+                "unit": "OZ",
+                "display": "8 oz sliced turkey breast",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "hummus",
+                "amount": 4,
+                "unit": "OZ",
+                "display": "4 oz hummus",
+                "tags": [
+                  "spread"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "romaine lettuce",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 romaine leaves, chopped",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "cucumber",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 cucumber, sliced",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "carrots",
+                "amount": 8,
+                "unit": "OZ",
+                "display": "8 oz carrot sticks",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Lay out the tortillas.",
+              "Spread hummus over each tortilla.",
+              "Top with turkey, lettuce, and cucumber.",
+              "Roll tightly and cut in half.",
+              "Serve with carrot sticks on the side."
+            ],
+            "storage": "Best eaten immediately; refrigerate any wrapped leftovers and keep chilled for up to 1 day.",
+            "assembly": "Assemble the wraps just before eating and eat them cold."
+          }
+        },
+        {
+          "slotId": "2027-01-01-dinner",
+          "recipe": {
+            "id": "recipe-5fa669e28be9e5a1f19034f6f1e23f54b3444925bdc131b1378e326ec394d94c",
+            "version": 1,
+            "title": "Salmon with Couscous and Roasted Asparagus",
+            "cuisine": "American",
+            "method": "Bake salmon, roast asparagus, and fluff couscous before serving.",
+            "people": 2,
+            "servings": 2,
+            "calories": 600,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 15,
+            "totalMinutes": 35,
+            "equipment": [
+              "oven",
+              "pots"
+            ],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "salmon fillets",
+                "amount": 12,
+                "unit": "OZ",
+                "display": "12 oz salmon fillets",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "couscous",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 cup dry couscous",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "asparagus",
+                "amount": 1,
+                "unit": "LB",
+                "display": "1 lb asparagus, trimmed",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "lemon",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 lemon",
+                "tags": [
+                  "citrus"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "olive oil",
+                "amount": 1.5,
+                "unit": "FL_OZ",
+                "display": "1.5 fl oz olive oil",
+                "tags": [
+                  "fat"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "garlic",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 cloves garlic",
+                "tags": [
+                  "aromatic"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Heat the oven to 425°F.",
+              "Toss the asparagus with half the oil, garlic, salt, and pepper and spread on a baking sheet.",
+              "Bake the salmon and asparagus until the salmon flakes and the asparagus is tender.",
+              "Prepare the couscous with hot water according to the package directions, then fluff with a fork.",
+              "Serve the salmon over couscous with roasted asparagus and lemon on top."
+            ],
+            "storage": "Eat immediately; if any salmon is intentionally left over, refrigerate it promptly and use only for the next local day.",
+            "assembly": "Spoon couscous onto plates, top with salmon, add asparagus, and finish with lemon juice."
+          }
+        },
+        {
+          "slotId": "2027-01-02-dinner",
+          "recipe": {
+            "id": "recipe-d91f284b737d968302be9ded49b1c811719123f6f3a8cb5a0162b6d3f57eba4d",
+            "version": 1,
+            "title": "Chicken and Rice Stuffed Peppers",
+            "cuisine": "Mexican",
+            "method": "Cook rice and chicken filling, stuff peppers, then bake.",
+            "people": 2,
+            "servings": 2,
+            "calories": 600,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 20,
+            "totalMinutes": 55,
+            "equipment": [
+              "oven",
+              "pots",
+              "pans",
+              "stove"
+            ],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "chicken breast",
+                "amount": 12,
+                "unit": "OZ",
+                "display": "12 oz chicken breast",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "white rice",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 cup dry white rice",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "black beans",
+                "amount": 1,
+                "unit": "CAN",
+                "display": "1 can black beans, drained and rinsed",
+                "tags": [
+                  "beans"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "bell pepper",
+                "amount": 4,
+                "unit": "COUNT",
+                "display": "4 large bell peppers, halved and seeded",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "diced tomatoes",
+                "amount": 1,
+                "unit": "CAN",
+                "display": "1 can diced tomatoes",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "salsa",
+                "amount": 4,
+                "unit": "OZ",
+                "display": "4 oz salsa",
+                "tags": [
+                  "condiment"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "shredded cheese",
+                "amount": 2,
+                "unit": "OZ",
+                "display": "2 oz shredded cheese",
+                "tags": [
+                  "dairy"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Heat the oven to 400°F.",
+              "Cook the rice according to package directions.",
+              "Cook the chicken in a skillet until done, then chop it.",
+              "Mix the rice, chicken, black beans, tomatoes, and salsa together.",
+              "Fill the pepper halves with the mixture and top with cheese.",
+              "Bake until the peppers are tender and the filling is hot.",
+              "Serve immediately."
+            ],
+            "storage": "Cool any leftovers quickly and refrigerate for the next local day only.",
+            "assembly": "Set the stuffed peppers on plates and spoon any extra filling alongside."
+          }
+        },
+        {
+          "slotId": "2027-01-03-dinner",
+          "recipe": {
+            "id": "recipe-a9f062fb85aed3e433eb5537a61bd6769ffe21b16b2baf6cc548a7421fff342f",
+            "version": 1,
+            "title": "Vegetable Lo Mein with Tofu",
+            "cuisine": "Chinese",
+            "method": "Cook noodles, stir-fry tofu and vegetables, then toss with sauce.",
+            "people": 2,
+            "servings": 2,
+            "calories": 600,
+            "nutritionSource": "model estimate",
+            "activeMinutes": 20,
+            "totalMinutes": 35,
+            "equipment": [
+              "pots",
+              "pans",
+              "stove"
+            ],
+            "prepSession": false,
+            "lines": [
+              {
+                "name": "lo mein noodles",
+                "amount": 8,
+                "unit": "OZ",
+                "display": "8 oz lo mein noodles",
+                "tags": [
+                  "grain"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "firm tofu",
+                "amount": 14,
+                "unit": "OZ",
+                "display": "14 oz firm tofu, cubed",
+                "tags": [
+                  "protein"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "green cabbage",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 small green cabbage, shredded",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "carrots",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 carrots, julienned",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "scallions",
+                "amount": 1,
+                "unit": "BUNCH",
+                "display": "1 bunch scallions, sliced",
+                "tags": [
+                  "vegetable"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "soy sauce",
+                "amount": 2,
+                "unit": "FL_OZ",
+                "display": "2 fl oz soy sauce",
+                "tags": [
+                  "condiment"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "fresh ginger",
+                "amount": 1,
+                "unit": "COUNT",
+                "display": "1 small piece fresh ginger, grated",
+                "tags": [
+                  "aromatic"
+                ],
+                "kind": "PURCHASE"
+              },
+              {
+                "name": "garlic",
+                "amount": 2,
+                "unit": "COUNT",
+                "display": "2 cloves garlic",
+                "tags": [
+                  "aromatic"
+                ],
+                "kind": "PURCHASE"
+              }
+            ],
+            "components": [],
+            "steps": [
+              "Cook the noodles according to package directions, then drain.",
+              "Crisp the tofu in a skillet with a little oil.",
+              "Add cabbage, carrots, scallions, garlic, and ginger and stir-fry until just tender.",
+              "Add soy sauce and toss in the noodles.",
+              "Serve hot right away."
+            ],
+            "storage": "Serve immediately; do not hold leftovers beyond this meal.",
+            "assembly": "Toss everything together in the pan and transfer to bowls."
+          }
+        }
+      ],
+      "changedSlots": [
+        "2027-01-02-dinner"
+      ]
+    }
+  ],
   "acceptedEventIds": [
     "veto-a667da6d76d14442"
   ]
