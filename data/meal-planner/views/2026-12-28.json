@@ -1901,13 +1901,25 @@
     }
   ],
   "expiresAt": "2026-12-27T07:00:00.000Z",
-  "status": "draft",
+  "status": "vetoed",
   "requests": [
-    "draft-ready"
+    "no-alternatives"
   ],
   "feedbackAfter": "2027-01-04T00:00:00.000Z",
-  "veto": null,
-  "explanation": "",
+  "veto": {
+    "version": 1,
+    "eventId": "veto-a667da6d76d14442",
+    "at": "2026-12-25T15:07:59Z",
+    "planId": "week-2026-12-28",
+    "revision": 1,
+    "digest": "d1aae53e83f86b882cf6fcf417c9ae6b647ca61fb99870f6da9613181438a340",
+    "type": "veto",
+    "slotId": "2027-01-02-dinner",
+    "reason": "I don't like taco bowls."
+  },
+  "explanation": "Checking alternatives. If processing fails, request regeneration.",
   "options": [],
-  "acceptedEventIds": []
+  "acceptedEventIds": [
+    "veto-a667da6d76d14442"
+  ]
 }
