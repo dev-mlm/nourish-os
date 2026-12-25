@@ -49,8 +49,9 @@ export function authorize(env: NodeJS.ProcessEnv, body: unknown) {
       return { branch, action: "event" as const, payload };
     }
     case "workflow_dispatch": {
-      const { operation } = z
+      const { operation, diagnostics } = z
         .strictObject({
+          diagnostics: z.enum(["true", "false"]).optional(),
           operation: z.enum([
             "run-now",
             "dry-run",
@@ -60,7 +61,7 @@ export function authorize(env: NodeJS.ProcessEnv, body: unknown) {
           ]),
         })
         .parse(event.inputs);
-      return { branch, action: operation };
+      return { branch, action: operation, diagnostics: diagnostics === "true" };
     }
     default:
       throw Error("Unsupported event");

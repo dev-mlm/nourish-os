@@ -1,3 +1,7 @@
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { withDiagnostics } from "../../../src/meal-planner/trace.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -214,7 +218,33 @@ test("reports validation details before a repair fails and meters both attempts"
   t.mock.method(console, "warn", (label, payload) =>
     logs.push([label, JSON.parse(payload)]),
   );
-  await assert.rejects(act("regenerate"), /unexpected slot/);
+  const dir = mkdtempSync(join(tmpdir(), "planner-"));
+  t.after(() => rmSync(dir, { recursive: true }));
+  await assert.rejects(
+    withDiagnostics(dir, "regenerate", () => act("regenerate")),
+    /unexpected slot/,
+  );
+  const raw = readFileSync(join(dir, "planner-diagnostics.json"), "utf8");
+  const { events, failure } = JSON.parse(raw);
+  assert.match(failure.reason, /unexpected slot/);
+  assert.doesNotMatch(raw, /chicken|skillet|prompt|allergens|dislikes/i);
+  assert.deepEqual(
+    events
+      .filter((e) => e.stage === "attempt" && e.purpose === "repair")
+      .map((e) => e.attempt),
+    [1, 2],
+  );
+  assert.ok(
+    events
+      .find((e) => e.stage === "validation")
+      .errors.some((i) => i.code === "excluded" && i.slots.includes(0)),
+  );
+  assert.equal(
+    events.filter((e) => e.stage === "complete" && e.inputTokens === 150)
+      .length,
+    5,
+  );
+  assert.equal(events.filter((e) => e.stage === "mismatch").length, 2);
   assert.equal(logs[0][1].round, 1);
   assert.ok(
     logs[0][1].issues.some(

@@ -49,6 +49,15 @@ test("only allowed Muse principal on the default branch may dispatch an event", 
       GITHUB_EVENT_NAME: "workflow_dispatch",
       PLANNER_AUTO_ENABLED: flag,
     };
+    const dispatch = (diagnostics) =>
+      authorize(manual, {
+        ...body,
+        inputs: { operation: "regenerate", diagnostics },
+      });
+    assert.equal(dispatch("true").diagnostics, true);
+    assert.equal(dispatch("false").diagnostics, false);
+    assert.equal(dispatch(undefined).diagnostics, false);
+    assert.throws(() => dispatch("yes"));
     assert.equal(
       authorize(manual, { ...body, inputs: { operation: "run-now" } }).action,
       "run-now",

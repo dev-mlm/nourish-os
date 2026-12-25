@@ -1,3 +1,4 @@
+import { trace } from "../trace.js";
 import OpenAI from "openai";
 import { zodResponseFormat } from "openai/helpers/zod";
 import { randomUUID } from "node:crypto";
@@ -90,8 +91,19 @@ export function meter(
         status: "reserved",
         usd: cost(maxInput, maxOutput),
       });
-      if (entries.reduce((total, c) => total + c.usd, record.usd) > cap)
-        throw Error("Weekly API cap exhausted");
+      const reservedUsd = entries.reduce(
+        (total, c) => total + c.usd,
+        record.usd,
+      );
+      trace({
+        stage: "request",
+        purpose: req.purpose,
+        requestId: record.id,
+        maxTokens: maxOutput,
+        reservedUsd,
+        cap,
+      });
+      if (reservedUsd > cap) throw Error("Weekly API cap exhausted");
       store.publish({ [path]: [...entries, record] });
       try {
         const result = await send(req, record.id);
@@ -103,6 +115,12 @@ export function meter(
           input,
           output,
           usd: cost(input, output),
+        });
+        trace({
+          stage: "complete",
+          requestId: record.id,
+          inputTokens: input,
+          outputTokens: output,
         });
         return value;
       } catch (error) {

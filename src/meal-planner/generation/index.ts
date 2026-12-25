@@ -1,3 +1,4 @@
+import { trace, calendarSlot } from "../trace.js";
 import {
   catalog,
   RecipeCatalog,
@@ -192,9 +193,15 @@ async function once<T>(
   let correction: object = {};
   for (let attempt = 1; ; attempt++) {
     try {
+      trace({ stage: "attempt", purpose, batch, attempt });
       return await stage(correction);
     } catch (error) {
       if (error instanceof AllocationError) {
+        trace({
+          stage: "allocation",
+          reason: error.reason,
+          slot: calendarSlot(error.slotId),
+        });
         const problem = {
           reason: error.reason,
           slotId: error.slotId,
@@ -210,6 +217,14 @@ async function once<T>(
         continue;
       }
       if (!(error instanceof ShapeError)) throw error;
+      const mismatch = error.mismatch;
+      trace({
+        stage: "mismatch",
+        missing: mismatch?.missing.map(calendarSlot),
+        duplicate: mismatch?.duplicate.map(calendarSlot),
+        unexpected: mismatch?.unexpected.length,
+        received: mismatch?.received.length,
+      });
       console.warn(
         "Planner response mismatch",
         JSON.stringify({ purpose, batch, attempt, ...error.mismatch }),

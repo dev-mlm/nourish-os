@@ -168,6 +168,11 @@ Set **`PLANNER_AUTO_ENABLED=true`** when ready for scheduled checks. Set it back
 
 **dry-run** checks dates and eligibility without calling OpenAI. **tick** manually performs the same due check and view refresh as a scheduled job, including week-end feedback reminders. It can generate a draft when due. Feedback can still be submitted on published plans with scheduling off. Use **regenerate** and **recover** only as described below.
 
+For a troubleshooting run, check **Save a redacted diagnostic report if the planner fails** under **Run workflow**. This option defaults to off and leaves the operation, API charges, and publication rules unchanged. Scheduled and Muse-triggered runs do not enable it.
+
+If the authorized planner throws, download **planner-diagnostics-<run ID>-<attempt>** from **Actions → failed run → Artifacts** within three days. Unzip it and share `planner-diagnostics.json` alongside the failed step log. The report includes batch attempts, slot mismatches, request IDs, budget and token counts, validation codes, recipe groups and versions, and available failure locations. Validation slot indices start at zero. Equal group numbers within a validation pass mean the meals share a recipe ID. The report omits prompts, responses, recipe text, credentials, and raw exception messages. It is written outside the checkout. Successful runs, setup or authorization failures, cancellations and runner timeouts may have no report.
+
+
 ### Settings and timing
 
 Weekdays use Sunday 0 through Saturday 6. Include only selected days and meals in `schedule`. Each meal value and each entry of `snacks` is a per-person calorie target for everyone. An empty snack array means zero snacks. Tolerance is a fraction. Use `random` for cuisine variety. List exclusions explicitly. Set `microwave` false when the equipment is unavailable. Specify `shoppingDate` as a one-time ISO date after generation and by week start. Remove it after publication for the next cycle.
