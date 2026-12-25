@@ -1,0 +1,1020 @@
+{
+  "cartId": "5e05bb11-c808-4a43-9f4e-bdd8f792746b",
+  "generatedAt": "2026-12-25T15:26:45.922Z",
+  "sourceFiles": [
+    "data/meal-plans/2026-12-28.json"
+  ],
+  "normalItems": [
+    {
+      "id": "bafa8a4a-51ca-4151-b369-434e723f7548",
+      "name": "eggs",
+      "searchQuery": "protein eggs",
+      "category": "OTHER",
+      "unit": "COUNT",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "protein"
+      ],
+      "quantity": 12,
+      "sourceRecipes": [
+        "Veggie Egg Muffins with Toast"
+      ]
+    },
+    {
+      "id": "32ef4527-edcc-481b-99dd-084373209f31",
+      "name": "baby spinach",
+      "searchQuery": "vegetable baby spinach",
+      "category": "OTHER",
+      "unit": "OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "vegetable"
+      ],
+      "quantity": 4,
+      "sourceRecipes": [
+        "Veggie Egg Muffins with Toast"
+      ]
+    },
+    {
+      "id": "8220fac9-d3d5-4424-b065-94877d27251f",
+      "name": "red bell pepper",
+      "searchQuery": "vegetable red bell pepper",
+      "category": "OTHER",
+      "unit": "COUNT",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "vegetable"
+      ],
+      "quantity": 2,
+      "sourceRecipes": [
+        "Veggie Egg Muffins with Toast"
+      ]
+    },
+    {
+      "id": "b31d2084-bc2c-4ac4-b469-84094ffcfe74",
+      "name": "shredded cheddar cheese",
+      "searchQuery": "dairy shredded cheddar cheese",
+      "category": "OTHER",
+      "unit": "OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "dairy"
+      ],
+      "quantity": 4,
+      "sourceRecipes": [
+        "Veggie Egg Muffins with Toast"
+      ]
+    },
+    {
+      "id": "4c3a543e-a5ce-4d8b-aa20-cb1acdeaa137",
+      "name": "whole-wheat bread",
+      "searchQuery": "grain whole-wheat bread",
+      "category": "OTHER",
+      "unit": "COUNT",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "grain"
+      ],
+      "quantity": 8,
+      "sourceRecipes": [
+        "Veggie Egg Muffins with Toast"
+      ]
+    },
+    {
+      "id": "68afe570-c047-4da2-9d66-20a053703480",
+      "name": "apple",
+      "searchQuery": "fruit apple",
+      "category": "OTHER",
+      "unit": "COUNT",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "fruit"
+      ],
+      "quantity": 4,
+      "sourceRecipes": [
+        "Veggie Egg Muffins with Toast",
+        "Apple Slices with Peanut Butter"
+      ]
+    },
+    {
+      "id": "ab58fb06-cf45-4b3c-995e-71bce8ce9431",
+      "name": "whole-wheat tortillas",
+      "searchQuery": "grain whole-wheat tortillas",
+      "category": "OTHER",
+      "unit": "COUNT",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "grain"
+      ],
+      "quantity": 4,
+      "sourceRecipes": [
+        "Turkey Hummus Wraps"
+      ]
+    },
+    {
+      "id": "d46fd7ed-0227-439b-b57e-10078ee4c221",
+      "name": "sliced turkey breast",
+      "searchQuery": "protein sliced turkey breast",
+      "category": "OTHER",
+      "unit": "OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "protein"
+      ],
+      "quantity": 16,
+      "sourceRecipes": [
+        "Turkey Hummus Wraps"
+      ]
+    },
+    {
+      "id": "9169bec9-bafd-4f5e-9c36-4b2f68cc7673",
+      "name": "hummus",
+      "searchQuery": "spread hummus",
+      "category": "OTHER",
+      "unit": "OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "spread"
+      ],
+      "quantity": 8,
+      "sourceRecipes": [
+        "Turkey Hummus Wraps"
+      ]
+    },
+    {
+      "id": "64364455-29a7-4c1b-9099-ceae81cdfd75",
+      "name": "romaine lettuce",
+      "searchQuery": "vegetable romaine lettuce",
+      "category": "OTHER",
+      "unit": "COUNT",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "vegetable"
+      ],
+      "quantity": 6,
+      "sourceRecipes": [
+        "Turkey Hummus Wraps",
+        "Tuna Salad Pita Pockets"
+      ]
+    },
+    {
+      "id": "3d25b525-6898-4069-ae17-2dc398671060",
+      "name": "cucumber",
+      "searchQuery": "vegetable cucumber",
+      "category": "OTHER",
+      "unit": "COUNT",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "vegetable"
+      ],
+      "quantity": 2,
+      "sourceRecipes": [
+        "Turkey Hummus Wraps"
+      ]
+    },
+    {
+      "id": "02fb5982-7e6f-4279-a104-a26516b1528c",
+      "name": "carrots",
+      "searchQuery": "vegetable carrots",
+      "category": "OTHER",
+      "unit": "OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "vegetable"
+      ],
+      "quantity": 16,
+      "sourceRecipes": [
+        "Turkey Hummus Wraps"
+      ]
+    },
+    {
+      "id": "7dbcd3b3aab58b97cd9d224091a89ffc204d034fc4d040c85a60266aa3e22fee",
+      "name": "carrots",
+      "searchQuery": "vegetable carrots",
+      "category": "OTHER",
+      "unit": "COUNT",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "vegetable"
+      ],
+      "quantity": 2,
+      "sourceRecipes": [
+        "Vegetable Lo Mein with Tofu"
+      ]
+    },
+    {
+      "id": "6fa2dd7c-3508-4d7c-918f-94a9e3962599",
+      "name": "chicken thighs",
+      "searchQuery": "protein chicken thighs",
+      "category": "OTHER",
+      "unit": "LB",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "protein"
+      ],
+      "quantity": 1.25,
+      "sourceRecipes": [
+        "Sheet Pan Lemon Chicken with Potatoes and Green Beans"
+      ]
+    },
+    {
+      "id": "c414648e-1c4d-4e80-946f-f6033ce01469",
+      "name": "baby potatoes",
+      "searchQuery": "vegetable baby potatoes",
+      "category": "OTHER",
+      "unit": "LB",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "vegetable"
+      ],
+      "quantity": 1.25,
+      "sourceRecipes": [
+        "Sheet Pan Lemon Chicken with Potatoes and Green Beans"
+      ]
+    },
+    {
+      "id": "4d05d885-6c2e-4b5d-b8da-2432f6fa7a14",
+      "name": "green beans",
+      "searchQuery": "vegetable green beans",
+      "category": "OTHER",
+      "unit": "OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "vegetable"
+      ],
+      "quantity": 12,
+      "sourceRecipes": [
+        "Sheet Pan Lemon Chicken with Potatoes and Green Beans"
+      ]
+    },
+    {
+      "id": "e6f2c8de-cba4-405e-b414-7072b2d6bf21",
+      "name": "lemon",
+      "searchQuery": "citrus lemon",
+      "category": "OTHER",
+      "unit": "COUNT",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "citrus"
+      ],
+      "quantity": 3,
+      "sourceRecipes": [
+        "Sheet Pan Lemon Chicken with Potatoes and Green Beans",
+        "Tuna Salad Pita Pockets",
+        "Salmon with Couscous and Roasted Asparagus"
+      ]
+    },
+    {
+      "id": "9b53a918-d8f4-409b-b325-8a84d936f17f",
+      "name": "garlic",
+      "searchQuery": "aromatic garlic",
+      "category": "OTHER",
+      "unit": "COUNT",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "aromatic"
+      ],
+      "quantity": 12,
+      "sourceRecipes": [
+        "Sheet Pan Lemon Chicken with Potatoes and Green Beans",
+        "Beef and Broccoli Rice Bowls",
+        "Pork Tenderloin with Roasted Sweet Potatoes and Brussels Sprouts",
+        "Salmon with Couscous and Roasted Asparagus",
+        "Vegetable Lo Mein with Tofu"
+      ]
+    },
+    {
+      "id": "ae6267b2-d157-408d-bfdf-f09d1a2a5dcd",
+      "name": "olive oil",
+      "searchQuery": "fat olive oil",
+      "category": "OTHER",
+      "unit": "FL_OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "fat"
+      ],
+      "quantity": 7,
+      "sourceRecipes": [
+        "Sheet Pan Lemon Chicken with Potatoes and Green Beans",
+        "Caprese Chickpea Salad",
+        "Pork Tenderloin with Roasted Sweet Potatoes and Brussels Sprouts",
+        "Salmon with Couscous and Roasted Asparagus"
+      ]
+    },
+    {
+      "id": "4308eb7a-3ea0-47c4-81e9-b77fe25a48f8",
+      "name": "plain Greek yogurt",
+      "searchQuery": "dairy plain Greek yogurt",
+      "category": "OTHER",
+      "unit": "OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "dairy"
+      ],
+      "quantity": 26,
+      "sourceRecipes": [
+        "Greek Yogurt with Honey and Berries",
+        "Tuna Salad Pita Pockets",
+        "Chicken Salad Sandwiches"
+      ]
+    },
+    {
+      "id": "4556bbbf-9f07-447c-97e5-9c99619df957",
+      "name": "honey",
+      "searchQuery": "sweetener honey",
+      "category": "OTHER",
+      "unit": "FL_OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "sweetener"
+      ],
+      "quantity": 2,
+      "sourceRecipes": [
+        "Greek Yogurt with Honey and Berries"
+      ]
+    },
+    {
+      "id": "f746d4e3-a3bb-44aa-a575-77697fd2f8b2",
+      "name": "mixed berries",
+      "searchQuery": "fruit mixed berries",
+      "category": "OTHER",
+      "unit": "COUNT",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "fruit"
+      ],
+      "quantity": 2,
+      "sourceRecipes": [
+        "Greek Yogurt with Honey and Berries"
+      ]
+    },
+    {
+      "id": "3214c386-ce7f-4c2c-ae91-174a6a77b81c",
+      "name": "peanut butter",
+      "searchQuery": "spread peanut butter",
+      "category": "OTHER",
+      "unit": "OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "spread"
+      ],
+      "quantity": 4,
+      "sourceRecipes": [
+        "Apple Slices with Peanut Butter"
+      ]
+    },
+    {
+      "id": "11f1c37b-8bcd-46e3-a7b2-c0a270be2f8b",
+      "name": "canned tuna",
+      "searchQuery": "protein canned tuna",
+      "category": "OTHER",
+      "unit": "CAN",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "protein"
+      ],
+      "quantity": 2,
+      "sourceRecipes": [
+        "Tuna Salad Pita Pockets"
+      ]
+    },
+    {
+      "id": "cfc9290b-736b-4847-b773-60b4032a533b",
+      "name": "celery",
+      "searchQuery": "vegetable celery",
+      "category": "OTHER",
+      "unit": "COUNT",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "vegetable"
+      ],
+      "quantity": 4,
+      "sourceRecipes": [
+        "Tuna Salad Pita Pockets",
+        "Chicken Salad Sandwiches"
+      ]
+    },
+    {
+      "id": "15d36a99-cdc5-4150-bfc4-e468b6d5a31b",
+      "name": "whole-wheat pitas",
+      "searchQuery": "grain whole-wheat pitas",
+      "category": "OTHER",
+      "unit": "COUNT",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "grain"
+      ],
+      "quantity": 2,
+      "sourceRecipes": [
+        "Tuna Salad Pita Pockets"
+      ]
+    },
+    {
+      "id": "f371141e-4239-43d9-b276-3753c4e703a2",
+      "name": "white rice",
+      "searchQuery": "grain white rice",
+      "category": "OTHER",
+      "unit": "COUNT",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "grain"
+      ],
+      "quantity": 2,
+      "sourceRecipes": [
+        "Beef and Broccoli Rice Bowls",
+        "Chicken Fajita Rice Bowls"
+      ]
+    },
+    {
+      "id": "f4ac1ea3-e8c4-4fc4-a00d-35e27668492f",
+      "name": "beef strips",
+      "searchQuery": "protein beef strips",
+      "category": "OTHER",
+      "unit": "OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "protein"
+      ],
+      "quantity": 12,
+      "sourceRecipes": [
+        "Beef and Broccoli Rice Bowls"
+      ]
+    },
+    {
+      "id": "4a9aebe1-befd-45b7-acb8-54b142306062",
+      "name": "broccoli florets",
+      "searchQuery": "vegetable broccoli florets",
+      "category": "OTHER",
+      "unit": "OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "vegetable"
+      ],
+      "quantity": 12,
+      "sourceRecipes": [
+        "Beef and Broccoli Rice Bowls"
+      ]
+    },
+    {
+      "id": "bf8442ca-8279-4e8b-91e5-571a71d6ff97",
+      "name": "soy sauce",
+      "searchQuery": "condiment soy sauce",
+      "category": "OTHER",
+      "unit": "FL_OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "condiment"
+      ],
+      "quantity": 4,
+      "sourceRecipes": [
+        "Beef and Broccoli Rice Bowls",
+        "Vegetable Lo Mein with Tofu"
+      ]
+    },
+    {
+      "id": "0fe86d50-1afb-46e6-9a00-25a91f1c1dc1",
+      "name": "fresh ginger",
+      "searchQuery": "aromatic fresh ginger",
+      "category": "OTHER",
+      "unit": "COUNT",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "aromatic"
+      ],
+      "quantity": 2,
+      "sourceRecipes": [
+        "Beef and Broccoli Rice Bowls",
+        "Vegetable Lo Mein with Tofu"
+      ]
+    },
+    {
+      "id": "af925cb0-7198-49ac-9516-844b55bb5507",
+      "name": "cooked chicken breast",
+      "searchQuery": "protein cooked chicken breast",
+      "category": "OTHER",
+      "unit": "OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "protein"
+      ],
+      "quantity": 10,
+      "sourceRecipes": [
+        "Chicken Salad Sandwiches"
+      ]
+    },
+    {
+      "id": "bacbe270-b4cb-4a99-be0d-14964ce6f3c9",
+      "name": "whole-grain bread",
+      "searchQuery": "whole-grain bread",
+      "category": "OTHER",
+      "unit": "COUNT",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "grain"
+      ],
+      "quantity": 4,
+      "sourceRecipes": [
+        "Chicken Salad Sandwiches"
+      ]
+    },
+    {
+      "id": "a2a887de-3d2d-4a8b-a862-009b69164a82",
+      "name": "lettuce",
+      "searchQuery": "vegetable lettuce",
+      "category": "OTHER",
+      "unit": "COUNT",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "vegetable"
+      ],
+      "quantity": 2,
+      "sourceRecipes": [
+        "Chicken Salad Sandwiches"
+      ]
+    },
+    {
+      "id": "07f48bb3-4dd4-44d2-a180-33af4680e28e",
+      "name": "ground turkey",
+      "searchQuery": "protein ground turkey",
+      "category": "OTHER",
+      "unit": "LB",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "protein"
+      ],
+      "quantity": 1,
+      "sourceRecipes": [
+        "Turkey Chili with Cornbread"
+      ]
+    },
+    {
+      "id": "e814449d-2802-4a6a-855f-e080fedf6a06",
+      "name": "kidney beans",
+      "searchQuery": "kidney beans",
+      "category": "OTHER",
+      "unit": "CAN",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "beans"
+      ],
+      "quantity": 1,
+      "sourceRecipes": [
+        "Turkey Chili with Cornbread"
+      ]
+    },
+    {
+      "id": "ae3873ae-690b-47b7-84f6-7ec53f53cb80",
+      "name": "diced tomatoes",
+      "searchQuery": "vegetable diced tomatoes",
+      "category": "OTHER",
+      "unit": "CAN",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "vegetable"
+      ],
+      "quantity": 1,
+      "sourceRecipes": [
+        "Turkey Chili with Cornbread"
+      ]
+    },
+    {
+      "id": "44ed365d-38b8-4f78-b771-452aeec0c174",
+      "name": "yellow onion",
+      "searchQuery": "vegetable yellow onion",
+      "category": "OTHER",
+      "unit": "COUNT",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "vegetable"
+      ],
+      "quantity": 2,
+      "sourceRecipes": [
+        "Turkey Chili with Cornbread",
+        "Chicken Fajita Rice Bowls"
+      ]
+    },
+    {
+      "id": "fd25c62f-3130-446c-847f-f6c8689e1ba5",
+      "name": "chili powder",
+      "searchQuery": "spice chili powder",
+      "category": "OTHER",
+      "unit": "FL_OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "spice"
+      ],
+      "quantity": 1,
+      "sourceRecipes": [
+        "Turkey Chili with Cornbread"
+      ]
+    },
+    {
+      "id": "4994425f-28c6-447b-b0f2-7e05572a4c46",
+      "name": "cornbread mix",
+      "searchQuery": "grain cornbread mix",
+      "category": "OTHER",
+      "unit": "BOX",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "grain"
+      ],
+      "quantity": 1,
+      "sourceRecipes": [
+        "Turkey Chili with Cornbread"
+      ]
+    },
+    {
+      "id": "5a7ebccd-eced-48e3-b361-fea81127b596",
+      "name": "chickpeas",
+      "searchQuery": "beans chickpeas",
+      "category": "OTHER",
+      "unit": "CAN",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "beans"
+      ],
+      "quantity": 1,
+      "sourceRecipes": [
+        "Caprese Chickpea Salad"
+      ]
+    },
+    {
+      "id": "ab0a4557-5bc6-49d2-8564-e78fe146c10b",
+      "name": "cherry tomatoes",
+      "searchQuery": "vegetable cherry tomatoes",
+      "category": "OTHER",
+      "unit": "OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "vegetable"
+      ],
+      "quantity": 8,
+      "sourceRecipes": [
+        "Caprese Chickpea Salad"
+      ]
+    },
+    {
+      "id": "02f2e295-a984-480f-a735-3de9364eb1de",
+      "name": "fresh mozzarella",
+      "searchQuery": "dairy fresh mozzarella",
+      "category": "OTHER",
+      "unit": "OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "dairy"
+      ],
+      "quantity": 6,
+      "sourceRecipes": [
+        "Caprese Chickpea Salad"
+      ]
+    },
+    {
+      "id": "ae5499b5-0f01-44c1-8475-e23f1e3c80af",
+      "name": "fresh basil",
+      "searchQuery": "herb fresh basil",
+      "category": "OTHER",
+      "unit": "BUNCH",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "herb"
+      ],
+      "quantity": 1,
+      "sourceRecipes": [
+        "Caprese Chickpea Salad"
+      ]
+    },
+    {
+      "id": "17cec130-0d48-4372-bb97-9d6551eef272",
+      "name": "balsamic vinegar",
+      "searchQuery": "condiment balsamic vinegar",
+      "category": "OTHER",
+      "unit": "FL_OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "condiment"
+      ],
+      "quantity": 1,
+      "sourceRecipes": [
+        "Caprese Chickpea Salad"
+      ]
+    },
+    {
+      "id": "21323ca9-5868-4224-9555-a0e7bc3e0bbd",
+      "name": "crackers",
+      "searchQuery": "grain crackers",
+      "category": "OTHER",
+      "unit": "BOX",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "grain"
+      ],
+      "quantity": 1,
+      "sourceRecipes": [
+        "Caprese Chickpea Salad"
+      ]
+    },
+    {
+      "id": "edcca611-bdaa-4768-81b8-34cc76a9a2d8",
+      "name": "pork tenderloin",
+      "searchQuery": "protein pork tenderloin",
+      "category": "OTHER",
+      "unit": "LB",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "protein"
+      ],
+      "quantity": 1.25,
+      "sourceRecipes": [
+        "Pork Tenderloin with Roasted Sweet Potatoes and Brussels Sprouts"
+      ]
+    },
+    {
+      "id": "f7861c63-b97f-40e2-acb0-a94d5b2f7f9d",
+      "name": "sweet potatoes",
+      "searchQuery": "vegetable sweet potatoes",
+      "category": "OTHER",
+      "unit": "LB",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "vegetable"
+      ],
+      "quantity": 1.5,
+      "sourceRecipes": [
+        "Pork Tenderloin with Roasted Sweet Potatoes and Brussels Sprouts"
+      ]
+    },
+    {
+      "id": "7e20c977-1ee7-468b-8da2-8365955f0287",
+      "name": "Brussels sprouts",
+      "searchQuery": "vegetable Brussels sprouts",
+      "category": "OTHER",
+      "unit": "OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "vegetable"
+      ],
+      "quantity": 12,
+      "sourceRecipes": [
+        "Pork Tenderloin with Roasted Sweet Potatoes and Brussels Sprouts"
+      ]
+    },
+    {
+      "id": "56004a81-c8fb-495c-8b84-e66189721652",
+      "name": "paprika",
+      "searchQuery": "spice paprika",
+      "category": "OTHER",
+      "unit": "FL_OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "spice"
+      ],
+      "quantity": 1,
+      "sourceRecipes": [
+        "Pork Tenderloin with Roasted Sweet Potatoes and Brussels Sprouts"
+      ]
+    },
+    {
+      "id": "3d0d803d-8c22-40cc-81d1-6b0c616a8a90",
+      "name": "salmon fillets",
+      "searchQuery": "protein salmon fillets",
+      "category": "OTHER",
+      "unit": "OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "protein"
+      ],
+      "quantity": 12,
+      "sourceRecipes": [
+        "Salmon with Couscous and Roasted Asparagus"
+      ]
+    },
+    {
+      "id": "f21ae9b2-4e0c-4e60-bfc8-7364a49160d6",
+      "name": "couscous",
+      "searchQuery": "grain couscous",
+      "category": "OTHER",
+      "unit": "COUNT",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "grain"
+      ],
+      "quantity": 1,
+      "sourceRecipes": [
+        "Salmon with Couscous and Roasted Asparagus"
+      ]
+    },
+    {
+      "id": "673f90d7-7f3c-4952-8514-2df9dca9fa2f",
+      "name": "asparagus",
+      "searchQuery": "vegetable asparagus",
+      "category": "OTHER",
+      "unit": "LB",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "vegetable"
+      ],
+      "quantity": 1,
+      "sourceRecipes": [
+        "Salmon with Couscous and Roasted Asparagus"
+      ]
+    },
+    {
+      "id": "f8978ff4-114c-4bd8-817b-1ab950dc8ae4",
+      "name": "chicken breast",
+      "searchQuery": "protein chicken breast",
+      "category": "OTHER",
+      "unit": "OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "protein"
+      ],
+      "quantity": 12,
+      "sourceRecipes": [
+        "Chicken Fajita Rice Bowls"
+      ]
+    },
+    {
+      "id": "f783b653-984b-41b8-b9f1-e61e8bee7079",
+      "name": "black beans",
+      "searchQuery": "black beans",
+      "category": "OTHER",
+      "unit": "CAN",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "beans"
+      ],
+      "quantity": 1,
+      "sourceRecipes": [
+        "Chicken Fajita Rice Bowls"
+      ]
+    },
+    {
+      "id": "fdff3c35-3f03-4d0c-a77e-60bc60682eee",
+      "name": "bell pepper",
+      "searchQuery": "vegetable bell pepper",
+      "category": "OTHER",
+      "unit": "COUNT",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "vegetable"
+      ],
+      "quantity": 2,
+      "sourceRecipes": [
+        "Chicken Fajita Rice Bowls"
+      ]
+    },
+    {
+      "id": "a5c7d571-69a2-48b3-ab8d-4918ae015040",
+      "name": "salsa",
+      "searchQuery": "condiment salsa",
+      "category": "OTHER",
+      "unit": "OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "condiment"
+      ],
+      "quantity": 6,
+      "sourceRecipes": [
+        "Chicken Fajita Rice Bowls"
+      ]
+    },
+    {
+      "id": "f2c993a3-2382-49bc-bed0-8bbefc6a2335",
+      "name": "avocado",
+      "searchQuery": "fruit avocado",
+      "category": "OTHER",
+      "unit": "COUNT",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "fruit"
+      ],
+      "quantity": 1,
+      "sourceRecipes": [
+        "Chicken Fajita Rice Bowls"
+      ]
+    },
+    {
+      "id": "2bce6289-f366-4e54-bd26-0e19c1034399",
+      "name": "lo mein noodles",
+      "searchQuery": "grain lo mein noodles",
+      "category": "OTHER",
+      "unit": "OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "grain"
+      ],
+      "quantity": 8,
+      "sourceRecipes": [
+        "Vegetable Lo Mein with Tofu"
+      ]
+    },
+    {
+      "id": "ed017105-a952-4f05-990a-74a5a2cca0ff",
+      "name": "firm tofu",
+      "searchQuery": "protein firm tofu",
+      "category": "OTHER",
+      "unit": "OZ",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "protein"
+      ],
+      "quantity": 14,
+      "sourceRecipes": [
+        "Vegetable Lo Mein with Tofu"
+      ]
+    },
+    {
+      "id": "18523b8b-c5e6-4ed8-99d0-a8016506c611",
+      "name": "green cabbage",
+      "searchQuery": "vegetable green cabbage",
+      "category": "OTHER",
+      "unit": "COUNT",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "vegetable"
+      ],
+      "quantity": 1,
+      "sourceRecipes": [
+        "Vegetable Lo Mein with Tofu"
+      ]
+    },
+    {
+      "id": "7a25a0bf-f51d-4ae8-9c11-270064d39aab",
+      "name": "scallions",
+      "searchQuery": "vegetable scallions",
+      "category": "OTHER",
+      "unit": "BUNCH",
+      "allowSubstitutions": true,
+      "isSpecialty": false,
+      "dietaryTags": [
+        "vegetable"
+      ],
+      "quantity": 1,
+      "sourceRecipes": [
+        "Vegetable Lo Mein with Tofu"
+      ]
+    }
+  ],
+  "specialtyItems": []
+}
