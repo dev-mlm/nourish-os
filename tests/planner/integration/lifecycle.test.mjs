@@ -1,6 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { config, week, plan, fake, approve } from "../fixtures/index.mjs";
+import {
+  config,
+  week,
+  plan,
+  fake,
+  approve,
+  coordination,
+  drafts,
+} from "../fixtures/index.mjs";
 import { run, root } from "../../../src/meal-planner/integration/index.ts";
 import { ports } from "../../../src/meal-planner/integration/ports.ts";
 import { meter } from "../../../src/meal-planner/integration/meter.ts";
@@ -15,10 +23,6 @@ const menu = plan.meals.map(({ slotId, recipe }) => ({
   description: recipe.method,
   favoriteId: null,
 }));
-const coordination = menu.map(({ slotId }) => ({
-  slotId,
-  instructions: "Coordinate portions",
-}));
 function household(settings = config) {
   const files = {
     [root + "config.json"]: settings,
@@ -31,8 +35,8 @@ function household(settings = config) {
   const outputs = {
     menu: { menu },
     components: { coordination },
-    recipes: { meals: plan.meals },
-    repair: { meals: [plan.meals[0]] },
+    recipes: { meals: drafts(plan.meals) },
+    repair: { meals: drafts([plan.meals[0]]) },
     options: {
       options: [{ id: "turkey", impact: "Same quantities", meals: changes }],
       explanation: "Only one available",

@@ -174,6 +174,14 @@ Weekdays use Sunday 0 through Saturday 6. Include only selected days and meals i
 
 The workflow checks every 15 minutes. By default a draft is due Saturday at 04:00 America/Denver for Sunday shopping and a Monday start. A delayed tick can start within 24 hours of the trigger, before shopping day begins locally. GitHub scheduling can be delayed. DST gaps shift forward and repeated times use the first occurrence. Approval expires at the beginning of shopping day. No timeout grants approval. The next tick after seven days from week start at 00:00 UTC exposes the feedback reminder. Missing feedback has no effect on eligibility.
 
+### Ingredient reuse and equipment
+
+The coordination step schedules extra cooked portions before recipe writing. Each batch has measured raw inputs, a cooked yield and a portion for each consumer on the following local calendar day. The planner counts the raw inputs once and derives the reserved total and prepared lines. Ordinary cooking uses no reservation. The planner rejects same-meal references, skipped-day reuse and allocations above the yield. Repairs preserve valid reservations or request standalone meals when a dependency is broken. Replacements preserve the scheduled links and quantities.
+
+Basic utensils such as knives, cutting boards, mixing bowls and measuring cups are assumed available. List cookware and appliances in `equipment`. A skillet counts as a pan and a saucepan as a pot. Specialized equipment still requires explicit configuration. Lunch may use an enabled microwave for reheating only.
+
+The Actions log identifies rejected allocations and validation issues before repairs. It includes slot and component IDs, units, quantities and recognized equipment names. Unknown tool descriptions are redacted. Each response can receive one metered corrective retry for a slot or allocation mismatch. Failed checks still block review and publication.
+
 ### Costs, safety and estimates
 
 The planner generates a menu, coordinates reuse and requests recipes in groups of up to 12. It runs independent checks and at most two repair rounds. One paid generation attempt per plan week can start automatically. A veto requests up to two alternatives. Each option includes affected meals and is validated before display. Selection creates a new revision. Only explicit approval of the exact plan ID, revision and digest can publish.
