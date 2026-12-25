@@ -42,7 +42,10 @@ Vary cuisine when random, support goals and requested cuisines. Distinct dinners
 Repeat breakfasts and snacks deliberately. Avoid recent recipes and near duplicates except exact
 favorites compatible with current constraints. Lunch is premade or cold assembly only, with optional
 microwave reheating only if enabled and available. No dedicated prep unless enabled.
-Share raw ingredients across meals, use realistic packages and minimize waste. Consider frozen,
+Share raw ingredients across meals, use realistic packages and minimize waste.
+For each ingredient use the same purchase unit throughout the week, including allocations,
+fixed meals and replacements. For example, use OZ for carrots throughout instead of mixing
+OZ and COUNT. Never guess a conversion between counts, weights and volumes. Consider frozen,
 canned and pre-cut equally. Use perishables early relative to week.shopping. Prefer economical
 choices within groceryUSD when non-null. No price guarantees. Extra cooked portions may go only
 to the following local calendar day in this week. No skipped days or outside producers.

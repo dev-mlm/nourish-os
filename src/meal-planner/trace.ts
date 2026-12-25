@@ -5,6 +5,14 @@ import { z } from "zod";
 import type { Issue, Plan, Purpose } from "./contracts/index.js";
 
 type Event =
+  | {
+      stage: "grocery";
+      reason: "split" | "quantity-error";
+      ingredient: string;
+      units: string[];
+      preferredUnit: string;
+      packageUnit?: string;
+    }
   | { stage: "attempt"; purpose: Purpose; batch: number; attempt: number }
   | { stage: "allocation"; reason: string; slot: string }
   | {
@@ -97,6 +105,13 @@ const known = new Set([
   "Configuration requires correction",
   "Approval required",
   "Publication conflict",
+  "Invalid retail amount",
+  "Incomplete package size",
+  "Incompatible retail units",
+  "Retail amount out of range",
+  "Ambiguous preference alias",
+  "Conflicting pantry and purchase classifications",
+  "Missing or changed approved input",
 ]);
 export function safeReason(error: unknown) {
   if (!(error instanceof Error)) return;

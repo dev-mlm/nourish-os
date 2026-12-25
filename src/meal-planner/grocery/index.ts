@@ -1,3 +1,4 @@
+import { trace } from "../trace.js";
 import { randomUUID } from "node:crypto";
 import {
   ItemCategory,
@@ -94,13 +95,32 @@ function decimal(value: number) {
   };
 }
 
+const dimensionOf = (unit: Unit) => measures.get(unit)?.[0] ?? unit;
+
+// A known package bridges its retail count and its contents. All other
+// dimensions must be purchased separately, without guessing weight or density.
+function retailGroups(lines: Line[], pref: StoredPreference) {
+  const preferred = dimensionOf(pref.packageSizeUnit ?? pref.unit);
+  const groups = new Map<string, Line[]>();
+  for (const line of lines) {
+    const key =
+      line.unit === pref.unit && !measures.has(pref.unit)
+        ? preferred
+        : dimensionOf(line.unit);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key)!.push(line);
+  }
+  return Array.from(groups, ([key, parts]) => ({
+    parts,
+    preferred: key === preferred,
+  }));
+}
+
 function quantity(lines: Line[], saved?: StoredPreference) {
   const packaged = saved?.packageSize != null || saved?.packageSizeUnit != null;
-  if (packaged && (!saved?.packageSize || !saved.packageSizeUnit))
-    throw Error("Incomplete package size");
   const unit = saved?.unit ?? lines[0].unit;
   const measure = saved?.packageSizeUnit ?? unit;
-  const dimension = measures.get(measure)?.[0] ?? measure;
+  const dimension = dimensionOf(measure);
   function base(value: number, source: Unit) {
     const [kind, factor] = measures.get(source) ?? [source, 1];
     if (kind !== dimension) throw Error("Incompatible retail units");
@@ -189,24 +209,63 @@ export const buildCart: Ports["buildCart"] = async (input, existing, now) => {
       ...(tags.length ? { dietaryTags: tags } : {}),
     };
     if (!saved) preferences.push(pref);
-    const { aliases, updatedAt, ...fields } = pref;
+    const { aliases, updatedAt, packageSize, packageSizeUnit, ...fields } =
+      pref;
+
+    const report = (reason: "split" | "quantity-error") =>
+      trace({
+        stage: "grocery",
+        reason,
+        ingredient: pref.name.replace(/\s+/g, " ").trim().slice(0, 80),
+        units: [...new Set(lines.map((l) => l.unit))],
+        preferredUnit: pref.unit,
+        packageUnit: packageSizeUnit,
+      });
+    if (packageSize != null || packageSizeUnit != null) {
+      if (
+        !packageSizeUnit ||
+        !packageSize ||
+        packageSize < 0 ||
+        !Number.isFinite(packageSize)
+      ) {
+        report("quantity-error");
+        throw Error("Incomplete package size");
+      }
+    }
+    const batches = retailGroups(lines, pref);
+    if (batches.some((b) => !b.preferred)) report("split");
     const reasons = new Set(pref.specialtyReasons ?? []);
     if (pref.requiredVendor && !reasons.size)
       reasons.add(SpecialtyReason.StoreExclusive);
-    const item: Item = {
-      ...fields,
-      quantity: quantity(lines, saved),
-      searchQuery: buildOptimizedSearchQuery(
-        pref.searchQuery || pref.name,
-        pref.preferredBrands,
-        tags,
-      ),
-      ...(tags.length ? { dietaryTags: tags } : {}),
-      isSpecialty: pref.isSpecialty || reasons.size > 0,
-      ...(reasons.size ? { specialtyReasons: [...reasons] } : {}),
-      sourceRecipes: [...new Set(lines.map((l) => l.title))],
-    };
-    (item.isSpecialty ? cart.specialtyItems : cart.normalItems).push(item);
+    for (const { parts, preferred } of batches) {
+      let amount: number;
+      try {
+        amount = quantity(parts, preferred ? saved : undefined);
+      } catch (error) {
+        report("quantity-error");
+        throw error;
+      }
+      const item: Item = {
+        ...fields,
+        ...(preferred
+          ? { packageSize, packageSizeUnit }
+          : {
+              id: digest([pref.id, dimensionOf(parts[0].unit)]),
+              unit: parts[0].unit,
+            }),
+        quantity: amount,
+        searchQuery: buildOptimizedSearchQuery(
+          pref.searchQuery || pref.name,
+          pref.preferredBrands,
+          tags,
+        ),
+        ...(tags.length ? { dietaryTags: tags } : {}),
+        isSpecialty: pref.isSpecialty || reasons.size > 0,
+        ...(reasons.size ? { specialtyReasons: [...reasons] } : {}),
+        sourceRecipes: [...new Set(parts.map((l) => l.title))],
+      };
+      (item.isSpecialty ? cart.specialtyItems : cart.normalItems).push(item);
+    }
   }
   if (preferences.length !== existing.length)
     preferences.sort((a, b) => a.name.localeCompare(b.name));
