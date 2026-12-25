@@ -206,6 +206,20 @@ export async function run(
     let plan = revision(await p.generateRecipes(input, menu, notes));
     let issues = validate(plan);
     for (let i = 0; i < 2 && errors(issues); i++) {
+      console.warn(
+        "Planner validation before repair",
+        JSON.stringify({
+          round: i + 1,
+          issues: issues
+            .filter((issue) => issue.severity === "error")
+            .map(({ code, path, scope, slotIds }) => ({
+              code,
+              path,
+              scope,
+              slotIds,
+            })),
+        }),
+      );
       plan = revision(await p.repair(input, plan, issues));
       issues = validate(plan);
     }
@@ -213,11 +227,21 @@ export async function run(
       // Attach a content-free summary so the runner log shows which
       // validation rules failed without exposing household details.
       const error = new Error("Draft invalid or expired") as Error & {
-        validationIssues?: { code: string; path: string; severity: string; scope: string }[];
+        validationIssues?: {
+          code: string;
+          path: string;
+          severity: string;
+          scope: string;
+        }[];
       };
       error.validationIssues = issues
         .filter((i) => i.severity === "error")
-        .map(({ code, path, severity, scope }) => ({ code, path, severity, scope }));
+        .map(({ code, path, severity, scope }) => ({
+          code,
+          path,
+          severity,
+          scope,
+        }));
       throw error;
     }
     const next = Review.parse({
