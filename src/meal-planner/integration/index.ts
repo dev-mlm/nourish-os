@@ -1,3 +1,4 @@
+import { traceValidation } from "../trace.js";
 import { RecipeCatalog } from "../generation/identity.js";
 import { diagnostics } from "./diagnostics.js";
 import { z } from "zod";
@@ -209,6 +210,7 @@ export async function run(
           slotIds: [slotId],
         });
     }
+    traceValidation(plan, issues);
     return issues;
   };
   function revision(meals: Meal[]) {

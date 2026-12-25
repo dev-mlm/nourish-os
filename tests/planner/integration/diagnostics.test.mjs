@@ -1,3 +1,7 @@
+import { mkdtempSync, readFileSync, rmSync, readdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { withDiagnostics } from "../../../src/meal-planner/trace.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { plan, week, config, context } from "../fixtures/index.mjs";
@@ -25,4 +29,28 @@ test("logs rejected equipment, component quantities and self references without 
   assert.equal(exhausted.total, 440);
   assert.equal(exhausted.reserved, 220);
   assert.doesNotMatch(JSON.stringify(report), /private|chicken|secret|skillet/);
+});
+
+test("only opted-in failures write reports and the original error survives write failure", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "planner-"));
+  t.after(() => rmSync(dir, { recursive: true }));
+  const error = Object.assign(new Error("private payload API_KEY"), {
+    status: 429,
+  });
+  const fail = async () => {
+    throw error;
+  };
+  await assert.rejects(
+    withDiagnostics(undefined, "tick", fail),
+    (e) => e === error,
+  );
+  assert.equal(await withDiagnostics(dir, "tick", async () => 42), 42);
+  assert.deepEqual(readdirSync(dir), []);
+  await assert.rejects(withDiagnostics(dir, "tick", fail), (e) => e === error);
+  const raw = readFileSync(join(dir, "planner-diagnostics.json"), "utf8");
+  assert.equal(JSON.parse(raw).failure.httpStatus, 429);
+  assert.doesNotMatch(raw, /private|payload|API_KEY/);
+  const warn = t.mock.method(console, "warn", () => {});
+  await assert.rejects(withDiagnostics(dir, "tick", fail), (e) => e === error);
+  assert.equal(warn.mock.callCount(), 1);
 });
