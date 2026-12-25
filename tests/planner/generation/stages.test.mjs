@@ -157,10 +157,7 @@ test("refusals and spend errors stop without retry, shape failures retry once", 
   }
   // Malformed and slot-mismatched responses are stochastic shape failures:
   // one metered retry, then the error propagates.
-  for (const value of [
-    null,
-    { menu: [menu[0], ...menu.slice(0, -1)] },
-  ]) {
+  for (const value of [null, { menu: [menu[0], ...menu.slice(0, -1)] }]) {
     const { input, calls } = setup(value, value);
     await assert.rejects(generateMenu(input));
     assert.equal(calls.length, 2);
@@ -189,4 +186,92 @@ test("refusals and spend errors stop without retry, shape failures retry once", 
     await proposeReplacements(setup(none).input, plan, target, injected),
     none,
   );
+});
+
+test("11-slot repair rejects a whole 17-slot week, diagnoses it and retries only the batch", async (t) => {
+  const rows = Array.from({ length: 17 }, (_, i) => ({
+    ...plan.meals[3],
+    slotId: "snack-" + i,
+  }));
+  const full = {
+    ...plan,
+    meals: rows,
+    week: {
+      ...week,
+      slots: rows.map(({ slotId }) => ({ ...week.slots[3], id: slotId })),
+    },
+  };
+  const requested = rows.slice(0, 11).map((m) => m.slotId);
+  const logs = [];
+  t.mock.method(console, "warn", (...args) => logs.push(args));
+  const { input, calls } = setup(
+    { meals: rows },
+    { meals: rows.slice(0, 11).reverse() },
+  );
+  input.week = full.week;
+  const result = await repair(input, full, [
+    {
+      severity: "error",
+      scope: "recipes",
+      slotIds: requested,
+      message: injected,
+    },
+  ]);
+  assert.deepEqual(result, rows);
+  assert.equal(result[16], rows[16]);
+  assert.equal(calls.length, 2);
+  const [first, retry] = calls;
+  assert.equal(first.input.plan, undefined);
+  assert.deepEqual(first.input.editableMeals, rows.slice(0, 11));
+  assert.deepEqual(
+    first.input.week.slots.map((s) => s.id),
+    requested,
+  );
+  assert.equal(first.input.referenceOnly.length, 6);
+  assert.ok(first.input.referenceOnly.every((row) => !row.recipe));
+  const wire = zodResponseFormat(first.schema, "repair").json_schema.schema
+    .properties.meals;
+  assert.equal(wire.minItems, 11);
+  assert.equal(wire.maxItems, 11);
+  assert.deepEqual(wire.items.properties.slotId.enum, requested);
+  const expected = {
+    expected: requested,
+    received: rows.map((m) => m.slotId),
+    missing: [],
+    duplicate: [],
+    unexpected: rows.slice(11).map((m) => m.slotId),
+  };
+  assert.deepEqual(retry.input.correction, expected);
+  assert.notEqual(retry.system, first.system);
+  assert.equal(logs.length, 1);
+  assert.deepEqual(JSON.parse(logs[0][1]), {
+    purpose: "repair",
+    batch: 1,
+    attempt: 1,
+    ...expected,
+  });
+  assert.ok(!JSON.stringify(logs).includes(injected));
+});
+
+test("duplicate and missing slots are reported on both attempts and never merged", async (t) => {
+  const bad = { meals: [changes[0], changes[0]] };
+  const { input, calls } = setup(bad, bad);
+  const logs = [];
+  t.mock.method(console, "warn", (_, payload) =>
+    logs.push(JSON.parse(payload)),
+  );
+  await assert.rejects(
+    repair(input, plan, [
+      { severity: "error", scope: "recipes", slotIds: [target] },
+    ]),
+    /unexpected slot/,
+  );
+  assert.deepEqual(
+    logs.map((l) => l.attempt),
+    [1, 2],
+  );
+  assert.deepEqual(logs[1].missing, [changes[1].slotId]);
+  assert.deepEqual(logs[1].duplicate, [target]);
+  assert.deepEqual(calls[1].input.correction.duplicate, [target]);
+  assert.equal(calls.length, 2);
 });

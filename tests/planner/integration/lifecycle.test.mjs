@@ -199,3 +199,32 @@ test("manual planning after shopping cutoff rolls forward during the catch-up wi
   assert.equal((await act("dry-run")).week.start, "2026-01-12");
   assert.equal(await act("tick"), "idle");
 });
+
+test("reports validation details before a repair fails and meters both attempts", async (t) => {
+  const { files, act, calls } = household({ ...config, dislikes: ["chicken"] });
+  const logs = [];
+  t.mock.method(console, "warn", (label, payload) =>
+    logs.push([label, JSON.parse(payload)]),
+  );
+  await assert.rejects(act("regenerate"), /unexpected slot/);
+  assert.equal(logs[0][1].round, 1);
+  assert.ok(
+    logs[0][1].issues.some(
+      (i) =>
+        i.code === "excluded" && i.path && i.slotIds.includes(menu[0].slotId),
+    ),
+  );
+  assert.ok(!JSON.stringify(logs).includes("chicken"));
+  assert.deepEqual(
+    logs.slice(1).map(([, info]) => info.attempt),
+    [1, 2],
+  );
+  assert.equal(calls.length, 5);
+  assert.equal(
+    files[root + "spend/" + week.start + ".json"].filter(
+      (c) => c.purpose === "repair" && c.status === "complete",
+    ).length,
+    2,
+  );
+  assert.equal(files[state], undefined);
+});
