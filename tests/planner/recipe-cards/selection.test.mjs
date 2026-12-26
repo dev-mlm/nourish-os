@@ -1,7 +1,4 @@
-import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { plannerRemote } from "./remote.mjs";
 import { loadApprovedWeek } from "../../../src/recipe-cards/index.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -88,27 +85,7 @@ test("requires a one-to-one slot mapping even with a matching digest", () => {
 });
 
 test("only the remote default branch can authorize a snapshot", (t) => {
-  const cwd = process.cwd();
-  const dir = mkdtempSync(join(tmpdir(), "planner-cards-"));
-  t.after(() => {
-    process.chdir(cwd);
-    rmSync(dir, { recursive: true, force: true });
-  });
-  const git = (...args) => execFileSync("git", args, { cwd: dir });
-  git("init", "-q", "-b", "main");
-  git("remote", "add", "origin", dir);
-  process.chdir(dir);
-  mkdirSync("data/meal-planner", { recursive: true });
-  function save(row) {
-    writeFileSync("data/meal-planner/state.json", JSON.stringify({
-      version: 1, reviews: [row], memory, completed: [],
-    }));
-  }
-  function commit() {
-    git("add", "data");
-    git("-c", "user.name=test", "-c", "user.email=test@example.org",
-      "commit", "--no-gpg-sign", "-qm", "checkpoint");
-  }
+  const { save, commit } = plannerRemote(t);
   save(review);
   commit();
   save(approved());

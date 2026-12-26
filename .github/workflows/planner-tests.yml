@@ -17,4 +17,5 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: node --test tests/*.test.mjs
+      - run: npx playwright install --with-deps --only-shell chromium
       - run: node --import tsx --test tests/planner/*/*.test.mjs

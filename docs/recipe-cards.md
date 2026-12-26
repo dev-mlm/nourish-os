@@ -31,7 +31,7 @@ Implemented in [the template](../src/recipe-cards/template.ts), [formatter](../s
 node --import tsx scripts/preview-recipe-cards.mjs > /tmp/nourish-preview.html
 ```
 
-The preview reads no planner data. The long example deliberately repeats steps to exercise pagination. For approved exports, pass the entire snapshot's cards to `renderCardsHtml(cards, { slotId, layouts })` so a single meal can resolve prepared ingredients from earlier meals. Omit `slotId` for the weekly document. The optional layout map uses slot IDs and supports `standard`, `compact` and single-column `flow`. Phase 3 will measure overflow, choose layouts automatically and bundle fonts. The preview uses local system fonts.
+The preview reads no planner data. The long example deliberately repeats steps to exercise pagination. For approved exports, pass the entire snapshot's cards to `renderCardsHtml(cards, { slotId, layouts })` so a single meal can resolve prepared ingredients from earlier meals. Omit `slotId` for the weekly document. The optional layout map uses slot IDs and supports `standard`, `compact` and single-column `flow`. The HTML preview uses local system fonts. The PDF renderer embeds the pinned fonts and selects layouts automatically.
 
 - Add a formatter and a single reusable template under `src/recipe-cards/`. Use the [recipe contract](../src/meal-planner/contracts/index.ts) directly. Escape all dynamic text and preserve quantities, units, step order and cooking instructions.
 - Put the date, meal, title, cuisine, method, servings, active time and total time in the header. Verify the calorie basis before labeling it. Include nutrition attribution.
@@ -41,6 +41,18 @@ The preview reads no planner data. The long example deliberately repeats steps t
 **Done when** HTML previews of synthetic short, long, prep and leftover meals are legible in grayscale, contain every required field and display markup-like recipe text literally. Review the layout before adding PDF generation.
 
 ## Phase 3 — Render and verify PDFs locally
+
+Implemented in [the PDF renderer](../src/recipe-cards/pdf.ts). Install dependencies and the Playwright 1.56.1 Chromium 141 headless shell, then run the synthetic PDF checks.
+
+```sh
+npm ci
+npx playwright install --only-shell chromium
+node --import tsx --test tests/planner/recipe-cards/*.test.mjs
+```
+
+On Linux CI use `npx playwright install --with-deps --only-shell chromium`. Tests use a temporary local Git remote. Live calls to `await renderApprovedWeek(start)` need access to origin for the Phase 1 approval check. Chromium runs offline after that check. The function returns the snapshot identity, ordered `individuals` with `slotId`, `layout` and PDF `bytes`, and the combined `weekly` bytes. No files are released in this phase.
+
+The [font loader](../src/recipe-cards/fonts.ts) embeds Fontsource Noto Sans and Noto Serif subsets from the locked npm packages. Both include SIL Open Font License 1.1 terms in their LICENSE files. The renderer waits for fonts, checks width and prints in memory to measure actual pagination. If standard and compact layouts both overflow, it uses the multi-page flow layout. The weekly PDF copies the selected pages in order. Compare extracted text and positions on the same platform, since metadata can vary.
 
 - Pin Playwright and its matching Chromium build. Bundle licensed fonts, block network requests and wait for fonts before measuring print layout. Reuse one browser per batch and close it on errors.
 - Route all exports through the phase 1 check. Render the individual cards and weekly document from the same HTML sections. Start each meal on a fresh page. Detect overflow and apply the phase 2 fallback before writing.
