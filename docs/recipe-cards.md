@@ -1,6 +1,6 @@
 # Recipe cards for Muse-approved meal plans
 
-Implementation plan only. Complete each phase and its acceptance checks before starting the next. Keep production automation off until phase 5.
+Phases 1–4 are implemented. Exports are manual until Phase 5 enables production automation.
 
 ## Outcome
 
@@ -61,6 +61,19 @@ The [font loader](../src/recipe-cards/fonts.ts) embeds Fontsource Noto Sans and 
 **Done when** the same input produces consistent prints offline, long recipes retain their final instructions and storage notes, and an ineligible plan produces zero PDFs.
 
 ## Phase 4 — Package exports and retries
+
+Implemented in [the exporter](../src/recipe-cards/export.ts) and [CLI](../scripts/recipe-cards.mjs). Use Node 22.13 or newer with built-in SQLite and complete the Phase 3 installation first. From a trusted checkout, fetch the latest default branch and supply the approved week start. For example, if Muse approved the week starting December 28, 2026, run
+
+```sh
+git fetch origin
+npm run cards -- --week 2026-12-28
+```
+
+The command prints the directory containing `weekly-recipes.pdf`, `<slot-id>.pdf` for each scheduled meal, and `manifest.json`. The manifest lists the slots in print order and SHA-256 checksums of all PDFs. The template version hashes the formatter, template and stylesheet. The renderer version also covers the PDF code, embedded font data, Playwright, browser build metadata and PDF library.
+
+Retry with the same command. An SQLite transaction serializes exports for each week in this checkout. The lock is released on process exit and the next authorized run clears leftover staging files. Some Node versions print an experimental SQLite warning. Verified exports skip Chromium. Missing or damaged files trigger a complete rebuild in staging. Only a verified set with a fresh, matching approval can be renamed into place. Earlier versions remain on disk. If the branch advances and its commit is unavailable locally, fetch again before retrying.
+
+Run `node --import tsx --test tests/planner/recipe-cards/export.test.mjs` to exercise the CLI, concurrency, recovery and approval changes using a temporary local Git remote.
 
 - Add `npm run cards -- --week YYYY-MM-DD` for authorized exports. Resolve the week from trusted state and recheck approval before releasing files. Provide no force or draft mode.
 - Stage files under a temporary directory. Publish a complete set under `data/recipe-cards/<week>/<plan-digest>/<renderer-version>/` with `weekly-recipes.pdf`, one PDF per validated slot ID and a manifest. Keep generated files out of source control.

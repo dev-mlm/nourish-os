@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "brain": "node --import tsx src/run-brain.ts",
+    "cards": "node --import tsx scripts/recipe-cards.mjs",
     "planner": "node --import tsx scripts/planner.mjs",
     "sync-prefs": "node --import tsx src/sync-preferences.ts",
     "build": "tsc",

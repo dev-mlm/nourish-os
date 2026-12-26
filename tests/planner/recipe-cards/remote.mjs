@@ -22,7 +22,7 @@ export function plannerRemote(t) {
     }));
   }
   function commit() {
-    git("add", "data");
+    git("add", "data/meal-planner/state.json");
     git("-c", "user.name=test", "-c", "user.email=test@example.org",
       "commit", "--no-gpg-sign", "-qm", "checkpoint");
   }
