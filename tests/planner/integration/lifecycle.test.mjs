@@ -1,3 +1,4 @@
+import { selectApprovedWeek } from "../../../src/recipe-cards/selection.ts";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -86,6 +87,7 @@ test("Denver Saturday through Muse veto, approval, atomic recovery and household
   await assert.rejects(act("event", approve), /veto/);
   await act("event", muse("s", "select", { candidateId: "turkey" }));
   assert.equal(files[view].revision, 2);
+  assert.throws(() => selectApprovedWeek(files[state], week.start), /approval/);
   for (const meal of files[view].plan.meals.slice(0, 2))
     assert.match(meal.recipe.title, /turkey/);
   await assert.rejects(act("event", approve), /Stale/);
@@ -101,8 +103,11 @@ test("Denver Saturday through Muse veto, approval, atomic recovery and household
   assert.equal(files[path], undefined);
   assert.equal(files[latest].cartId, "old");
   assert.deepEqual(files[state].reviews[0].approval, current);
+  const snapshot = selectApprovedWeek(files[state], week.start);
+  assert.equal(snapshot.digest, current.digest);
   rt.publish = publish;
   assert.equal(await act("recover"), "published");
+  assert.deepEqual(selectApprovedWeek(files[state], week.start), snapshot);
   assert.equal(await act("event", current), "duplicate");
   assert.equal(await act("recover"), "idle");
   assert.equal(files[state].completed.length, 1);
