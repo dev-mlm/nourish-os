@@ -1920,13 +1920,13 @@
     }
   ],
   "expiresAt": "2026-12-27T07:00:00.000Z",
-  "status": "draft",
-  "requests": [
-    "draft-ready"
-  ],
+  "status": "approved",
+  "requests": [],
   "feedbackAfter": "2027-01-04T00:00:00.000Z",
   "veto": null,
   "explanation": "",
   "options": [],
-  "acceptedEventIds": []
+  "acceptedEventIds": [
+    "approve-f24c4c76847f4db4"
+  ]
 }

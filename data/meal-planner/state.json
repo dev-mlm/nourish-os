@@ -1919,8 +1919,26 @@
         }
       ],
       "expiresAt": "2026-12-27T07:00:00.000Z",
-      "events": [],
-      "approval": null,
+      "events": [
+        {
+          "version": 1,
+          "eventId": "approve-f24c4c76847f4db4",
+          "at": "2026-12-26T16:39:21Z",
+          "planId": "week-2026-12-28",
+          "revision": 1,
+          "digest": "93e8ec756ae409bde883ecddb23ef6263b4cd37fffdcb700c0a5cb554a588887",
+          "type": "approve"
+        }
+      ],
+      "approval": {
+        "version": 1,
+        "eventId": "approve-f24c4c76847f4db4",
+        "at": "2026-12-26T16:39:21Z",
+        "planId": "week-2026-12-28",
+        "revision": 1,
+        "digest": "93e8ec756ae409bde883ecddb23ef6263b4cd37fffdcb700c0a5cb554a588887",
+        "type": "approve"
+      },
       "veto": null,
       "options": [],
       "explanation": "",
