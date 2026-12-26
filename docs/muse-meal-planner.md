@@ -55,3 +55,21 @@ Dispatch acceptance only queues a workflow. Read the new view and check `accepte
 If no acknowledgement appears, check workflow status. Retry a transient failure using the identical event, including its timestamp. For invalid input, refresh the view and submit a corrected decision with a new ID. An `approved` view means approval was recorded and grocery publication is pending. If processing failed, request operator recovery before cutoff. Only `published` confirms completion. Match `data/meal-planner/state.json` version 1 `completed` records by digest and week start to find the cart ID. Read the matching snapshot in `data/output/history/` and the separate `data/meal-planner/pantry/YYYY-MM-DD.json` section. The latest cart may belong to another week. Published plans are closed to further planning decisions.
 
 A veto is recorded before requesting alternatives. The initial vetoed view may temporarily show an empty list while the workflow runs. Wait for completion before notifying the household of missing alternatives. If the proposal failed, the veto stays in force and the operator can regenerate a new draft.
+
+## Recipe card delivery
+
+### Enable or pause
+
+Deploy both workflow files to the default branch. Before enabling delivery, review who has read access, and verify the Actions artifact retention setting allows at least seven days. [Signed-in repository readers can download artifacts](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts). Only enable this for a repository whose readers may see household recipes.
+
+For a **public repository**, set the Actions repository variable `RECIPE_CARDS_ALLOW_PUBLIC` to `true` only if anyone signed in to GitHub may download the complete recipe set. Private repositories do not need this variable. This setting covers both automatic delivery and manual retries. It does not control planner JSON already tracked in Git. Public commits and their history remain visible after an artifact expires.
+
+Set the Actions repository variable `RECIPE_CARDS_ENABLED` to `true`. Setting it to `false` or removing it pauses future automatic runs and manual delivery without changing planner settings. This does not revoke existing downloads. The job checks repository visibility, [retention](https://docs.github.com/en/actions/reference/workflows-and-actions/variables) and artifact listing access at runtime. Its token needs only Contents read and Actions read.
+
+### Retrieve the cards
+
+After Muse approval, open **Actions → Weekly meal planner** and select the approval run. Check the **cards** job separately even if the grocery job failed. Under **Artifacts**, download the ZIP named `recipes-<week>-<plan digest>-<renderer version>`. Match the week and digest to the approved Muse view. Extract `weekly-recipes.pdf`, the slot PDFs and `manifest.json`. When a previous archive passes verification, the job summary links to that archive. Reuse does not extend its original seven-day lifetime. There is no in-app Muse download yet.
+
+### Retry a week
+
+For a missing, expired or damaged archive, a canceled run or a PDF failure, open **Actions → Recipe cards → Run workflow** on the default branch. Enter only the approved week start as `YYYY-MM-DD`. This checks the current approval again and either links to a verified archive or creates a replacement. Check the retry run for the result. If access checks failed, correct the repository settings first. For grocery failure, use the planner's separate recovery operation before cutoff. Replaying an approval or running grocery recovery does not trigger new cards.

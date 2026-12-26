@@ -1,5 +1,5 @@
 import { safeReason, withDiagnostics } from "../src/meal-planner/trace.ts";
-import { readFileSync } from "node:fs";
+import { appendFileSync, readFileSync } from "node:fs";
 import { run } from "../src/meal-planner/integration/index.ts";
 import { authorize } from "../src/meal-planner/integration/auth.ts";
 import { checkout } from "../src/meal-planner/integration/store.ts";
@@ -32,6 +32,13 @@ try {
         : checkout(authorized.branch);
       const runtime = {
         ...store,
+        approvalSaved(identity) {
+          try {
+            appendFileSync(env.GITHUB_OUTPUT, `approval=${JSON.stringify(identity)}\n`);
+          } catch {
+            console.warn("::warning::Recipe card signal failed. Retry cards by week.");
+          }
+        },
         now: () => new Date(),
         model: (start, cap) =>
           meter(store, start, cap, openAI(env.OPENAI_API_KEY)),

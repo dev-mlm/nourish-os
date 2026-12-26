@@ -4,10 +4,8 @@ import { diagnostics } from "./diagnostics.js";
 import { z } from "zod";
 import {
   digest,
-  Memory,
   Plan,
   Review,
-  RecipeVersion,
   Evidence,
   type Ports,
   type Runtime,
@@ -18,21 +16,9 @@ import {
 import { localMidnight } from "../policy/index.js";
 import type { StoredPreference } from "../../schema.js";
 
-export const root = "data/meal-planner/";
-const statePath = root + "state.json";
-const State = z.strictObject({
-  version: z.literal(1),
-  reviews: z.array(Review),
-  recipeVersions: z.array(RecipeVersion).default([]),
-  memory: Memory,
-  completed: z.array(
-    z.strictObject({
-      start: z.iso.date(),
-      digest: z.string(),
-      cartId: z.string(),
-    }),
-  ),
-});
+import { root, statePath, State } from "./state.js";
+export { root };
+
 export type Action =
   | "run-now"
   | "tick"
@@ -313,6 +299,12 @@ export async function run(
   if (event) {
     Object.assign(target, p.transition(target, event, now));
     save(target);
+    // The checkpoint has been pushed. Cart work below can still fail.
+    if (event.type === "approve") {
+      rt.approvalSaved?.({
+        start, planId: plan.id, revision: plan.revision, digest: digest(plan),
+      });
+    }
   }
   function verified(candidate: Plan) {
     const approval = target?.approval;
