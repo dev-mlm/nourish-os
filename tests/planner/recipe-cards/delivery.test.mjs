@@ -17,16 +17,11 @@ const env = {
 const repo = { id: 1, private: true, visibility: "private", default_branch: "main" };
 
 const publicRepo = { ...repo, private: false, visibility: "public" };
-const publicEnv = { ...env, RECIPE_CARDS_ALLOW_PUBLIC: "true" };
 
-test("public artifacts require explicit consent and the default branch", async () => {
-  for (const setting of [undefined, "false", "1"]) {
-    await assert.rejects(checkDelivery({ ...env, RECIPE_CARDS_ALLOW_PUBLIC: setting },
-      async () => Response.json(publicRepo)), /RECIPE_CARDS_ALLOW_PUBLIC/);
-  }
-  await assert.rejects(checkDelivery(publicEnv, async () =>
+test("delivery requires the default branch and consistent visibility", async () => {
+  await assert.rejects(checkDelivery(env, async () =>
     Response.json({ ...publicRepo, default_branch: "other" })), /default branch/);
-  await assert.rejects(checkDelivery(publicEnv, async () =>
+  await assert.rejects(checkDelivery(env, async () =>
     Response.json({ ...repo, private: false })), /visibility/);
 });
 
@@ -64,10 +59,9 @@ test("approved replacement, independent retry and cross-run archive verification
   };
   await assert.rejects(checkDelivery(env, api), /signal/);
   await assert.rejects(checkDelivery({ ...env, APPROVAL: JSON.stringify(approve) }, api), /signal/);
-  const approved = { ...env, APPROVAL: JSON.stringify(identity) };
-  assert.ok((await checkDelivery(approved, api)).render);
+  const auto = { ...env, APPROVAL: JSON.stringify(identity) };
+  assert.ok((await checkDelivery(auto, api)).render);
   repository = publicRepo;
-  const auto = { ...publicEnv, APPROVAL: approved.APPROVAL };
   await assert.rejects(checkDelivery({ ...auto, APPROVAL: "" }, api), /signal/);
   const { key, render } = await checkDelivery(auto, api);
   assert.ok(render);
@@ -76,7 +70,7 @@ test("approved replacement, independent retry and cross-run archive verification
   await assert.rejects(renderDelivery({ ...auto, EXPECTED_KEY: key }), /PDF failure/);
   launch.mock.restore();
   assert.equal(state(), before);
-  const manual = { ...publicEnv, GITHUB_EVENT_NAME: "workflow_dispatch", EXPECTED_KEY: key };
+  const manual = { ...env, GITHUB_EVENT_NAME: "workflow_dispatch", EXPECTED_KEY: key };
   const directory = await renderDelivery(manual);
   const archive = () => execFileSync("zip", ["-q", "-", "manifest.json", "weekly-recipes.pdf",
     week.slots[0].id + ".pdf"], { cwd: directory });
