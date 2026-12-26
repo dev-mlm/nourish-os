@@ -1,0 +1,2012 @@
+{
+  "version": 1,
+  "reviews": [
+    {
+      "plan": {
+        "kind": "nourish-week-v1",
+        "id": "week-2026-12-28",
+        "revision": 1,
+        "configDigest": "a47ccd997fdd7b067f5b9bb3d0814788ad8d7e1cc56603e19b6e0dd24ead7b62",
+        "generatedAt": "2026-12-26T15:46:03.728Z",
+        "week": {
+          "start": "2026-12-28",
+          "shopping": "2026-12-27",
+          "trigger": "2026-12-26T11:00:00.000Z",
+          "slots": [
+            {
+              "id": "2026-12-28-breakfast",
+              "date": "2026-12-28",
+              "meal": "breakfast",
+              "calories": 400
+            },
+            {
+              "id": "2026-12-28-lunch",
+              "date": "2026-12-28",
+              "meal": "lunch",
+              "calories": 500
+            },
+            {
+              "id": "2026-12-28-dinner",
+              "date": "2026-12-28",
+              "meal": "dinner",
+              "calories": 600
+            },
+            {
+              "id": "2026-12-28-snack-1",
+              "date": "2026-12-28",
+              "meal": "snack",
+              "calories": 150
+            },
+            {
+              "id": "2026-12-28-snack-2",
+              "date": "2026-12-28",
+              "meal": "snack",
+              "calories": 200
+            },
+            {
+              "id": "2026-12-29-breakfast",
+              "date": "2026-12-29",
+              "meal": "breakfast",
+              "calories": 400
+            },
+            {
+              "id": "2026-12-29-lunch",
+              "date": "2026-12-29",
+              "meal": "lunch",
+              "calories": 500
+            },
+            {
+              "id": "2026-12-29-dinner",
+              "date": "2026-12-29",
+              "meal": "dinner",
+              "calories": 600
+            },
+            {
+              "id": "2026-12-29-snack-1",
+              "date": "2026-12-29",
+              "meal": "snack",
+              "calories": 150
+            },
+            {
+              "id": "2026-12-30-lunch",
+              "date": "2026-12-30",
+              "meal": "lunch",
+              "calories": 500
+            },
+            {
+              "id": "2026-12-30-dinner",
+              "date": "2026-12-30",
+              "meal": "dinner",
+              "calories": 600
+            },
+            {
+              "id": "2026-12-31-lunch",
+              "date": "2026-12-31",
+              "meal": "lunch",
+              "calories": 500
+            },
+            {
+              "id": "2026-12-31-dinner",
+              "date": "2026-12-31",
+              "meal": "dinner",
+              "calories": 600
+            },
+            {
+              "id": "2027-01-01-lunch",
+              "date": "2027-01-01",
+              "meal": "lunch",
+              "calories": 500
+            },
+            {
+              "id": "2027-01-01-dinner",
+              "date": "2027-01-01",
+              "meal": "dinner",
+              "calories": 600
+            },
+            {
+              "id": "2027-01-02-dinner",
+              "date": "2027-01-02",
+              "meal": "dinner",
+              "calories": 600
+            },
+            {
+              "id": "2027-01-03-dinner",
+              "date": "2027-01-03",
+              "meal": "dinner",
+              "calories": 600
+            }
+          ]
+        },
+        "meals": [
+          {
+            "slotId": "2026-12-28-breakfast",
+            "recipe": {
+              "id": "recipe-d33bf5ea35435af97a2a78c3066b3128c0df50a472f74e531a0fd2e02ddacb49",
+              "version": 1,
+              "title": "Veggie Cheddar Egg Muffins with Toast",
+              "cuisine": "American",
+              "method": "Bake egg muffins; toast bread",
+              "people": 2,
+              "servings": 2,
+              "calories": 400,
+              "nutritionSource": "model estimate",
+              "activeMinutes": 15,
+              "totalMinutes": 30,
+              "equipment": [
+                "oven",
+                "stove"
+              ],
+              "prepSession": false,
+              "lines": [
+                {
+                  "name": "eggs",
+                  "amount": 6,
+                  "unit": "COUNT",
+                  "display": "6 large eggs",
+                  "tags": [
+                    "protein"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "baby spinach",
+                  "amount": 2,
+                  "unit": "OZ",
+                  "display": "2 oz baby spinach",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "bell pepper",
+                  "amount": 1,
+                  "unit": "COUNT",
+                  "display": "1 bell pepper, diced",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "shredded cheddar cheese",
+                  "amount": 2,
+                  "unit": "OZ",
+                  "display": "2 oz shredded cheddar cheese",
+                  "tags": [
+                    "dairy"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "whole-grain bread",
+                  "amount": 4,
+                  "unit": "COUNT",
+                  "display": "4 slices whole-grain bread",
+                  "tags": [
+                    "grain"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "salt",
+                  "amount": 0.25,
+                  "unit": "OZ",
+                  "display": "1/2 tsp salt",
+                  "tags": [
+                    "staple"
+                  ],
+                  "kind": "PANTRY"
+                },
+                {
+                  "name": "black pepper",
+                  "amount": 0.06,
+                  "unit": "OZ",
+                  "display": "1/4 tsp black pepper",
+                  "tags": [
+                    "staple"
+                  ],
+                  "kind": "PANTRY"
+                }
+              ],
+              "components": [],
+              "steps": [
+                "Heat the oven to 375 F.",
+                "Whisk the eggs with salt and black pepper.",
+                "Stir in the spinach, bell pepper, and cheddar.",
+                "Divide into a muffin tin and bake until set.",
+                "Toast the bread.",
+                "Serve 3 muffins and 2 slices of toast per person."
+              ],
+              "storage": "Serve immediately; no leftovers reserved.",
+              "assembly": "Plate the hot muffins with toast on the side."
+            }
+          },
+          {
+            "slotId": "2026-12-28-lunch",
+            "recipe": {
+              "id": "recipe-cf996aa6993bf6f247d67f2c7de24981b40a33cbcd1c7c0e8f2688ad3c6b314e",
+              "version": 1,
+              "title": "Turkey Hummus Veggie Wraps",
+              "cuisine": "Mediterranean",
+              "method": "Cold wrap assembly",
+              "people": 2,
+              "servings": 2,
+              "calories": 500,
+              "nutritionSource": "model estimate",
+              "activeMinutes": 15,
+              "totalMinutes": 15,
+              "equipment": [],
+              "prepSession": false,
+              "lines": [
+                {
+                  "name": "whole-wheat tortillas",
+                  "amount": 4,
+                  "unit": "COUNT",
+                  "display": "4 whole-wheat tortillas",
+                  "tags": [
+                    "grain"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "sliced turkey breast",
+                  "amount": 8,
+                  "unit": "OZ",
+                  "display": "8 oz sliced turkey breast",
+                  "tags": [
+                    "protein"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "hummus",
+                  "amount": 4,
+                  "unit": "OZ",
+                  "display": "4 oz hummus",
+                  "tags": [
+                    "dairy"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "shredded lettuce",
+                  "amount": 4,
+                  "unit": "OZ",
+                  "display": "4 oz shredded lettuce",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "cucumber",
+                  "amount": 1,
+                  "unit": "COUNT",
+                  "display": "1 cucumber, thinly sliced",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                }
+              ],
+              "components": [],
+              "steps": [
+                "Lay out the tortillas.",
+                "Spread hummus over each tortilla.",
+                "Add turkey, lettuce, and cucumber.",
+                "Roll tightly and cut each wrap in half.",
+                "Serve chilled."
+              ],
+              "storage": "Assemble just before eating; keep any cut vegetables refrigerated until use.",
+              "assembly": "Pack two halves per person and serve cold."
+            }
+          },
+          {
+            "slotId": "2026-12-28-dinner",
+            "recipe": {
+              "id": "recipe-9b11316b93d0e937f2ce08056838ccfd2ad0d6d3e35dea3ecd56108f172ba390",
+              "version": 1,
+              "title": "Sheet-Pan Chicken, Potatoes, and Broccoli",
+              "cuisine": "American",
+              "method": "Roast on one sheet pan",
+              "people": 2,
+              "servings": 2,
+              "calories": 600,
+              "nutritionSource": "model estimate",
+              "activeMinutes": 15,
+              "totalMinutes": 45,
+              "equipment": [
+                "oven",
+                "pans"
+              ],
+              "prepSession": false,
+              "lines": [
+                {
+                  "name": "chicken thighs",
+                  "amount": 1.5,
+                  "unit": "LB",
+                  "display": "1.5 lb chicken thighs",
+                  "tags": [
+                    "protein"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "potatoes",
+                  "amount": 1.5,
+                  "unit": "LB",
+                  "display": "1.5 lb potatoes, cut into wedges",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "broccoli florets",
+                  "amount": 12,
+                  "unit": "OZ",
+                  "display": "12 oz broccoli florets",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "olive oil",
+                  "amount": 1,
+                  "unit": "FL_OZ",
+                  "display": "2 tbsp olive oil",
+                  "tags": [
+                    "fat"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "garlic powder",
+                  "amount": 0.12,
+                  "unit": "OZ",
+                  "display": "1 tsp garlic powder",
+                  "tags": [
+                    "spice"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "salt",
+                  "amount": 0.25,
+                  "unit": "OZ",
+                  "display": "1/2 tsp salt",
+                  "tags": [
+                    "staple"
+                  ],
+                  "kind": "PANTRY"
+                },
+                {
+                  "name": "black pepper",
+                  "amount": 0.06,
+                  "unit": "OZ",
+                  "display": "1/4 tsp black pepper",
+                  "tags": [
+                    "staple"
+                  ],
+                  "kind": "PANTRY"
+                }
+              ],
+              "components": [],
+              "steps": [
+                "Heat the oven to 425 F.",
+                "Toss the potatoes and broccoli with oil, garlic powder, salt, and pepper.",
+                "Place the chicken thighs and vegetables on a sheet pan in a single layer.",
+                "Roast until the chicken is cooked through and the vegetables are browned and tender.",
+                "Rest the chicken briefly before serving."
+              ],
+              "storage": "Serve immediately; no reservation needed.",
+              "assembly": "Plate chicken with potatoes and broccoli."
+            }
+          },
+          {
+            "slotId": "2026-12-28-snack-1",
+            "recipe": {
+              "id": "recipe-d642466909ae1f816d17cfbdce0c9c35cba7da33413506fa5a2a61cd3432e8ab",
+              "version": 1,
+              "title": "Greek Yogurt with Berries and Honey",
+              "cuisine": "Greek",
+              "method": "Cold bowl assembly",
+              "people": 2,
+              "servings": 2,
+              "calories": 150,
+              "nutritionSource": "model estimate",
+              "activeMinutes": 5,
+              "totalMinutes": 5,
+              "equipment": [],
+              "prepSession": false,
+              "lines": [
+                {
+                  "name": "plain Greek yogurt",
+                  "amount": 10,
+                  "unit": "OZ",
+                  "display": "10 oz plain Greek yogurt",
+                  "tags": [
+                    "dairy"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "mixed berries",
+                  "amount": 4,
+                  "unit": "OZ",
+                  "display": "4 oz mixed berries",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "honey",
+                  "amount": 0.75,
+                  "unit": "FL_OZ",
+                  "display": "1.5 tbsp honey",
+                  "tags": [
+                    "sweetener"
+                  ],
+                  "kind": "PURCHASE"
+                }
+              ],
+              "components": [],
+              "steps": [
+                "Divide the yogurt between two bowls.",
+                "Top with berries and drizzle with honey.",
+                "Serve immediately."
+              ],
+              "storage": "No leftovers reserved.",
+              "assembly": "Stir together just before eating."
+            }
+          },
+          {
+            "slotId": "2026-12-28-snack-2",
+            "recipe": {
+              "id": "recipe-fe46e5fa06800f08c4bb77d627fa3a0d86a4887242da64bdea61c9b2cccf793a",
+              "version": 1,
+              "title": "Apple Slices with Peanut Butter",
+              "cuisine": "American",
+              "method": "No-cook snack",
+              "people": 2,
+              "servings": 2,
+              "calories": 200,
+              "nutritionSource": "model estimate",
+              "activeMinutes": 5,
+              "totalMinutes": 5,
+              "equipment": [],
+              "prepSession": false,
+              "lines": [
+                {
+                  "name": "apples",
+                  "amount": 2,
+                  "unit": "COUNT",
+                  "display": "2 apples, sliced",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "peanut butter",
+                  "amount": 4,
+                  "unit": "OZ",
+                  "display": "4 oz peanut butter",
+                  "tags": [
+                    "protein"
+                  ],
+                  "kind": "PURCHASE"
+                }
+              ],
+              "components": [],
+              "steps": [
+                "Slice the apples.",
+                "Spoon peanut butter into a small serving dish.",
+                "Serve the apple slices with the peanut butter for dipping."
+              ],
+              "storage": "Serve immediately; do not reserve cut apples.",
+              "assembly": "Arrange apple slices alongside peanut butter."
+            }
+          },
+          {
+            "slotId": "2026-12-29-breakfast",
+            "recipe": {
+              "id": "recipe-d33bf5ea35435af97a2a78c3066b3128c0df50a472f74e531a0fd2e02ddacb49",
+              "version": 1,
+              "title": "Veggie Cheddar Egg Muffins with Toast",
+              "cuisine": "American",
+              "method": "Bake egg muffins; toast bread",
+              "people": 2,
+              "servings": 2,
+              "calories": 400,
+              "nutritionSource": "model estimate",
+              "activeMinutes": 15,
+              "totalMinutes": 30,
+              "equipment": [
+                "oven",
+                "stove"
+              ],
+              "prepSession": false,
+              "lines": [
+                {
+                  "name": "eggs",
+                  "amount": 6,
+                  "unit": "COUNT",
+                  "display": "6 large eggs",
+                  "tags": [
+                    "protein"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "baby spinach",
+                  "amount": 2,
+                  "unit": "OZ",
+                  "display": "2 oz baby spinach",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "bell pepper",
+                  "amount": 1,
+                  "unit": "COUNT",
+                  "display": "1 bell pepper, diced",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "shredded cheddar cheese",
+                  "amount": 2,
+                  "unit": "OZ",
+                  "display": "2 oz shredded cheddar cheese",
+                  "tags": [
+                    "dairy"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "whole-grain bread",
+                  "amount": 4,
+                  "unit": "COUNT",
+                  "display": "4 slices whole-grain bread",
+                  "tags": [
+                    "grain"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "salt",
+                  "amount": 0.25,
+                  "unit": "OZ",
+                  "display": "1/2 tsp salt",
+                  "tags": [
+                    "staple"
+                  ],
+                  "kind": "PANTRY"
+                },
+                {
+                  "name": "black pepper",
+                  "amount": 0.06,
+                  "unit": "OZ",
+                  "display": "1/4 tsp black pepper",
+                  "tags": [
+                    "staple"
+                  ],
+                  "kind": "PANTRY"
+                }
+              ],
+              "components": [],
+              "steps": [
+                "Heat the oven to 375 F.",
+                "Whisk the eggs with salt and black pepper.",
+                "Stir in the spinach, bell pepper, and cheddar.",
+                "Divide into a muffin tin and bake until set.",
+                "Toast the bread.",
+                "Serve 3 muffins and 2 slices of toast per person."
+              ],
+              "storage": "Serve immediately; no leftovers reserved.",
+              "assembly": "Plate the hot muffins with toast on the side."
+            }
+          },
+          {
+            "slotId": "2026-12-29-lunch",
+            "recipe": {
+              "id": "recipe-9dfdbb15ec3c1baa3bbaae4655702578f345ee4d8b095fda339d48aa7d5e6078",
+              "version": 1,
+              "title": "Chicken Salad Pita Pockets",
+              "cuisine": "Mediterranean",
+              "method": "Cold assembly",
+              "people": 2,
+              "servings": 2,
+              "calories": 500,
+              "nutritionSource": "model estimate",
+              "activeMinutes": 15,
+              "totalMinutes": 15,
+              "equipment": [],
+              "prepSession": false,
+              "lines": [
+                {
+                  "name": "cooked chicken breast",
+                  "amount": 10,
+                  "unit": "OZ",
+                  "display": "10 oz cooked chicken breast, chopped",
+                  "tags": [
+                    "protein"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "plain yogurt",
+                  "amount": 4,
+                  "unit": "OZ",
+                  "display": "4 oz plain yogurt",
+                  "tags": [
+                    "dairy"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "celery",
+                  "amount": 2,
+                  "unit": "COUNT",
+                  "display": "2 celery stalks, diced",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "lettuce",
+                  "amount": 2,
+                  "unit": "OZ",
+                  "display": "2 oz lettuce, shredded",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "whole-wheat pita",
+                  "amount": 4,
+                  "unit": "COUNT",
+                  "display": "4 whole-wheat pitas",
+                  "tags": [
+                    "grain"
+                  ],
+                  "kind": "PURCHASE"
+                }
+              ],
+              "components": [],
+              "steps": [
+                "Mix the chopped chicken, yogurt, and celery in a bowl.",
+                "Season with salt and pepper if needed.",
+                "Split the pitas and fill each one with lettuce and chicken salad.",
+                "Serve chilled."
+              ],
+              "storage": "Keep the filling refrigerated until assembling.",
+              "assembly": "Stuff the pita pockets just before serving."
+            }
+          },
+          {
+            "slotId": "2026-12-29-dinner",
+            "recipe": {
+              "id": "recipe-04f1a376df47129fa905686c1f5b194cec0be1e0ae80346bc6a16afd4ac844f2",
+              "version": 1,
+              "title": "Beef and Vegetable Stir-Fry Rice Bowls",
+              "cuisine": "Asian",
+              "method": "Stir-fry and serve over rice",
+              "people": 2,
+              "servings": 2,
+              "calories": 600,
+              "nutritionSource": "model estimate",
+              "activeMinutes": 20,
+              "totalMinutes": 35,
+              "equipment": [
+                "pans",
+                "stove"
+              ],
+              "prepSession": false,
+              "lines": [
+                {
+                  "name": "ground beef",
+                  "amount": 1,
+                  "unit": "LB",
+                  "display": "1 lb ground beef",
+                  "tags": [
+                    "protein"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "rice",
+                  "amount": 2,
+                  "unit": "CAN",
+                  "display": "2 cans cooked rice, about 4 cups total",
+                  "tags": [
+                    "grain"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "carrots",
+                  "amount": 8,
+                  "unit": "OZ",
+                  "display": "8 oz carrots, sliced",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "snap peas",
+                  "amount": 6,
+                  "unit": "OZ",
+                  "display": "6 oz snap peas",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "onion",
+                  "amount": 1,
+                  "unit": "COUNT",
+                  "display": "1 onion, sliced",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "soy sauce",
+                  "amount": 2,
+                  "unit": "FL_OZ",
+                  "display": "2 tbsp soy sauce",
+                  "tags": [
+                    "condiment"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "neutral cooking oil",
+                  "amount": 0.5,
+                  "unit": "FL_OZ",
+                  "display": "1 tbsp neutral cooking oil",
+                  "tags": [
+                    "staple"
+                  ],
+                  "kind": "PANTRY"
+                }
+              ],
+              "components": [],
+              "steps": [
+                "Warm the rice according to the package.",
+                "Heat oil in a pan over medium-high heat.",
+                "Cook the beef until browned, then add the onion, carrots, and snap peas.",
+                "Stir in soy sauce and cook until the vegetables are crisp-tender.",
+                "Serve the stir-fry over the rice."
+              ],
+              "storage": "Serve immediately; no carryover reservation.",
+              "assembly": "Spoon the beef and vegetables over the warm rice."
+            }
+          },
+          {
+            "slotId": "2026-12-29-snack-1",
+            "recipe": {
+              "id": "recipe-87adc6e8ca051a6186b3ca9c27e6fd5ddeb6d0712d4992422473af5b05ca17a3",
+              "version": 1,
+              "title": "String Cheese and Clementine",
+              "cuisine": "American",
+              "method": "No-cook snack",
+              "people": 2,
+              "servings": 2,
+              "calories": 150,
+              "nutritionSource": "model estimate",
+              "activeMinutes": 5,
+              "totalMinutes": 5,
+              "equipment": [],
+              "prepSession": false,
+              "lines": [
+                {
+                  "name": "string cheese",
+                  "amount": 2,
+                  "unit": "COUNT",
+                  "display": "2 string cheese sticks",
+                  "tags": [
+                    "dairy"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "clementines",
+                  "amount": 2,
+                  "unit": "COUNT",
+                  "display": "2 clementines",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                }
+              ],
+              "components": [],
+              "steps": [
+                "Peel the clementines.",
+                "Serve one cheese stick and one clementine per person."
+              ],
+              "storage": "No leftovers reserved.",
+              "assembly": "Grab and eat."
+            }
+          },
+          {
+            "slotId": "2026-12-30-lunch",
+            "recipe": {
+              "id": "recipe-303893845152ce3fd954706d33ba9237e312d2210b38cb38804cc729b633d928",
+              "version": 1,
+              "title": "Tuna White Bean Salad Wraps",
+              "cuisine": "Mediterranean",
+              "method": "Cold wrap assembly",
+              "people": 2,
+              "servings": 2,
+              "calories": 500,
+              "nutritionSource": "model estimate",
+              "activeMinutes": 15,
+              "totalMinutes": 15,
+              "equipment": [],
+              "prepSession": false,
+              "lines": [
+                {
+                  "name": "tuna",
+                  "amount": 10,
+                  "unit": "OZ",
+                  "display": "10 oz tuna, drained",
+                  "tags": [
+                    "protein"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "white beans",
+                  "amount": 1,
+                  "unit": "CAN",
+                  "display": "1 can white beans, drained and rinsed",
+                  "tags": [
+                    "protein"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "celery",
+                  "amount": 2,
+                  "unit": "COUNT",
+                  "display": "2 celery stalks, diced",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "plain yogurt",
+                  "amount": 3,
+                  "unit": "OZ",
+                  "display": "3 oz plain yogurt",
+                  "tags": [
+                    "dairy"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "mustard",
+                  "amount": 0.5,
+                  "unit": "OZ",
+                  "display": "1 tbsp mustard",
+                  "tags": [
+                    "condiment"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "whole-wheat tortillas",
+                  "amount": 4,
+                  "unit": "COUNT",
+                  "display": "4 whole-wheat tortillas",
+                  "tags": [
+                    "grain"
+                  ],
+                  "kind": "PURCHASE"
+                }
+              ],
+              "components": [],
+              "steps": [
+                "Mash the tuna and white beans together with yogurt and mustard.",
+                "Stir in the diced celery.",
+                "Divide the filling among the tortillas.",
+                "Roll the tortillas tightly and serve chilled."
+              ],
+              "storage": "Keep the salad filling cold until assembly.",
+              "assembly": "Wrap the filling in tortillas just before serving."
+            }
+          },
+          {
+            "slotId": "2026-12-30-dinner",
+            "recipe": {
+              "id": "recipe-40194280dc2a4c305b0607c1d37995a3bfe6845d761e3166a346db3caa147550",
+              "version": 1,
+              "title": "Turkey and Bean Chili with Cornbread",
+              "cuisine": "American",
+              "method": "Simmer chili; bake cornbread",
+              "people": 2,
+              "servings": 2,
+              "calories": 600,
+              "nutritionSource": "model estimate",
+              "activeMinutes": 20,
+              "totalMinutes": 60,
+              "equipment": [
+                "pots",
+                "oven",
+                "stove"
+              ],
+              "prepSession": false,
+              "lines": [
+                {
+                  "name": "ground turkey",
+                  "amount": 1,
+                  "unit": "LB",
+                  "display": "1 lb ground turkey",
+                  "tags": [
+                    "protein"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "kidney beans",
+                  "amount": 1,
+                  "unit": "CAN",
+                  "display": "1 can kidney beans, drained and rinsed",
+                  "tags": [
+                    "protein"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "diced tomatoes",
+                  "amount": 1,
+                  "unit": "CAN",
+                  "display": "1 can diced tomatoes",
+                  "tags": [
+                    "vegetable"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "onion",
+                  "amount": 1,
+                  "unit": "COUNT",
+                  "display": "1 onion, diced",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "chili powder",
+                  "amount": 0.24,
+                  "unit": "OZ",
+                  "display": "2 tsp chili powder",
+                  "tags": [
+                    "spice"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "cornbread mix",
+                  "amount": 1,
+                  "unit": "BOX",
+                  "display": "1 box cornbread mix",
+                  "tags": [
+                    "grain"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "egg",
+                  "amount": 1,
+                  "unit": "COUNT",
+                  "display": "1 egg",
+                  "tags": [
+                    "dairy"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "milk",
+                  "amount": 8,
+                  "unit": "FL_OZ",
+                  "display": "1 cup milk",
+                  "tags": [
+                    "dairy"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "neutral cooking oil",
+                  "amount": 0.5,
+                  "unit": "FL_OZ",
+                  "display": "1 tbsp neutral cooking oil",
+                  "tags": [
+                    "staple"
+                  ],
+                  "kind": "PANTRY"
+                },
+                {
+                  "name": "salt",
+                  "amount": 0.25,
+                  "unit": "OZ",
+                  "display": "1/2 tsp salt",
+                  "tags": [
+                    "staple"
+                  ],
+                  "kind": "PANTRY"
+                },
+                {
+                  "name": "black pepper",
+                  "amount": 0.06,
+                  "unit": "OZ",
+                  "display": "1/4 tsp black pepper",
+                  "tags": [
+                    "staple"
+                  ],
+                  "kind": "PANTRY"
+                }
+              ],
+              "components": [],
+              "steps": [
+                "Heat the oven and prepare the cornbread batter with the mix, egg, and milk.",
+                "Bake the cornbread until golden.",
+                "Brown the turkey in a pot with oil and onion.",
+                "Add tomatoes, kidney beans, chili powder, salt, and pepper.",
+                "Simmer until thick, then serve with warm cornbread."
+              ],
+              "storage": "Serve immediately; no extra portion reserved.",
+              "assembly": "Ladle the chili into bowls and serve the cornbread on the side."
+            }
+          },
+          {
+            "slotId": "2026-12-31-lunch",
+            "recipe": {
+              "id": "recipe-1307011c71cd3a06d7666fb4d82889005a8225b915fe7259684c50a5aa9f3e4d",
+              "version": 2,
+              "title": "Mediterranean Chickpea Couscous Salad",
+              "cuisine": "Mediterranean",
+              "method": "Cold salad assembly",
+              "people": 2,
+              "servings": 2,
+              "calories": 500,
+              "nutritionSource": "model estimate",
+              "activeMinutes": 10,
+              "totalMinutes": 10,
+              "equipment": [],
+              "prepSession": false,
+              "lines": [
+                {
+                  "name": "couscous",
+                  "amount": 6,
+                  "unit": "OZ",
+                  "display": "6 oz cooked couscous, chilled",
+                  "tags": [
+                    "grain"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "chickpeas",
+                  "amount": 1,
+                  "unit": "CAN",
+                  "display": "1 can chickpeas, drained and rinsed",
+                  "tags": [
+                    "protein"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "cucumber",
+                  "amount": 1,
+                  "unit": "COUNT",
+                  "display": "1 cucumber, diced",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "tomatoes",
+                  "amount": 2,
+                  "unit": "COUNT",
+                  "display": "2 tomatoes, diced",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "parsley",
+                  "amount": 1,
+                  "unit": "BUNCH",
+                  "display": "1 bunch parsley, chopped",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "lemon",
+                  "amount": 1,
+                  "unit": "COUNT",
+                  "display": "1 lemon, juiced",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "olive oil",
+                  "amount": 0.5,
+                  "unit": "FL_OZ",
+                  "display": "1 tbsp olive oil",
+                  "tags": [
+                    "fat"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "salt",
+                  "amount": 0.12,
+                  "unit": "OZ",
+                  "display": "1 tsp salt",
+                  "tags": [
+                    "staple"
+                  ],
+                  "kind": "PANTRY"
+                },
+                {
+                  "name": "black pepper",
+                  "amount": 0.03,
+                  "unit": "OZ",
+                  "display": "1/2 tsp black pepper",
+                  "tags": [
+                    "staple"
+                  ],
+                  "kind": "PANTRY"
+                }
+              ],
+              "components": [],
+              "steps": [
+                "In a bowl, combine the chilled couscous, chickpeas, cucumber, tomatoes, and parsley.",
+                "Add lemon juice, olive oil, salt, and black pepper.",
+                "Toss until evenly coated.",
+                "Serve immediately or keep chilled until eating."
+              ],
+              "storage": "Keep chilled until serving.",
+              "assembly": "Assemble cold in bowls and serve."
+            }
+          },
+          {
+            "slotId": "2026-12-31-dinner",
+            "recipe": {
+              "id": "recipe-78fd742e7297be8aab594cb0bed783d018023e7e9facd6065f16c8517d33c959",
+              "version": 1,
+              "title": "Baked Salmon with Quinoa and Green Beans",
+              "cuisine": "American",
+              "method": "Bake and steam",
+              "people": 2,
+              "servings": 2,
+              "calories": 600,
+              "nutritionSource": "model estimate",
+              "activeMinutes": 15,
+              "totalMinutes": 35,
+              "equipment": [
+                "oven",
+                "pots",
+                "stove"
+              ],
+              "prepSession": false,
+              "lines": [
+                {
+                  "name": "salmon fillets",
+                  "amount": 12,
+                  "unit": "OZ",
+                  "display": "12 oz salmon fillets",
+                  "tags": [
+                    "protein"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "quinoa",
+                  "amount": 6,
+                  "unit": "OZ",
+                  "display": "6 oz quinoa",
+                  "tags": [
+                    "grain"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "green beans",
+                  "amount": 12,
+                  "unit": "OZ",
+                  "display": "12 oz green beans",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "lemon",
+                  "amount": 1,
+                  "unit": "COUNT",
+                  "display": "1 lemon, sliced",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "olive oil",
+                  "amount": 0.5,
+                  "unit": "FL_OZ",
+                  "display": "1 tbsp olive oil",
+                  "tags": [
+                    "fat"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "salt",
+                  "amount": 0.12,
+                  "unit": "OZ",
+                  "display": "1 tsp salt",
+                  "tags": [
+                    "staple"
+                  ],
+                  "kind": "PANTRY"
+                },
+                {
+                  "name": "black pepper",
+                  "amount": 0.03,
+                  "unit": "OZ",
+                  "display": "1/2 tsp black pepper",
+                  "tags": [
+                    "staple"
+                  ],
+                  "kind": "PANTRY"
+                }
+              ],
+              "components": [],
+              "steps": [
+                "Heat the oven to 400 F.",
+                "Cook the quinoa until fluffy.",
+                "Season the salmon with olive oil, salt, pepper, and lemon slices.",
+                "Bake the salmon until just cooked through.",
+                "Steam the green beans until tender-crisp and serve with the quinoa."
+              ],
+              "storage": "Serve immediately; no carryover portion planned.",
+              "assembly": "Plate salmon with quinoa and green beans."
+            }
+          },
+          {
+            "slotId": "2027-01-01-lunch",
+            "recipe": {
+              "id": "recipe-1307011c71cd3a06d7666fb4d82889005a8225b915fe7259684c50a5aa9f3e4d",
+              "version": 2,
+              "title": "Mediterranean Chickpea Couscous Salad",
+              "cuisine": "Mediterranean",
+              "method": "Cold salad assembly",
+              "people": 2,
+              "servings": 2,
+              "calories": 500,
+              "nutritionSource": "model estimate",
+              "activeMinutes": 10,
+              "totalMinutes": 10,
+              "equipment": [],
+              "prepSession": false,
+              "lines": [
+                {
+                  "name": "couscous",
+                  "amount": 6,
+                  "unit": "OZ",
+                  "display": "6 oz cooked couscous, chilled",
+                  "tags": [
+                    "grain"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "chickpeas",
+                  "amount": 1,
+                  "unit": "CAN",
+                  "display": "1 can chickpeas, drained and rinsed",
+                  "tags": [
+                    "protein"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "cucumber",
+                  "amount": 1,
+                  "unit": "COUNT",
+                  "display": "1 cucumber, diced",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "tomatoes",
+                  "amount": 2,
+                  "unit": "COUNT",
+                  "display": "2 tomatoes, diced",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "parsley",
+                  "amount": 1,
+                  "unit": "BUNCH",
+                  "display": "1 bunch parsley, chopped",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "lemon",
+                  "amount": 1,
+                  "unit": "COUNT",
+                  "display": "1 lemon, juiced",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "olive oil",
+                  "amount": 0.5,
+                  "unit": "FL_OZ",
+                  "display": "1 tbsp olive oil",
+                  "tags": [
+                    "fat"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "salt",
+                  "amount": 0.12,
+                  "unit": "OZ",
+                  "display": "1 tsp salt",
+                  "tags": [
+                    "staple"
+                  ],
+                  "kind": "PANTRY"
+                },
+                {
+                  "name": "black pepper",
+                  "amount": 0.03,
+                  "unit": "OZ",
+                  "display": "1/2 tsp black pepper",
+                  "tags": [
+                    "staple"
+                  ],
+                  "kind": "PANTRY"
+                }
+              ],
+              "components": [],
+              "steps": [
+                "In a bowl, combine the chilled couscous, chickpeas, cucumber, tomatoes, and parsley.",
+                "Add lemon juice, olive oil, salt, and black pepper.",
+                "Toss until evenly coated.",
+                "Serve immediately or keep chilled until eating."
+              ],
+              "storage": "Keep chilled until serving.",
+              "assembly": "Assemble cold in bowls and serve."
+            }
+          },
+          {
+            "slotId": "2027-01-01-dinner",
+            "recipe": {
+              "id": "recipe-4e3778702bc6432f91b11b9eb38f0c91b70ec59974e68052712087f2029a96e7",
+              "version": 1,
+              "title": "Pork Tenderloin with Roasted Sweet Potatoes and Brussels Sprouts",
+              "cuisine": "American",
+              "method": "Roast on one sheet pan",
+              "people": 2,
+              "servings": 2,
+              "calories": 600,
+              "nutritionSource": "model estimate",
+              "activeMinutes": 15,
+              "totalMinutes": 45,
+              "equipment": [
+                "oven",
+                "pans"
+              ],
+              "prepSession": false,
+              "lines": [
+                {
+                  "name": "pork tenderloin",
+                  "amount": 1.25,
+                  "unit": "LB",
+                  "display": "1.25 lb pork tenderloin",
+                  "tags": [
+                    "protein"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "sweet potatoes",
+                  "amount": 1.5,
+                  "unit": "LB",
+                  "display": "1.5 lb sweet potatoes, cubed",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "brussels sprouts",
+                  "amount": 12,
+                  "unit": "OZ",
+                  "display": "12 oz brussels sprouts, halved",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "olive oil",
+                  "amount": 1,
+                  "unit": "FL_OZ",
+                  "display": "2 tbsp olive oil",
+                  "tags": [
+                    "fat"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "salt",
+                  "amount": 0.12,
+                  "unit": "OZ",
+                  "display": "1 tsp salt",
+                  "tags": [
+                    "staple"
+                  ],
+                  "kind": "PANTRY"
+                },
+                {
+                  "name": "black pepper",
+                  "amount": 0.03,
+                  "unit": "OZ",
+                  "display": "1/2 tsp black pepper",
+                  "tags": [
+                    "staple"
+                  ],
+                  "kind": "PANTRY"
+                }
+              ],
+              "components": [],
+              "steps": [
+                "Heat the oven to 425 F.",
+                "Toss the sweet potatoes and brussels sprouts with olive oil, salt, and black pepper.",
+                "Place the pork tenderloin and vegetables on a sheet pan with space between them.",
+                "Roast until the pork is cooked through and the vegetables are browned and tender.",
+                "Rest the pork briefly, then slice and serve."
+              ],
+              "storage": "Serve immediately; no reservation needed.",
+              "assembly": "Plate sliced pork with roasted sweet potatoes and brussels sprouts."
+            }
+          },
+          {
+            "slotId": "2027-01-02-dinner",
+            "recipe": {
+              "id": "recipe-10b3bce5f0d2ae10c121c44eeb35420a4c6314fe068176f214db7488cdd7d731",
+              "version": 1,
+              "title": "Shrimp Fried Rice with Peas and Carrots",
+              "cuisine": "Asian",
+              "method": "Stir-fry and finish quickly",
+              "people": 2,
+              "servings": 2,
+              "calories": 600,
+              "nutritionSource": "model estimate",
+              "activeMinutes": 20,
+              "totalMinutes": 30,
+              "equipment": [
+                "pans",
+                "stove"
+              ],
+              "prepSession": false,
+              "lines": [
+                {
+                  "name": "shrimp",
+                  "amount": 12,
+                  "unit": "OZ",
+                  "display": "12 oz shrimp, peeled",
+                  "tags": [
+                    "protein"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "cooked rice",
+                  "amount": 4,
+                  "unit": "CAN",
+                  "display": "4 cups cooked rice, chilled",
+                  "tags": [
+                    "grain"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "peas",
+                  "amount": 6,
+                  "unit": "OZ",
+                  "display": "6 oz peas",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "carrots",
+                  "amount": 6,
+                  "unit": "OZ",
+                  "display": "6 oz carrots, diced",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "eggs",
+                  "amount": 2,
+                  "unit": "COUNT",
+                  "display": "2 eggs, beaten",
+                  "tags": [
+                    "protein"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "soy sauce",
+                  "amount": 2,
+                  "unit": "FL_OZ",
+                  "display": "2 tbsp soy sauce",
+                  "tags": [
+                    "condiment"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "neutral cooking oil",
+                  "amount": 0.5,
+                  "unit": "FL_OZ",
+                  "display": "1 tbsp neutral cooking oil",
+                  "tags": [
+                    "staple"
+                  ],
+                  "kind": "PANTRY"
+                }
+              ],
+              "components": [],
+              "steps": [
+                "Heat oil in a large pan over medium-high heat.",
+                "Cook the shrimp until just opaque, then push them aside.",
+                "Add the eggs, peas, and carrots and stir until the eggs set.",
+                "Add the cold rice and soy sauce, then stir-fry until hot.",
+                "Return the shrimp to the pan and serve right away."
+              ],
+              "storage": "Serve immediately; no carryover reservation.",
+              "assembly": "Spoon the fried rice into bowls and top with the shrimp."
+            }
+          },
+          {
+            "slotId": "2027-01-03-dinner",
+            "recipe": {
+              "id": "recipe-74d6f1b142becd511a68cfc4d51edd45a37d89f6036ba13eb613495f9584712e",
+              "version": 1,
+              "title": "Vegetable and Mozzarella Stuffed Shells",
+              "cuisine": "Italian",
+              "method": "Bake in a casserole dish",
+              "people": 2,
+              "servings": 2,
+              "calories": 600,
+              "nutritionSource": "model estimate",
+              "activeMinutes": 20,
+              "totalMinutes": 50,
+              "equipment": [
+                "oven",
+                "pots"
+              ],
+              "prepSession": false,
+              "lines": [
+                {
+                  "name": "jumbo pasta shells",
+                  "amount": 12,
+                  "unit": "COUNT",
+                  "display": "12 jumbo pasta shells",
+                  "tags": [
+                    "grain"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "ricotta cheese",
+                  "amount": 8,
+                  "unit": "OZ",
+                  "display": "8 oz ricotta cheese",
+                  "tags": [
+                    "dairy"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "shredded mozzarella",
+                  "amount": 4,
+                  "unit": "OZ",
+                  "display": "4 oz shredded mozzarella",
+                  "tags": [
+                    "dairy"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "spinach",
+                  "amount": 4,
+                  "unit": "OZ",
+                  "display": "4 oz spinach, chopped",
+                  "tags": [
+                    "produce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "marinara sauce",
+                  "amount": 16,
+                  "unit": "OZ",
+                  "display": "16 oz marinara sauce",
+                  "tags": [
+                    "sauce"
+                  ],
+                  "kind": "PURCHASE"
+                },
+                {
+                  "name": "salt",
+                  "amount": 0.06,
+                  "unit": "OZ",
+                  "display": "1/2 tsp salt",
+                  "tags": [
+                    "staple"
+                  ],
+                  "kind": "PANTRY"
+                },
+                {
+                  "name": "black pepper",
+                  "amount": 0.03,
+                  "unit": "OZ",
+                  "display": "1/2 tsp black pepper",
+                  "tags": [
+                    "staple"
+                  ],
+                  "kind": "PANTRY"
+                }
+              ],
+              "components": [],
+              "steps": [
+                "Heat the oven to 375 F.",
+                "Cook the pasta shells until just tender, then drain.",
+                "Mix the ricotta, mozzarella, spinach, salt, and black pepper.",
+                "Fill the shells and arrange them in a baking dish with marinara sauce.",
+                "Bake until bubbly and hot through."
+              ],
+              "storage": "Serve immediately; no extra portion planned.",
+              "assembly": "Place the stuffed shells over sauce and serve hot."
+            }
+          }
+        ]
+      },
+      "issues": [
+        {
+          "code": "nutrition-unknown",
+          "path": "meals.0.recipe.calories",
+          "message": "Incomplete ingredient evidence. Treat recipe calories as an unverified estimate.",
+          "severity": "warning",
+          "scope": "recipes",
+          "slotIds": [
+            "2026-12-28-breakfast"
+          ]
+        },
+        {
+          "code": "nutrition-unknown",
+          "path": "meals.1.recipe.calories",
+          "message": "Incomplete ingredient evidence. Treat recipe calories as an unverified estimate.",
+          "severity": "warning",
+          "scope": "recipes",
+          "slotIds": [
+            "2026-12-28-lunch"
+          ]
+        },
+        {
+          "code": "nutrition-unknown",
+          "path": "meals.2.recipe.calories",
+          "message": "Incomplete ingredient evidence. Treat recipe calories as an unverified estimate.",
+          "severity": "warning",
+          "scope": "recipes",
+          "slotIds": [
+            "2026-12-28-dinner"
+          ]
+        },
+        {
+          "code": "nutrition-unknown",
+          "path": "meals.3.recipe.calories",
+          "message": "Incomplete ingredient evidence. Treat recipe calories as an unverified estimate.",
+          "severity": "warning",
+          "scope": "recipes",
+          "slotIds": [
+            "2026-12-28-snack-1"
+          ]
+        },
+        {
+          "code": "nutrition-unknown",
+          "path": "meals.4.recipe.calories",
+          "message": "Incomplete ingredient evidence. Treat recipe calories as an unverified estimate.",
+          "severity": "warning",
+          "scope": "recipes",
+          "slotIds": [
+            "2026-12-28-snack-2"
+          ]
+        },
+        {
+          "code": "nutrition-unknown",
+          "path": "meals.5.recipe.calories",
+          "message": "Incomplete ingredient evidence. Treat recipe calories as an unverified estimate.",
+          "severity": "warning",
+          "scope": "recipes",
+          "slotIds": [
+            "2026-12-29-breakfast"
+          ]
+        },
+        {
+          "code": "undeclared",
+          "path": "meals.6.recipe.steps",
+          "message": "Check missing ingredient in instructions: salt",
+          "severity": "warning",
+          "scope": "recipes",
+          "slotIds": [
+            "2026-12-29-lunch"
+          ]
+        },
+        {
+          "code": "nutrition-unknown",
+          "path": "meals.6.recipe.calories",
+          "message": "Incomplete ingredient evidence. Treat recipe calories as an unverified estimate.",
+          "severity": "warning",
+          "scope": "recipes",
+          "slotIds": [
+            "2026-12-29-lunch"
+          ]
+        },
+        {
+          "code": "nutrition-unknown",
+          "path": "meals.7.recipe.calories",
+          "message": "Incomplete ingredient evidence. Treat recipe calories as an unverified estimate.",
+          "severity": "warning",
+          "scope": "recipes",
+          "slotIds": [
+            "2026-12-29-dinner"
+          ]
+        },
+        {
+          "code": "nutrition-unknown",
+          "path": "meals.8.recipe.calories",
+          "message": "Incomplete ingredient evidence. Treat recipe calories as an unverified estimate.",
+          "severity": "warning",
+          "scope": "recipes",
+          "slotIds": [
+            "2026-12-29-snack-1"
+          ]
+        },
+        {
+          "code": "nutrition-unknown",
+          "path": "meals.9.recipe.calories",
+          "message": "Incomplete ingredient evidence. Treat recipe calories as an unverified estimate.",
+          "severity": "warning",
+          "scope": "recipes",
+          "slotIds": [
+            "2026-12-30-lunch"
+          ]
+        },
+        {
+          "code": "nutrition-unknown",
+          "path": "meals.10.recipe.calories",
+          "message": "Incomplete ingredient evidence. Treat recipe calories as an unverified estimate.",
+          "severity": "warning",
+          "scope": "recipes",
+          "slotIds": [
+            "2026-12-30-dinner"
+          ]
+        },
+        {
+          "code": "nutrition-unknown",
+          "path": "meals.11.recipe.calories",
+          "message": "Incomplete ingredient evidence. Treat recipe calories as an unverified estimate.",
+          "severity": "warning",
+          "scope": "recipes",
+          "slotIds": [
+            "2026-12-31-lunch"
+          ]
+        },
+        {
+          "code": "nutrition-unknown",
+          "path": "meals.12.recipe.calories",
+          "message": "Incomplete ingredient evidence. Treat recipe calories as an unverified estimate.",
+          "severity": "warning",
+          "scope": "recipes",
+          "slotIds": [
+            "2026-12-31-dinner"
+          ]
+        },
+        {
+          "code": "nutrition-unknown",
+          "path": "meals.13.recipe.calories",
+          "message": "Incomplete ingredient evidence. Treat recipe calories as an unverified estimate.",
+          "severity": "warning",
+          "scope": "recipes",
+          "slotIds": [
+            "2027-01-01-lunch"
+          ]
+        },
+        {
+          "code": "nutrition-unknown",
+          "path": "meals.14.recipe.calories",
+          "message": "Incomplete ingredient evidence. Treat recipe calories as an unverified estimate.",
+          "severity": "warning",
+          "scope": "recipes",
+          "slotIds": [
+            "2027-01-01-dinner"
+          ]
+        },
+        {
+          "code": "nutrition-unknown",
+          "path": "meals.15.recipe.calories",
+          "message": "Incomplete ingredient evidence. Treat recipe calories as an unverified estimate.",
+          "severity": "warning",
+          "scope": "recipes",
+          "slotIds": [
+            "2027-01-02-dinner"
+          ]
+        },
+        {
+          "code": "nutrition-unknown",
+          "path": "meals.16.recipe.calories",
+          "message": "Incomplete ingredient evidence. Treat recipe calories as an unverified estimate.",
+          "severity": "warning",
+          "scope": "recipes",
+          "slotIds": [
+            "2027-01-03-dinner"
+          ]
+        },
+        {
+          "code": "freshness-unknown",
+          "path": "meals",
+          "message": "Some freshness windows unavailable. Review shopping and storage dates.",
+          "severity": "warning",
+          "scope": "components",
+          "slotIds": []
+        },
+        {
+          "code": "price-unknown",
+          "path": "meals",
+          "message": "Incomplete pricing. Grocery budget cannot be verified.",
+          "severity": "warning",
+          "scope": "components",
+          "slotIds": []
+        }
+      ],
+      "expiresAt": "2026-12-27T07:00:00.000Z",
+      "events": [],
+      "approval": null,
+      "veto": null,
+      "options": [],
+      "explanation": "",
+      "published": false
+    }
+  ],
+  "recipeVersions": [
+    {
+      "id": "recipe-d33bf5ea35435af97a2a78c3066b3128c0df50a472f74e531a0fd2e02ddacb49",
+      "version": 1,
+      "fingerprint": "d33bf5ea35435af97a2a78c3066b3128c0df50a472f74e531a0fd2e02ddacb49"
+    },
+    {
+      "id": "recipe-cf996aa6993bf6f247d67f2c7de24981b40a33cbcd1c7c0e8f2688ad3c6b314e",
+      "version": 1,
+      "fingerprint": "cf996aa6993bf6f247d67f2c7de24981b40a33cbcd1c7c0e8f2688ad3c6b314e"
+    },
+    {
+      "id": "recipe-9b11316b93d0e937f2ce08056838ccfd2ad0d6d3e35dea3ecd56108f172ba390",
+      "version": 1,
+      "fingerprint": "9b11316b93d0e937f2ce08056838ccfd2ad0d6d3e35dea3ecd56108f172ba390"
+    },
+    {
+      "id": "recipe-d642466909ae1f816d17cfbdce0c9c35cba7da33413506fa5a2a61cd3432e8ab",
+      "version": 1,
+      "fingerprint": "d642466909ae1f816d17cfbdce0c9c35cba7da33413506fa5a2a61cd3432e8ab"
+    },
+    {
+      "id": "recipe-fe46e5fa06800f08c4bb77d627fa3a0d86a4887242da64bdea61c9b2cccf793a",
+      "version": 1,
+      "fingerprint": "fe46e5fa06800f08c4bb77d627fa3a0d86a4887242da64bdea61c9b2cccf793a"
+    },
+    {
+      "id": "recipe-9dfdbb15ec3c1baa3bbaae4655702578f345ee4d8b095fda339d48aa7d5e6078",
+      "version": 1,
+      "fingerprint": "9dfdbb15ec3c1baa3bbaae4655702578f345ee4d8b095fda339d48aa7d5e6078"
+    },
+    {
+      "id": "recipe-04f1a376df47129fa905686c1f5b194cec0be1e0ae80346bc6a16afd4ac844f2",
+      "version": 1,
+      "fingerprint": "04f1a376df47129fa905686c1f5b194cec0be1e0ae80346bc6a16afd4ac844f2"
+    },
+    {
+      "id": "recipe-87adc6e8ca051a6186b3ca9c27e6fd5ddeb6d0712d4992422473af5b05ca17a3",
+      "version": 1,
+      "fingerprint": "87adc6e8ca051a6186b3ca9c27e6fd5ddeb6d0712d4992422473af5b05ca17a3"
+    },
+    {
+      "id": "recipe-303893845152ce3fd954706d33ba9237e312d2210b38cb38804cc729b633d928",
+      "version": 1,
+      "fingerprint": "303893845152ce3fd954706d33ba9237e312d2210b38cb38804cc729b633d928"
+    },
+    {
+      "id": "recipe-40194280dc2a4c305b0607c1d37995a3bfe6845d761e3166a346db3caa147550",
+      "version": 1,
+      "fingerprint": "40194280dc2a4c305b0607c1d37995a3bfe6845d761e3166a346db3caa147550"
+    },
+    {
+      "id": "recipe-1307011c71cd3a06d7666fb4d82889005a8225b915fe7259684c50a5aa9f3e4d",
+      "version": 2,
+      "fingerprint": "1e82f2d9384dcce3b45d6246744bf87a343cc647c19cea3adc31d05c55d37194"
+    },
+    {
+      "id": "recipe-78fd742e7297be8aab594cb0bed783d018023e7e9facd6065f16c8517d33c959",
+      "version": 1,
+      "fingerprint": "78fd742e7297be8aab594cb0bed783d018023e7e9facd6065f16c8517d33c959"
+    },
+    {
+      "id": "recipe-4e3778702bc6432f91b11b9eb38f0c91b70ec59974e68052712087f2029a96e7",
+      "version": 1,
+      "fingerprint": "4e3778702bc6432f91b11b9eb38f0c91b70ec59974e68052712087f2029a96e7"
+    },
+    {
+      "id": "recipe-10b3bce5f0d2ae10c121c44eeb35420a4c6314fe068176f214db7488cdd7d731",
+      "version": 1,
+      "fingerprint": "10b3bce5f0d2ae10c121c44eeb35420a4c6314fe068176f214db7488cdd7d731"
+    },
+    {
+      "id": "recipe-74d6f1b142becd511a68cfc4d51edd45a37d89f6036ba13eb613495f9584712e",
+      "version": 1,
+      "fingerprint": "74d6f1b142becd511a68cfc4d51edd45a37d89f6036ba13eb613495f9584712e"
+    }
+  ],
+  "memory": {
+    "feedback": [],
+    "favorites": []
+  },
+  "completed": []
+}
