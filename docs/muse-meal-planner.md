@@ -60,7 +60,9 @@ A veto is recorded before requesting alternatives. The initial vetoed view may t
 
 ### Enable or pause
 
-Deploy both workflow files to the default branch. Before enabling delivery, confirm the repository is private, review who has read access, and verify the Actions artifact retention setting allows at least seven days. [Signed-in repository readers can download artifacts](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts). Only enable this for a repository whose readers may see household recipes.
+Deploy both workflow files to the default branch. Before enabling delivery, review who has read access, and verify the Actions artifact retention setting allows at least seven days. [Signed-in repository readers can download artifacts](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts). Only enable this for a repository whose readers may see household recipes.
+
+For a **public repository**, set the Actions repository variable `RECIPE_CARDS_ALLOW_PUBLIC` to `true` only if anyone signed in to GitHub may download the complete recipe set. Private repositories do not need this variable. This setting covers both automatic delivery and manual retries. It does not control planner JSON already tracked in Git. Public commits and their history remain visible after an artifact expires.
 
 Set the Actions repository variable `RECIPE_CARDS_ENABLED` to `true`. Setting it to `false` or removing it pauses future automatic runs and manual delivery without changing planner settings. This does not revoke existing downloads. The job checks repository visibility, [retention](https://docs.github.com/en/actions/reference/workflows-and-actions/variables) and artifact listing access at runtime. Its token needs only Contents read and Actions read.
 

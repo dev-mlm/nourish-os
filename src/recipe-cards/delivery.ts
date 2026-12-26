@@ -50,9 +50,14 @@ export async function checkDelivery(env: NodeJS.ProcessEnv, request = fetch) {
     return response;
   }
   const repo = await (await api("")).json();
-  if (repo.private !== true || repo.visibility !== "private" ||
-      repo.default_branch !== env.DEFAULT_BRANCH)
-    throw Error("Recipe delivery requires the private default branch");
+  if (!env.DEFAULT_BRANCH || repo.default_branch !== env.DEFAULT_BRANCH)
+    throw Error("Recipe delivery requires the default branch");
+  if (repo.visibility === "public" && repo.private === false) {
+    if (env.RECIPE_CARDS_ALLOW_PUBLIC !== "true")
+      throw Error("Public recipe downloads require RECIPE_CARDS_ALLOW_PUBLIC=true");
+  } else if (repo.visibility !== "private" || repo.private !== true) {
+    throw Error("Unsupported or inconsistent repository visibility");
+  }
   const meta = current(env);
   const name = key(meta);
   for (let page = 1; ; page++) {

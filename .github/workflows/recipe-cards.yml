@@ -45,6 +45,7 @@ jobs:
           git fetch --no-tags --depth=1 origin HEAD
           node --import tsx scripts/deliver-recipe-cards.mjs check
         env:
+          RECIPE_CARDS_ALLOW_PUBLIC: ${{ vars.RECIPE_CARDS_ALLOW_PUBLIC }}
           GH_TOKEN: ${{ github.token }}
       - if: steps.check.outputs.render == 'true'
         run: npx playwright install --with-deps --only-shell chromium
