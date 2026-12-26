@@ -299,6 +299,12 @@ export async function run(
   if (event) {
     Object.assign(target, p.transition(target, event, now));
     save(target);
+    // The checkpoint has been pushed. Cart work below can still fail.
+    if (event.type === "approve") {
+      rt.approvalSaved?.({
+        start, planId: plan.id, revision: plan.revision, digest: digest(plan),
+      });
+    }
   }
   function verified(candidate: Plan) {
     const approval = target?.approval;

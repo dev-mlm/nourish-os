@@ -1,6 +1,6 @@
 # Recipe cards for Muse-approved meal plans
 
-Phases 1–4 are implemented. Exports are manual until Phase 5 enables production automation.
+Phases 1–5 are implemented. Automatic delivery is opt-in. See the [Muse operator guide](muse-meal-planner.md#recipe-card-delivery) for rollout and recovery.
 
 ## Outcome
 
@@ -83,6 +83,12 @@ Run `node --import tsx --test tests/planner/recipe-cards/export.test.mjs` to exe
 **Done when** duplicate requests reuse a complete export, interrupted runs recover cleanly, and a changed revision cannot release stale files.
 
 ## Phase 5 — Automate delivery after Muse approval
+
+Implemented in the [planner](../.github/workflows/meal-planner.yml), [reusable delivery workflow](../.github/workflows/recipe-cards.yml) and [artifact checks](../src/recipe-cards/delivery.ts). The approval checkpoint emits the week, plan ID, revision and digest after a successful push. The dependent job checks for that signal even on planner failure. Canceled runs require a manual retry. The planner lock covers only the planning job. Automatic and manual exports share a per-week delivery lock.
+
+The job checks the private repository and retention settings, then searches the [GitHub artifact API](https://docs.github.com/en/rest/actions/artifacts) for the export key. Only unexpired archives from the default branch and expected workflow runs qualify. The job validates the downloaded manifest and all PDF checksums in a temporary directory before deciding whether Chromium is needed. A failed API request stops delivery. A missing, expired or invalid archive triggers a Phase 4 export. Uploads contain only the verified output directory and expire after seven days. The workflow receives no model credentials.
+
+Run `node --import tsx --test tests/planner/integration/lifecycle.test.mjs tests/planner/recipe-cards/delivery.test.mjs` for synthetic checkpoint, grocery failure, retry and cross-run verification tests. These tests require the Phase 3 browser, Python 3 and zip. Live delivery requires deployment and the private-repository rollout checks below.
 
 - Connect a separate read-only rendering job to the [meal planner workflow](../.github/workflows/meal-planner.yml). Pass the week and approval identity only after a newly accepted Muse approval is persisted. Preserve that signal if subsequent grocery work fails. Run the dependent job even on grocery failure when the signal exists. Skip all other planner actions.
 - Fetch fresh trusted state and verify the signaled identity again. Use the phase 4 export path. Keep browser installation, rendering errors and retries separate from cart publication. Supply no model credentials to the renderer.

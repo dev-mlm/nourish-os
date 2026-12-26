@@ -18,11 +18,14 @@ on:
     types: [muse-meal-planner]
 permissions:
   contents: write
-concurrency:
-  group: weekly-meal-planner
-  cancel-in-progress: false
+  actions: read
 jobs:
   plan:
+    concurrency:
+      group: weekly-meal-planner
+      cancel-in-progress: false
+    outputs:
+      approval: ${{ steps.planner.outputs.approval }}
     if: >-
       vars.PLANNER_ENABLED == 'true' &&
       (github.event_name != 'schedule' || vars.PLANNER_AUTO_ENABLED == 'true') &&
@@ -59,3 +62,17 @@ jobs:
           path: ${{ runner.temp }}/planner-diagnostics.json
           retention-days: 3
           if-no-files-found: warn
+
+  cards:
+    needs: plan
+    if: >-
+      !cancelled() && vars.RECIPE_CARDS_ENABLED == 'true' &&
+      github.event_name == 'repository_dispatch' &&
+      needs.plan.outputs.approval != ''
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/recipe-cards.yml
+    with:
+      week: ${{ fromJSON(needs.plan.outputs.approval).start }}
+      approval: ${{ needs.plan.outputs.approval }}

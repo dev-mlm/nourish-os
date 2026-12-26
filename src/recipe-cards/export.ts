@@ -27,7 +27,7 @@ const rendererVersion = digest({
 
 type Snapshot = ReturnType<typeof loadApprovedWeek>;
 
-function metadata({ start, planId, revision, digest, cards }: Snapshot) {
+export function metadata({ start, planId, revision, digest, cards }: Snapshot) {
   const slots = cards.map(({ slot }) => slot.id);
   // The planner ID schema excludes path separators. Also reject collisions
   // on case-insensitive filesystems and the reserved combined filename.
@@ -40,7 +40,7 @@ type Metadata = ReturnType<typeof metadata>;
 const checksum = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
 const stat = (path: string) => lstatSync(path, { throwIfNoEntry: false });
 
-function verified(dir: string, meta: Metadata) {
+export function verified(dir: string, meta: Metadata) {
   if (!stat(dir)?.isDirectory()) return false;
   const files = ["weekly-recipes.pdf", ...meta.slots.map((id) => id + ".pdf")];
   if (readdirSync(dir).length !== files.length + 1) return false;
@@ -82,9 +82,11 @@ async function lock(db: DatabaseSync) {
   }
 }
 
-export async function exportWeek(start: string) {
+export async function exportWeek(start: string, expectedDigest?: string) {
   if (!z.iso.date().safeParse(start).success) throw Error("Expected week YYYY-MM-DD");
   const meta = metadata(loadApprovedWeek(start));
+  if (expectedDigest !== undefined && meta.digest !== expectedDigest)
+    throw Error("Approval changed before export");
   const week = join("data", "recipe-cards", start);
   for (const path of ["data", "data/recipe-cards", week]) ensureDirectory(path);
   const lockPath = join(week, ".export.sqlite");

@@ -374,6 +374,9 @@ export const Charge = z.strictObject({
 });
 export type Charge = z.infer<typeof Charge>;
 export interface Runtime {
+  approvalSaved?(identity: {
+    start: string; planId: string; revision: number; digest: string;
+  }): void;
   now(): Date;
   read(path: string): unknown;
   publish(files: Record<string, unknown>): void;

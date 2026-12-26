@@ -73,6 +73,11 @@ function household(settings = config) {
 }
 test("Denver Saturday through Muse veto, approval, atomic recovery and household feedback", async () => {
   const { rt, files, calls, act, muse } = household();
+  const signals = [];
+  rt.approvalSaved = (identity) => {
+    assert.equal(files[state].reviews[0].approval.digest, identity.digest);
+    signals.push(identity);
+  };
   assert.deepEqual((await act("dry-run")).week, week);
   assert.equal(await act("tick"), "draft");
   assert.equal(await act("tick"), "idle");
@@ -98,6 +103,7 @@ test("Denver Saturday through Muse veto, approval, atomic recovery and household
     if (next[latest]) throw Error("race");
     publish(next);
   };
+  assert.deepEqual(signals, []);
   const current = muse("ok", "approve");
   await assert.rejects(act("event", current), /race/);
   assert.equal(files[path], undefined);
@@ -105,11 +111,15 @@ test("Denver Saturday through Muse veto, approval, atomic recovery and household
   assert.deepEqual(files[state].reviews[0].approval, current);
   const snapshot = selectApprovedWeek(files[state], week.start);
   assert.equal(snapshot.digest, current.digest);
+  assert.deepEqual(signals, [{
+    start: week.start, planId: current.planId, revision: 2, digest: current.digest,
+  }]);
   rt.publish = publish;
   assert.equal(await act("recover"), "published");
   assert.deepEqual(selectApprovedWeek(files[state], week.start), snapshot);
   assert.equal(await act("event", current), "duplicate");
   assert.equal(await act("recover"), "idle");
+  assert.equal(signals.length, 1);
   assert.equal(files[state].completed.length, 1);
   assert.deepEqual(files[path], files[view].plan);
   const history = Object.keys(files).filter((k) =>
@@ -297,4 +307,12 @@ test("regeneration indexes legacy drafts and retains superseded versions locally
   assert.deepEqual(files[state].recipeVersions, index);
   assert.deepEqual(files[view].plan.meals, next.meals);
   assert.ok(calls.every((c) => !("recipeVersions" in c.input)));
+});
+
+test("an approval checkpoint failure cannot signal delivery", async () => {
+  const { rt, act, muse } = household();
+  await act("tick");
+  rt.approvalSaved = () => assert.fail("Uncommitted approval");
+  rt.publish = () => { throw Error("Push failed"); };
+  await assert.rejects(act("event", muse("a", "approve")), /Push failed/);
 });
