@@ -25,6 +25,14 @@ Run `node --import tsx --test tests/planner/recipe-cards/*.test.mjs tests/planne
 
 ## Phase 2 — Build the printable HTML and CSS
 
+Implemented in [the template](../src/recipe-cards/template.ts), [formatter](../src/recipe-cards/formatter.ts) and [print stylesheet](../src/recipe-cards/styles.css). Preview the synthetic short, prep, leftover and long examples by opening the HTML file produced by this command.
+
+```sh
+node --import tsx scripts/preview-recipe-cards.mjs > /tmp/nourish-preview.html
+```
+
+The preview reads no planner data. The long example deliberately repeats steps to exercise pagination. For approved exports, pass the entire snapshot's cards to `renderCardsHtml(cards, { slotId, layouts })` so a single meal can resolve prepared ingredients from earlier meals. Omit `slotId` for the weekly document. The optional layout map uses slot IDs and supports `standard`, `compact` and single-column `flow`. Phase 3 will measure overflow, choose layouts automatically and bundle fonts. The preview uses local system fonts.
+
 - Add a formatter and a single reusable template under `src/recipe-cards/`. Use the [recipe contract](../src/meal-planner/contracts/index.ts) directly. Escape all dynamic text and preserve quantities, units, step order and cooking instructions.
 - Put the date, meal, title, cuisine, method, servings, active time and total time in the header. Verify the calorie basis before labeling it. Include nutrition attribution.
 - Group ingredient display strings by purchase, pantry and prepared items. Show equipment alongside ingredients and numbered steps in a wider column. Include prep designation, component yields and reservations, assembly and storage where relevant. Omit empty sections.
