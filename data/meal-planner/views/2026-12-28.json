@@ -1920,7 +1920,7 @@
     }
   ],
   "expiresAt": "2026-12-27T07:00:00.000Z",
-  "status": "approved",
+  "status": "published",
   "requests": [],
   "feedbackAfter": "2027-01-04T00:00:00.000Z",
   "veto": null,

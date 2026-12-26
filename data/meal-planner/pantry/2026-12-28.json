@@ -1,0 +1,256 @@
+{
+  "Assumed Pantry Staples": [
+    {
+      "name": "salt",
+      "amount": 0.25,
+      "unit": "OZ",
+      "display": "1/2 tsp salt",
+      "tags": [
+        "staple"
+      ],
+      "slotId": "2026-12-28-breakfast",
+      "recipeId": "recipe-d33bf5ea35435af97a2a78c3066b3128c0df50a472f74e531a0fd2e02ddacb49",
+      "title": "Veggie Cheddar Egg Muffins with Toast"
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.06,
+      "unit": "OZ",
+      "display": "1/4 tsp black pepper",
+      "tags": [
+        "staple"
+      ],
+      "slotId": "2026-12-28-breakfast",
+      "recipeId": "recipe-d33bf5ea35435af97a2a78c3066b3128c0df50a472f74e531a0fd2e02ddacb49",
+      "title": "Veggie Cheddar Egg Muffins with Toast"
+    },
+    {
+      "name": "salt",
+      "amount": 0.25,
+      "unit": "OZ",
+      "display": "1/2 tsp salt",
+      "tags": [
+        "staple"
+      ],
+      "slotId": "2026-12-28-dinner",
+      "recipeId": "recipe-9b11316b93d0e937f2ce08056838ccfd2ad0d6d3e35dea3ecd56108f172ba390",
+      "title": "Sheet-Pan Chicken, Potatoes, and Broccoli"
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.06,
+      "unit": "OZ",
+      "display": "1/4 tsp black pepper",
+      "tags": [
+        "staple"
+      ],
+      "slotId": "2026-12-28-dinner",
+      "recipeId": "recipe-9b11316b93d0e937f2ce08056838ccfd2ad0d6d3e35dea3ecd56108f172ba390",
+      "title": "Sheet-Pan Chicken, Potatoes, and Broccoli"
+    },
+    {
+      "name": "salt",
+      "amount": 0.25,
+      "unit": "OZ",
+      "display": "1/2 tsp salt",
+      "tags": [
+        "staple"
+      ],
+      "slotId": "2026-12-29-breakfast",
+      "recipeId": "recipe-d33bf5ea35435af97a2a78c3066b3128c0df50a472f74e531a0fd2e02ddacb49",
+      "title": "Veggie Cheddar Egg Muffins with Toast"
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.06,
+      "unit": "OZ",
+      "display": "1/4 tsp black pepper",
+      "tags": [
+        "staple"
+      ],
+      "slotId": "2026-12-29-breakfast",
+      "recipeId": "recipe-d33bf5ea35435af97a2a78c3066b3128c0df50a472f74e531a0fd2e02ddacb49",
+      "title": "Veggie Cheddar Egg Muffins with Toast"
+    },
+    {
+      "name": "neutral cooking oil",
+      "amount": 0.5,
+      "unit": "FL_OZ",
+      "display": "1 tbsp neutral cooking oil",
+      "tags": [
+        "staple"
+      ],
+      "slotId": "2026-12-29-dinner",
+      "recipeId": "recipe-04f1a376df47129fa905686c1f5b194cec0be1e0ae80346bc6a16afd4ac844f2",
+      "title": "Beef and Vegetable Stir-Fry Rice Bowls"
+    },
+    {
+      "name": "neutral cooking oil",
+      "amount": 0.5,
+      "unit": "FL_OZ",
+      "display": "1 tbsp neutral cooking oil",
+      "tags": [
+        "staple"
+      ],
+      "slotId": "2026-12-30-dinner",
+      "recipeId": "recipe-40194280dc2a4c305b0607c1d37995a3bfe6845d761e3166a346db3caa147550",
+      "title": "Turkey and Bean Chili with Cornbread"
+    },
+    {
+      "name": "salt",
+      "amount": 0.25,
+      "unit": "OZ",
+      "display": "1/2 tsp salt",
+      "tags": [
+        "staple"
+      ],
+      "slotId": "2026-12-30-dinner",
+      "recipeId": "recipe-40194280dc2a4c305b0607c1d37995a3bfe6845d761e3166a346db3caa147550",
+      "title": "Turkey and Bean Chili with Cornbread"
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.06,
+      "unit": "OZ",
+      "display": "1/4 tsp black pepper",
+      "tags": [
+        "staple"
+      ],
+      "slotId": "2026-12-30-dinner",
+      "recipeId": "recipe-40194280dc2a4c305b0607c1d37995a3bfe6845d761e3166a346db3caa147550",
+      "title": "Turkey and Bean Chili with Cornbread"
+    },
+    {
+      "name": "salt",
+      "amount": 0.12,
+      "unit": "OZ",
+      "display": "1 tsp salt",
+      "tags": [
+        "staple"
+      ],
+      "slotId": "2026-12-31-lunch",
+      "recipeId": "recipe-1307011c71cd3a06d7666fb4d82889005a8225b915fe7259684c50a5aa9f3e4d",
+      "title": "Mediterranean Chickpea Couscous Salad"
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.03,
+      "unit": "OZ",
+      "display": "1/2 tsp black pepper",
+      "tags": [
+        "staple"
+      ],
+      "slotId": "2026-12-31-lunch",
+      "recipeId": "recipe-1307011c71cd3a06d7666fb4d82889005a8225b915fe7259684c50a5aa9f3e4d",
+      "title": "Mediterranean Chickpea Couscous Salad"
+    },
+    {
+      "name": "salt",
+      "amount": 0.12,
+      "unit": "OZ",
+      "display": "1 tsp salt",
+      "tags": [
+        "staple"
+      ],
+      "slotId": "2026-12-31-dinner",
+      "recipeId": "recipe-78fd742e7297be8aab594cb0bed783d018023e7e9facd6065f16c8517d33c959",
+      "title": "Baked Salmon with Quinoa and Green Beans"
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.03,
+      "unit": "OZ",
+      "display": "1/2 tsp black pepper",
+      "tags": [
+        "staple"
+      ],
+      "slotId": "2026-12-31-dinner",
+      "recipeId": "recipe-78fd742e7297be8aab594cb0bed783d018023e7e9facd6065f16c8517d33c959",
+      "title": "Baked Salmon with Quinoa and Green Beans"
+    },
+    {
+      "name": "salt",
+      "amount": 0.12,
+      "unit": "OZ",
+      "display": "1 tsp salt",
+      "tags": [
+        "staple"
+      ],
+      "slotId": "2027-01-01-lunch",
+      "recipeId": "recipe-1307011c71cd3a06d7666fb4d82889005a8225b915fe7259684c50a5aa9f3e4d",
+      "title": "Mediterranean Chickpea Couscous Salad"
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.03,
+      "unit": "OZ",
+      "display": "1/2 tsp black pepper",
+      "tags": [
+        "staple"
+      ],
+      "slotId": "2027-01-01-lunch",
+      "recipeId": "recipe-1307011c71cd3a06d7666fb4d82889005a8225b915fe7259684c50a5aa9f3e4d",
+      "title": "Mediterranean Chickpea Couscous Salad"
+    },
+    {
+      "name": "salt",
+      "amount": 0.12,
+      "unit": "OZ",
+      "display": "1 tsp salt",
+      "tags": [
+        "staple"
+      ],
+      "slotId": "2027-01-01-dinner",
+      "recipeId": "recipe-4e3778702bc6432f91b11b9eb38f0c91b70ec59974e68052712087f2029a96e7",
+      "title": "Pork Tenderloin with Roasted Sweet Potatoes and Brussels Sprouts"
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.03,
+      "unit": "OZ",
+      "display": "1/2 tsp black pepper",
+      "tags": [
+        "staple"
+      ],
+      "slotId": "2027-01-01-dinner",
+      "recipeId": "recipe-4e3778702bc6432f91b11b9eb38f0c91b70ec59974e68052712087f2029a96e7",
+      "title": "Pork Tenderloin with Roasted Sweet Potatoes and Brussels Sprouts"
+    },
+    {
+      "name": "neutral cooking oil",
+      "amount": 0.5,
+      "unit": "FL_OZ",
+      "display": "1 tbsp neutral cooking oil",
+      "tags": [
+        "staple"
+      ],
+      "slotId": "2027-01-02-dinner",
+      "recipeId": "recipe-10b3bce5f0d2ae10c121c44eeb35420a4c6314fe068176f214db7488cdd7d731",
+      "title": "Shrimp Fried Rice with Peas and Carrots"
+    },
+    {
+      "name": "salt",
+      "amount": 0.06,
+      "unit": "OZ",
+      "display": "1/2 tsp salt",
+      "tags": [
+        "staple"
+      ],
+      "slotId": "2027-01-03-dinner",
+      "recipeId": "recipe-74d6f1b142becd511a68cfc4d51edd45a37d89f6036ba13eb613495f9584712e",
+      "title": "Vegetable and Mozzarella Stuffed Shells"
+    },
+    {
+      "name": "black pepper",
+      "amount": 0.03,
+      "unit": "OZ",
+      "display": "1/2 tsp black pepper",
+      "tags": [
+        "staple"
+      ],
+      "slotId": "2027-01-03-dinner",
+      "recipeId": "recipe-74d6f1b142becd511a68cfc4d51edd45a37d89f6036ba13eb613495f9584712e",
+      "title": "Vegetable and Mozzarella Stuffed Shells"
+    }
+  ]
+}

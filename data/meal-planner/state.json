@@ -1942,7 +1942,7 @@
       "veto": null,
       "options": [],
       "explanation": "",
-      "published": false
+      "published": true
     }
   ],
   "recipeVersions": [
@@ -2026,5 +2026,11 @@
     "feedback": [],
     "favorites": []
   },
-  "completed": []
+  "completed": [
+    {
+      "start": "2026-12-28",
+      "digest": "93e8ec756ae409bde883ecddb23ef6263b4cd37fffdcb700c0a5cb554a588887",
+      "cartId": "55d757a8-fe0f-43a8-9ad4-5c1eb8497f95"
+    }
+  ]
 }

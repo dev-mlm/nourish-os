@@ -1,1 +1,870 @@
-[]
+[
+  {
+    "id": "ecf3d707-8ef1-4e39-9049-ae0911e91d46",
+    "name": "apples",
+    "searchQuery": "apples",
+    "category": "OTHER",
+    "unit": "COUNT",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "produce"
+    ]
+  },
+  {
+    "id": "9d80abc5-9cfe-4b4b-9e41-222c25026537",
+    "name": "baby spinach",
+    "searchQuery": "baby spinach",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "produce"
+    ]
+  },
+  {
+    "id": "584dd653-c7f7-4272-b822-a65937685a7a",
+    "name": "bell pepper",
+    "searchQuery": "bell pepper",
+    "category": "OTHER",
+    "unit": "COUNT",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "produce"
+    ]
+  },
+  {
+    "id": "b590736c-9072-4f07-9ad8-6476e2bd96bf",
+    "name": "broccoli florets",
+    "searchQuery": "broccoli florets",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "produce"
+    ]
+  },
+  {
+    "id": "e9974b1f-32d1-43b3-bdb9-f124a3145b51",
+    "name": "brussels sprouts",
+    "searchQuery": "brussels sprouts",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "produce"
+    ]
+  },
+  {
+    "id": "c5679f69-3974-412a-b6ce-6e7cd9195ebf",
+    "name": "carrots",
+    "searchQuery": "carrots",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "produce"
+    ]
+  },
+  {
+    "id": "8c576039-c335-445a-abd1-e91720e3155f",
+    "name": "celery",
+    "searchQuery": "celery",
+    "category": "OTHER",
+    "unit": "COUNT",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "produce"
+    ]
+  },
+  {
+    "id": "ad8f56d4-59db-4a91-91c5-792465b4efce",
+    "name": "chicken thighs",
+    "searchQuery": "chicken thighs",
+    "category": "OTHER",
+    "unit": "LB",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "protein"
+    ]
+  },
+  {
+    "id": "13726e0f-14a8-4a06-8a60-746bab1f18cf",
+    "name": "chickpeas",
+    "searchQuery": "chickpeas",
+    "category": "OTHER",
+    "unit": "CAN",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "protein"
+    ]
+  },
+  {
+    "id": "88ee96ea-09ab-4f99-ac75-ed2100204043",
+    "name": "chili powder",
+    "searchQuery": "chili powder",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "spice"
+    ]
+  },
+  {
+    "id": "88aaa833-0f07-40fa-b37f-dc36e8cf5770",
+    "name": "clementines",
+    "searchQuery": "clementines",
+    "category": "OTHER",
+    "unit": "COUNT",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "produce"
+    ]
+  },
+  {
+    "id": "9c6ae009-cdf6-423d-8085-2c5ce80b7523",
+    "name": "cooked chicken breast",
+    "searchQuery": "cooked chicken breast",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "protein"
+    ]
+  },
+  {
+    "id": "8ce95431-7c43-448d-8a84-e5bc7aa1f4b5",
+    "name": "cooked rice",
+    "searchQuery": "cooked rice",
+    "category": "OTHER",
+    "unit": "CAN",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "grain"
+    ]
+  },
+  {
+    "id": "5b4f18b5-2d0f-47ef-b18a-4be7914c350f",
+    "name": "cornbread mix",
+    "searchQuery": "cornbread mix",
+    "category": "OTHER",
+    "unit": "BOX",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "grain"
+    ]
+  },
+  {
+    "id": "f9d404f7-c9d2-473e-998c-56a0ebcb2d69",
+    "name": "couscous",
+    "searchQuery": "couscous",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "grain"
+    ]
+  },
+  {
+    "id": "e86533b4-4693-4a78-8c97-88f5cef9c266",
+    "name": "cucumber",
+    "searchQuery": "cucumber",
+    "category": "OTHER",
+    "unit": "COUNT",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "produce"
+    ]
+  },
+  {
+    "id": "1ccb3b23-126f-43ec-9492-458ba042b54b",
+    "name": "diced tomatoes",
+    "searchQuery": "diced tomatoes",
+    "category": "OTHER",
+    "unit": "CAN",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "vegetable"
+    ]
+  },
+  {
+    "id": "bef52ef9-3ad3-49e6-9f1c-ae1d8f3d3ce5",
+    "name": "egg",
+    "searchQuery": "egg",
+    "category": "OTHER",
+    "unit": "COUNT",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "dairy"
+    ]
+  },
+  {
+    "id": "7394a97d-4159-4023-ba70-c6e10a490a7e",
+    "name": "eggs",
+    "searchQuery": "eggs",
+    "category": "OTHER",
+    "unit": "COUNT",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "protein"
+    ]
+  },
+  {
+    "id": "0c470cac-c7b3-4a96-9ce0-807aa14dbad6",
+    "name": "garlic powder",
+    "searchQuery": "garlic powder",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "spice"
+    ]
+  },
+  {
+    "id": "077b7769-c5ff-4999-97a3-7ac326be2112",
+    "name": "green beans",
+    "searchQuery": "green beans",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "produce"
+    ]
+  },
+  {
+    "id": "d8a0ba7a-09f0-4aa4-b1f9-ee903e25d4b3",
+    "name": "ground beef",
+    "searchQuery": "ground beef",
+    "category": "OTHER",
+    "unit": "LB",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "protein"
+    ]
+  },
+  {
+    "id": "de9cf300-eff7-4e94-a6c9-725b34d72608",
+    "name": "ground turkey",
+    "searchQuery": "ground turkey",
+    "category": "OTHER",
+    "unit": "LB",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "protein"
+    ]
+  },
+  {
+    "id": "71207336-3dd2-4a6d-a77f-6fbf5e6f76a1",
+    "name": "honey",
+    "searchQuery": "honey",
+    "category": "OTHER",
+    "unit": "FL_OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "sweetener"
+    ]
+  },
+  {
+    "id": "4987eb7f-b300-4c97-a755-7d5d04f2c94b",
+    "name": "hummus",
+    "searchQuery": "hummus",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "dairy"
+    ]
+  },
+  {
+    "id": "79667b1f-fd9e-4d6c-ae7d-bedb0507835c",
+    "name": "jumbo pasta shells",
+    "searchQuery": "jumbo pasta shells",
+    "category": "OTHER",
+    "unit": "COUNT",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "grain"
+    ]
+  },
+  {
+    "id": "86db49fa-8296-4876-a4aa-b7447b413c91",
+    "name": "kidney beans",
+    "searchQuery": "kidney beans",
+    "category": "OTHER",
+    "unit": "CAN",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "protein"
+    ]
+  },
+  {
+    "id": "7517436e-5159-4e00-b1c4-39e9fc45d0a5",
+    "name": "lemon",
+    "searchQuery": "lemon",
+    "category": "OTHER",
+    "unit": "COUNT",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "produce"
+    ]
+  },
+  {
+    "id": "87154689-0930-4817-b028-f01b3d938428",
+    "name": "lettuce",
+    "searchQuery": "lettuce",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "produce"
+    ]
+  },
+  {
+    "id": "3b1b5f48-d1a5-42c5-8c52-18abc884ad3b",
+    "name": "marinara sauce",
+    "searchQuery": "marinara sauce",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "sauce"
+    ]
+  },
+  {
+    "id": "92363b83-0e07-4524-8287-e583ac45aaa7",
+    "name": "milk",
+    "searchQuery": "milk",
+    "category": "OTHER",
+    "unit": "FL_OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "dairy"
+    ]
+  },
+  {
+    "id": "f9b1b05c-15b3-417e-983f-9c3a6a04f1a1",
+    "name": "mixed berries",
+    "searchQuery": "mixed berries",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "produce"
+    ]
+  },
+  {
+    "id": "be78fea8-799f-49c2-9b8b-f0bac02e4e69",
+    "name": "mustard",
+    "searchQuery": "mustard",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "condiment"
+    ]
+  },
+  {
+    "id": "dbbd3101-1979-49e8-9b16-2439ccfd3722",
+    "name": "olive oil",
+    "searchQuery": "olive oil",
+    "category": "OTHER",
+    "unit": "FL_OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "fat"
+    ]
+  },
+  {
+    "id": "3de6f64f-c387-470b-aec6-ddbebec1feb4",
+    "name": "onion",
+    "searchQuery": "onion",
+    "category": "OTHER",
+    "unit": "COUNT",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "produce"
+    ]
+  },
+  {
+    "id": "4f4167f0-311b-4556-80c7-5b15d4163649",
+    "name": "parsley",
+    "searchQuery": "parsley",
+    "category": "OTHER",
+    "unit": "BUNCH",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "produce"
+    ]
+  },
+  {
+    "id": "55e6471b-39bb-40a9-9e6f-2f40bc35df74",
+    "name": "peanut butter",
+    "searchQuery": "peanut butter",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "protein"
+    ]
+  },
+  {
+    "id": "d891dd98-b675-4d82-ae51-4ee56293b3be",
+    "name": "peas",
+    "searchQuery": "peas",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "produce"
+    ]
+  },
+  {
+    "id": "95d6871b-b630-42f9-894f-2430b7f3ab2b",
+    "name": "plain Greek yogurt",
+    "searchQuery": "plain Greek yogurt",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "dairy"
+    ]
+  },
+  {
+    "id": "ef2b7d8f-2409-4497-a5e5-64e2c0b96486",
+    "name": "plain yogurt",
+    "searchQuery": "plain yogurt",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "dairy"
+    ]
+  },
+  {
+    "id": "1f7bd78e-ef9b-4672-9485-736a64f29235",
+    "name": "pork tenderloin",
+    "searchQuery": "pork tenderloin",
+    "category": "OTHER",
+    "unit": "LB",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "protein"
+    ]
+  },
+  {
+    "id": "4415b494-77a8-4aaa-9a45-875731955f56",
+    "name": "potatoes",
+    "searchQuery": "potatoes",
+    "category": "OTHER",
+    "unit": "LB",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "produce"
+    ]
+  },
+  {
+    "id": "35ab3992-d596-4306-a7cd-e6113d3a47f1",
+    "name": "quinoa",
+    "searchQuery": "quinoa",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "grain"
+    ]
+  },
+  {
+    "id": "24228835-399a-4dee-b5d8-943d16396698",
+    "name": "rice",
+    "searchQuery": "rice",
+    "category": "OTHER",
+    "unit": "CAN",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "grain"
+    ]
+  },
+  {
+    "id": "79818d14-dbda-4cc9-b3e7-45936b110588",
+    "name": "ricotta cheese",
+    "searchQuery": "ricotta cheese",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "dairy"
+    ]
+  },
+  {
+    "id": "2d6734f0-72ae-4272-8713-3eebbd59e9f2",
+    "name": "salmon fillets",
+    "searchQuery": "salmon fillets",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "protein"
+    ]
+  },
+  {
+    "id": "f89a8da9-0760-49ed-8a3f-280d1409c1c5",
+    "name": "shredded cheddar cheese",
+    "searchQuery": "shredded cheddar cheese",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "dairy"
+    ]
+  },
+  {
+    "id": "3a5b2406-1a29-4adb-bb89-3cb38652a81c",
+    "name": "shredded lettuce",
+    "searchQuery": "shredded lettuce",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "produce"
+    ]
+  },
+  {
+    "id": "ae6bfc02-dd07-42f0-ab1b-eb807d154322",
+    "name": "shredded mozzarella",
+    "searchQuery": "shredded mozzarella",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "dairy"
+    ]
+  },
+  {
+    "id": "ed551c83-318c-4748-9b46-d68f5cf2c7b4",
+    "name": "shrimp",
+    "searchQuery": "shrimp",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "protein"
+    ]
+  },
+  {
+    "id": "db6ca0d7-5bbb-4907-a6ee-fc3dd61aaa7b",
+    "name": "sliced turkey breast",
+    "searchQuery": "sliced turkey breast",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "protein"
+    ]
+  },
+  {
+    "id": "70867289-9194-40bb-8706-e4d2ae3d5ea3",
+    "name": "snap peas",
+    "searchQuery": "snap peas",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "produce"
+    ]
+  },
+  {
+    "id": "871c1478-868c-4361-ad45-143f1946b082",
+    "name": "soy sauce",
+    "searchQuery": "soy sauce",
+    "category": "OTHER",
+    "unit": "FL_OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "condiment"
+    ]
+  },
+  {
+    "id": "b731ceb0-f493-4f70-8729-fcd7931c95c8",
+    "name": "spinach",
+    "searchQuery": "spinach",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "produce"
+    ]
+  },
+  {
+    "id": "9b3e8547-e0c4-4823-8cc7-e4661e943742",
+    "name": "string cheese",
+    "searchQuery": "string cheese",
+    "category": "OTHER",
+    "unit": "COUNT",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "dairy"
+    ]
+  },
+  {
+    "id": "237ca3c3-41dd-4247-b910-f640b1514156",
+    "name": "sweet potatoes",
+    "searchQuery": "sweet potatoes",
+    "category": "OTHER",
+    "unit": "LB",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "produce"
+    ]
+  },
+  {
+    "id": "f1a3e7a3-7b5b-4cf4-aaf1-39742e5e79bd",
+    "name": "tomatoes",
+    "searchQuery": "tomatoes",
+    "category": "OTHER",
+    "unit": "COUNT",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "produce"
+    ]
+  },
+  {
+    "id": "3ff80544-5134-4ccd-97b4-402312b0ef0c",
+    "name": "tuna",
+    "searchQuery": "tuna",
+    "category": "OTHER",
+    "unit": "OZ",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "protein"
+    ]
+  },
+  {
+    "id": "fa889f34-4a91-43fc-ba57-6e17fcf43bcc",
+    "name": "white beans",
+    "searchQuery": "white beans",
+    "category": "OTHER",
+    "unit": "CAN",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "protein"
+    ]
+  },
+  {
+    "id": "1193d66b-cd08-4c7c-9c1e-65d6b6ca01a1",
+    "name": "whole-grain bread",
+    "searchQuery": "whole-grain bread",
+    "category": "OTHER",
+    "unit": "COUNT",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "grain"
+    ]
+  },
+  {
+    "id": "ba0c45c8-0421-4b11-9ec0-413cde6e976f",
+    "name": "whole-wheat pita",
+    "searchQuery": "whole-wheat pita",
+    "category": "OTHER",
+    "unit": "COUNT",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "grain"
+    ]
+  },
+  {
+    "id": "ffd2acc7-e4d1-44df-ac45-7f9c1d5db2ad",
+    "name": "whole-wheat tortillas",
+    "searchQuery": "whole-wheat tortillas",
+    "category": "OTHER",
+    "unit": "COUNT",
+    "allowSubstitutions": true,
+    "isSpecialty": false,
+    "aliases": [],
+    "updatedAt": "2026-12-26T16:39:44.243Z",
+    "dietaryTags": [
+      "grain"
+    ]
+  }
+]
