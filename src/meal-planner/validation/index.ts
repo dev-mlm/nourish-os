@@ -7,7 +7,7 @@ import {
   type Projection,
   type Recipe,
 } from "../contracts/index.js";
-import { checkInstructions, normal } from "./checks.js";
+import { checkInstructions, isPreparedInput, normal } from "./checks.js";
 
 export const projectRequirements: Ports["projectRequirements"] = (plan) => {
   const result: Projection = { purchases: [], pantry: [] };
@@ -192,6 +192,13 @@ export const validatePlan: Ports["validatePlan"] = (
       if (line.kind === "PREPARED") continue;
       const path = base + "lines." + j;
       const name = normal(line.name);
+      if (isPreparedInput(line.name, line.display))
+        add(
+          "prepared_input",
+          path,
+          "Use measured raw inputs with cooking steps or a supplied PREPARED allocation. Change the dish if neither is feasible.",
+          [slotId],
+        );
       if (
         (line.kind === "PANTRY") !== staples.includes(name) ||
         (kinds.has(name) && kinds.get(name) !== line.kind)

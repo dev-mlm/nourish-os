@@ -409,3 +409,60 @@ test("scheduled portions cross recipe batches and a DST boundary with exactly on
     config.equipment,
   );
 });
+
+test("repair replaces repeated unlinked prepared lunches without inventing reservations", async () => {
+  const bad = structuredClone(plan);
+  const lunches = bad.meals.slice(2, 4);
+  for (const meal of lunches) {
+    bad.week.slots.find((s) => s.id === meal.slotId).meal = "lunch";
+    meal.recipe = structuredClone(plan.meals[1].recipe);
+    meal.recipe.id = "couscous-salad";
+    meal.recipe.lines[0] = {
+      ...meal.recipe.lines[1],
+      name: "couscous",
+      display: "6 oz cooked couscous, chilled",
+    };
+  }
+  const corrected = drafts(lunches);
+  for (const { recipe } of corrected) {
+    recipe.title = "Chickpea salad";
+    recipe.lines = [{ ...recipe.lines[0], name: "canned chickpeas", display: "600 g canned chickpeas" },
+      recipe.lines[1]];
+    recipe.steps = ["Toss chickpeas with lettuce."];
+  }
+  const { input, calls } = setup({ meals: corrected });
+  input.week = bad.week;
+  const result = await repair(input, bad, lunches.map(({ slotId }) => ({
+    severity: "error", code: "prepared_input", slotIds: [slotId], scope: "recipes",
+  })));
+  assert.deepEqual(calls[0].input.requested, lunches.map((m) => m.slotId));
+  assert.match(calls[0].input.fixes[0], /different cold assembly/);
+  assert.deepEqual(drafts(result.slice(2, 4)), corrected);
+  assert.ok(result.slice(2, 4).every((m) => !m.recipe.components.length &&
+    m.recipe.lines.every((l) => l.kind !== "PREPARED")));
+  assert.deepEqual(result.slice(0, 2), plan.meals.slice(0, 2));
+});
+
+test("repair can remove an invalid fixed batch input and its downstream portion", async () => {
+  const bad = structuredClone(plan);
+  bad.meals[0].recipe.lines[0].display = "600 g cooked chicken";
+  const standalone = drafts(plan.meals.slice(0, 2));
+  const [dinner, lunch] = standalone.map((m) => m.recipe);
+  dinner.lines.unshift({ ...plan.meals[0].recipe.lines[0], amount: 300, display: "300 g raw chicken" });
+  dinner.servings = 2;
+  dinner.steps = ["Cook the chicken and serve."];
+  dinner.storage = "";
+  lunch.title = "Bean salad";
+  lunch.lines.push({ ...lunch.lines[0], name: "canned beans", display: "600 g canned beans" });
+  lunch.assembly = "Combine beans and lettuce.";
+  lunch.steps = [lunch.assembly];
+  const { input, calls } = setup({ meals: standalone });
+  const result = await repair(input, bad, [{
+    code: "prepared_input", path: "meals.0.recipe.lines.0",
+    severity: "error", scope: "recipes", slotIds: [target],
+  }]);
+  assert.deepEqual(calls[0].input.requested, [target, menu[1].slotId]);
+  assert.deepEqual(result[0].recipe.components, []);
+  assert.deepEqual(result[0].recipe.lines, dinner.lines);
+  assert.deepEqual(result[1].recipe.lines, lunch.lines);
+});

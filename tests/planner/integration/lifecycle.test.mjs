@@ -40,7 +40,7 @@ function household(settings = config) {
   const outputs = {
     menu: { menu },
     components: { coordination },
-    recipes: { meals: drafts(plan.meals) },
+    recipes: { meals: structuredClone(drafts(plan.meals)) },
     repair: { meals: drafts([plan.meals[0]]) },
     options: {
       options: [
@@ -69,7 +69,7 @@ function household(settings = config) {
       ...extra,
     };
   };
-  return { rt, files, calls, act, muse };
+  return { rt, files, calls, act, muse, outputs };
 }
 test("Denver Saturday through Muse veto, approval, atomic recovery and household feedback", async () => {
   const { rt, files, calls, act, muse } = household();
@@ -315,4 +315,60 @@ test("an approval checkpoint failure cannot signal delivery", async () => {
   rt.approvalSaved = () => assert.fail("Uncommitted approval");
   rt.publish = () => { throw Error("Push failed"); };
   await assert.rejects(act("event", muse("a", "approve")), /Push failed/);
+});
+
+test("prepared purchase is repaired before review and only dry rice reaches the cart", async () => {
+  const { files, outputs, act, calls, muse } = household();
+  const meal = outputs.recipes.meals[2];
+  meal.recipe.lines.push({
+    ...meal.recipe.lines[0], name: "rice", amount: 2, unit: "CAN", display: "2 cans cooked rice",
+  });
+  const corrected = structuredClone(meal);
+  Object.assign(corrected.recipe.lines.at(-1), { amount: 150, unit: "G", display: "150 g dry rice" });
+  corrected.recipe.steps.unshift("Cook the rice.");
+  outputs.repair.meals = [corrected];
+  assert.equal(await act("tick"), "draft");
+  const fixes = calls.filter((c) => c.purpose === "repair");
+  assert.equal(fixes.length, 1);
+  assert.match(fixes[0].input.fixes[0], /cold assembly/);
+  assert.deepEqual(files[latest], { cartId: "old" });
+  assert.equal(await act("event", muse("ok", "approve")), "published");
+  assert.deepEqual(files[latest].normalItems.filter((i) => i.name.includes("rice"))
+    .map((i) => [i.name, i.quantity, i.unit]), [["rice", 150, "G"]]);
+});
+
+test("two unsuccessful prepared ingredient repairs leave no eligible draft", async () => {
+  const { files, outputs, act, calls } = household();
+  const meal = outputs.recipes.meals[2];
+  meal.recipe.lines[0].display = "4 cups cooked rice";
+  outputs.repair.meals = [meal];
+  await assert.rejects(act("tick"), /Draft invalid/);
+  assert.equal(calls.filter((c) => c.purpose === "repair").length, 2);
+  for (const key of [state, view, path]) assert.equal(files[key], undefined);
+  assert.ok(!Object.keys(files).some((k) => k.startsWith("data/output/history/")));
+  assert.deepEqual(files[latest], { cartId: "old" });
+});
+
+test("pending plans with prepared purchases fail revalidation before approval", async () => {
+  const { files, act, muse, outputs, rt } = household();
+  outputs.recipes.meals[2].recipe.lines[0].display = "cooked salmon";
+  const legacy = {
+    ...ports,
+    validatePlan: (...args) => ports.validatePlan(...args)
+      .filter((issue) => issue.code !== "prepared_input"),
+  };
+  await run(rt, legacy, "tick");
+  await assert.rejects(act("event", muse("ok", "approve")), /Plan no longer valid/);
+  assert.equal(files[state].reviews[0].approval, null);
+  assert.deepEqual(files[latest], { cartId: "old" });
+});
+
+test("a replacement with an extra prepared purchase is filtered before selection", async () => {
+  const { files, act, muse, outputs } = household();
+  await act("tick");
+  outputs.options.options[0].meals[1].recipe.lines.push({
+    ...plan.meals[2].recipe.lines[0], name: "rice", display: "4 cups cooked rice",
+  });
+  await act("event", muse("v", "veto", { slotId: menu[0].slotId, reason: "Try turkey" }));
+  assert.deepEqual(files[view].options, []);
 });

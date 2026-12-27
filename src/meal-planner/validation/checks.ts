@@ -7,6 +7,18 @@ export const normal = (value: string) =>
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
+
+// Chilled alone can describe a retail product (e.g. yogurt). The ingredient
+// and its state can appear in separate fields, such as rice and "4 cups, chilled".
+export function isPreparedInput(name: string, display: string): boolean {
+  const text = normal(name) + " " + normal(display);
+  return (
+    /\b(cooked|precooked|leftovers?|reserved)\b/.test(text) ||
+    (/\bchilled\b/.test(text) &&
+      /\b(rice|couscous|quinoa|pasta|noodles|grains?|chicken|turkey|beef|pork|shrimp|salmon)\b/.test(text))
+  );
+}
+
 const aliasesByTool = new Map([
   ["insta pot", "instant pot"],
   ["instapot", "instant pot"],

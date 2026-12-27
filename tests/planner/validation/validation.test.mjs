@@ -237,3 +237,49 @@ test("basic utensils and cookware aliases do not allow unavailable appliances or
     [],
   );
 });
+
+test("prepared raw inputs from the December 28 week fail at the offending line", () => {
+  for (const [name, display] of [
+    ["cooked chicken breast", "10 oz cooked chicken breast, chopped"],
+    ["rice", "2 cans cooked rice, about 4 cups total"],
+    ["couscous", "6 oz cooked couscous, chilled"], // Both salad lunches
+    ["cooked rice", "4 cups cooked rice, chilled"],
+    ["PRE-COOKED salmon", "600 g"],
+    ["precooked chicken", "600 g"],
+    ["leftovers", "600 g"],
+    ["salmon", "600 g, RESERVED"],
+    ["rice", "chilled"],
+    ["chilled chicken breast", "600 g"],
+  ]) {
+    const { issues } = check(([, , r]) => {
+      Object.assign(r.lines[0], { name, display });
+      r.steps = ["Cook the rice and salmon."];
+    });
+    const matches = issues.filter((i) => i.code === "prepared_input");
+    assert.equal(matches.length, 1, display);
+    const [issue] = matches;
+    assert.equal(issue.path, "meals.2.recipe.lines.0");
+    assert.equal(issue.scope, "recipes");
+    assert.equal(issue.severity, "error");
+    assert.deepEqual(issue.slotIds, [week.slots[2].id]);
+  }
+});
+
+test("a pantry label or existing reservation cannot mask a prepared purchase", () => {
+  const { errors } = check(([producer, lunch]) => {
+    producer.lines.find((l) => l.kind === "PANTRY").display = "leftover rice";
+    lunch.lines.push({ ...producer.lines.find((l) => l.kind === "PURCHASE"),
+      display: "220 g cooked chicken" });
+  });
+  assert.equal(errors.filter((code) => code === "prepared_input").length, 2);
+});
+
+test("ordinary retail products and cooking from dry ingredients remain valid", () => {
+  for (const name of ["uncooked rice", "dry couscous", "canned beans",
+    "sliced turkey", "shredded cheese", "chilled yogurt", "chopped carrots"]) {
+    assert.deepEqual(check(([, , r]) => {
+      Object.assign(r.lines[0], { name, display: "600 g " + name });
+      r.steps = ["Prepare the ingredients and serve."];
+    }).errors, []);
+  }
+});
