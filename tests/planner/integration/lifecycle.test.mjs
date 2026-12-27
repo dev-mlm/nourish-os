@@ -372,3 +372,29 @@ test("a replacement with an extra prepared purchase is filtered before selection
   await act("event", muse("v", "veto", { slotId: menu[0].slotId, reason: "Try turkey" }));
   assert.deepEqual(files[view].options, []);
 });
+
+test("unknown favorites stop after two metered attempts with safe diagnostics", async (t) => {
+  const { outputs, act, calls, files } = household();
+  outputs.menu = structuredClone(outputs.menu);
+  outputs.menu.menu[0].favoriteId = "private-forged-id";
+  const logs = [];
+  t.mock.method(console, "warn", (...args) => logs.push(args));
+  const dir = mkdtempSync(join(tmpdir(), "planner-"));
+  t.after(() => rmSync(dir, { recursive: true }));
+  await assert.rejects(
+    withDiagnostics(dir, "run-now", () => act("run-now")),
+    /Unknown favorite/,
+  );
+  assert.deepEqual(calls.map((c) => c.purpose), ["menu", "menu"]);
+  const charges = files[root + "spend/" + week.start + ".json"];
+  assert.deepEqual(charges.map((c) => c.status), ["complete", "complete"]);
+  const raw = readFileSync(join(dir, "planner-diagnostics.json"), "utf8");
+  const { events, failure } = JSON.parse(raw);
+  assert.equal(failure.reason, "Unknown favorite");
+  assert.deepEqual(
+    events.filter((e) => e.stage === "mismatch").map((e) => e.unknownFavoriteSlots),
+    [[menu[0].slotId], [menu[0].slotId]],
+  );
+  assert.doesNotMatch(raw + JSON.stringify(logs), /private-forged-id/);
+  assert.equal(files[state], undefined);
+});
