@@ -17,6 +17,7 @@ type Event =
   | { stage: "allocation"; reason: string; slot: string }
   | {
       stage: "mismatch";
+      unknownFavoriteSlots?: string[];
       missing?: string[];
       duplicate?: string[];
       unexpected?: number;
@@ -101,6 +102,7 @@ const known = new Set([
   "Checkout changed. Retry from current branch.",
   "Lost usage reservation",
   "Unknown price or cap",
+  "Unknown favorite",
   "Duplicate replacement",
   "Configuration requires correction",
   "Approval required",

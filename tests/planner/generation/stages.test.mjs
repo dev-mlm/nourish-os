@@ -53,6 +53,28 @@ function setup(...responses) {
   };
 }
 
+test("menu limits favorites to saved IDs or null and retries unknown IDs once", async () => {
+  for (const favorites of [[], favorite.favorites]) {
+    const invalid = structuredClone(menu);
+    invalid[0].favoriteId = "forged";
+    invalid[1].favoriteId = "null";
+    const valid = structuredClone(menu);
+    valid[2].favoriteId = favorites[0]?.id ?? null;
+    const { input, calls } = setup({ menu: invalid }, { menu: valid });
+    input.context.favorites = favorites;
+    assert.deepEqual(await generateMenu(input), valid);
+    assert.equal(calls.length, 2);
+    for (const call of calls) {
+      const wire = zodResponseFormat(call.schema, "menu").json_schema.schema;
+      assert.deepEqual(wire.properties.menu.items.properties.favoriteId.enum,
+        [...favorites.map((r) => r.id), null]);
+    }
+    assert.deepEqual(calls[1].input.correction, {
+      unknownFavoriteSlots: [menu[0].slotId, menu[1].slotId],
+    });
+  }
+});
+
 test("coordinated week uses exact favorites and forwards household constraints", async () => {
   const picked = structuredClone(menu);
   picked[2].favoriteId = favorite.favorites[0].id;
@@ -148,11 +170,7 @@ test("veto and targeted repair only update the dependency chain", async () => {
 });
 
 test("refusals and spend errors stop without retry, shape failures retry once", async () => {
-  for (const value of [
-    budgetFailure,
-    new Error("refusal"),
-    { menu: [{ ...menu[0], favoriteId: "forged" }, ...menu.slice(1)] },
-  ]) {
+  for (const value of [budgetFailure, new Error("refusal")]) {
     const { input, calls } = setup(value);
     await assert.rejects(generateMenu(input));
     assert.equal(calls.length, 1);

@@ -167,6 +167,12 @@ class ShapeError extends Error {
   }
 }
 
+class UnknownFavorite extends ShapeError {
+  constructor(readonly slots: string[]) {
+    super("Unknown favorite");
+  }
+}
+
 function ordered<T extends { slotId: string }>(ids: string[], rows: T[]): T[] {
   const byId = new Map<string, T>();
   const duplicate = new Set<string>();
@@ -228,6 +234,14 @@ async function once<T>(
         continue;
       }
       if (!(error instanceof ShapeError)) throw error;
+      if (error instanceof UnknownFavorite) {
+        const slots = error.slots.map(calendarSlot);
+        trace({ stage: "mismatch", unknownFavoriteSlots: slots });
+        console.warn("Unknown favorite", JSON.stringify({ purpose, batch, attempt, slots }));
+        if (attempt === 2) throw error;
+        correction = { correction: { unknownFavoriteSlots: slots } };
+        continue;
+      }
       const mismatch = error.mismatch;
       trace({
         stage: "mismatch",
@@ -254,7 +268,11 @@ function favorite(input: Input, id: string): Recipe {
 
 export const generateMenu: Ports["generateMenu"] = async (input) => {
   const ids = input.week.slots.map((slot) => slot.id);
-  const { menu } = await once("menu", 1, async (correction) => {
+  const favorites = new Set(input.context.favorites.map((r) => r.id));
+  // Constrain the provider schema, but let the meter record the response
+  // before checking membership locally so a bad reference can be retried.
+  const favoriteId = z.string().nullable().meta({ enum: [...favorites, null] });
+  return once("menu", 1, async (correction) => {
     const result = await ask(
       input,
       "menu",
@@ -262,22 +280,27 @@ export const generateMenu: Ports["generateMenu"] = async (input) => {
 Design the complete menu, one entry per week slot. Describe main ingredients and method.
 For intentional repeats of the same breakfast or snack, copy its title and description
 exactly. Describe variations explicitly. Set favoriteId only to select an exact saved recipe,
-otherwise null.`,
+otherwise null. Use null for every slot when there are no favorites. For slots in
+unknownFavoriteSlots, use null or an exact ID from context.favorites.`,
       { requested: ids, ...correction },
       z.strictObject({
         menu: z
-          .array(Menu.element.extend({ slotId: slotId(ids) }))
+          .array(Menu.element.extend({ slotId: slotId(ids), favoriteId }))
           .meta(count(ids)),
       }),
       1024 + ids.length * 240,
     );
-    return { menu: ordered(ids, result.menu) };
+    const menu = ordered(ids, result.menu);
+    const unknown = menu
+      .filter((row) => row.favoriteId !== null && !favorites.has(row.favoriteId))
+      .map((row) => row.slotId);
+    if (unknown.length) throw new UnknownFavorite(unknown);
+    return menu.map((row) =>
+      row.favoriteId
+        ? { ...row, title: favorite(input, row.favoriteId).title }
+        : row,
+    );
   });
-  return menu.map((row) =>
-    row.favoriteId
-      ? { ...row, title: favorite(input, row.favoriteId).title }
-      : row,
-  );
 };
 
 function fixedMeals(input: Input, menu: Menu): Meal[] {
