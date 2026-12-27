@@ -37,5 +37,18 @@
     "output": 1394,
     "status": "complete",
     "usd": 0.01038825
+  },
+  {
+    "id": "00aab9ea-ccec-4858-a380-0cb97f4908e7",
+    "purpose": "recipes",
+    "model": "gpt-5.4-mini",
+    "inputRate": 0.75,
+    "outputRate": 4.5,
+    "maxInput": 400000,
+    "maxOutput": 27424,
+    "input": null,
+    "output": null,
+    "status": "reserved",
+    "usd": 0.423408
   }
 ]
