@@ -1,3 +1,4 @@
+import { normal } from "../normalize.js";
 import { trace, calendarSlot } from "../trace.js";
 import {
   catalog,
@@ -167,6 +168,18 @@ class ShapeError extends Error {
   }
 }
 
+type MenuConflict = {
+  slotId: string;
+  reason: "cooldown" | "dinner";
+  title: string;
+  earlierSlot?: string;
+};
+class MenuConflictError extends ShapeError {
+  constructor(readonly conflicts: MenuConflict[]) {
+    super("Menu repeats a recent meal or dinner");
+  }
+}
+
 class UnknownFavorite extends ShapeError {
   constructor(readonly slots: string[]) {
     super("Unknown favorite");
@@ -200,7 +213,7 @@ function ordered<T extends { slotId: string }>(ids: string[], rows: T[]): T[] {
   return ids.map((id) => byId.get(id)!);
 }
 
-// Retry only response shape and allocation failures. Never interpolate model text into
+// Retry only correctable responses, including menu conflicts. Never interpolate model text into
 // system instructions or log recipe content, prompts or household settings.
 async function once<T>(
   purpose: Purpose,
@@ -234,10 +247,24 @@ async function once<T>(
         continue;
       }
       if (!(error instanceof ShapeError)) throw error;
+      if (error instanceof MenuConflictError) {
+        const conflicts = error.conflicts.map(({ slotId, reason }) => ({
+          slot: calendarSlot(slotId),
+          reason,
+        }));
+        trace({ stage: "menu-conflict", conflicts });
+        console.warn("Menu conflicts", JSON.stringify({ attempt, conflicts }));
+        if (attempt === 2) throw error;
+        correction = { correction: { conflicts: error.conflicts } };
+        continue;
+      }
       if (error instanceof UnknownFavorite) {
         const slots = error.slots.map(calendarSlot);
         trace({ stage: "mismatch", unknownFavoriteSlots: slots });
-        console.warn("Unknown favorite", JSON.stringify({ purpose, batch, attempt, slots }));
+        console.warn(
+          "Unknown favorite",
+          JSON.stringify({ purpose, batch, attempt, slots }),
+        );
         if (attempt === 2) throw error;
         correction = { correction: { unknownFavoriteSlots: slots } };
         continue;
@@ -271,7 +298,17 @@ export const generateMenu: Ports["generateMenu"] = async (input) => {
   const favorites = new Set(input.context.favorites.map((r) => r.id));
   // Constrain the provider schema, but let the meter record the response
   // before checking membership locally so a bad reference can be retried.
-  const favoriteId = z.string().nullable().meta({ enum: [...favorites, null] });
+  const favoriteId = z
+    .string()
+    .nullable()
+    .meta({ enum: [...favorites, null] });
+  const fixed = new Map<string, Menu[number]>();
+  const recent = new Map(
+    input.context.history.map((h) => [normal(h.title), h.title]),
+  );
+  const dinners = new Set(
+    input.week.slots.filter((s) => s.meal === "dinner").map((s) => s.id),
+  );
   return once("menu", 1, async (correction) => {
     const result = await ask(
       input,
@@ -281,8 +318,11 @@ Design the complete menu, one entry per week slot. Describe main ingredients and
 For intentional repeats of the same breakfast or snack, copy its title and description
 exactly. Describe variations explicitly. Set favoriteId only to select an exact saved recipe,
 otherwise null. Use null for every slot when there are no favorites. For slots in
-unknownFavoriteSlots, use null or an exact ID from context.favorites.`,
-      { requested: ids, ...correction },
+unknownFavoriteSlots, use null or an exact ID from context.favorites.
+Replace conflicts with distinct dishes. Keep fixed selections unchanged.
+Avoid every history title except when selecting that exact saved favorite.
+Return all requested slots including fixed selections.`,
+      { requested: ids, fixed: [...fixed.values()], ...correction },
       z.strictObject({
         menu: z
           .array(Menu.element.extend({ slotId: slotId(ids), favoriteId }))
@@ -290,16 +330,40 @@ unknownFavoriteSlots, use null or an exact ID from context.favorites.`,
       }),
       1024 + ids.length * 240,
     );
-    const menu = ordered(ids, result.menu);
+    const menu = ordered(ids, result.menu).map(
+      (row) => fixed.get(row.slotId) ?? row,
+    );
     const unknown = menu
-      .filter((row) => row.favoriteId !== null && !favorites.has(row.favoriteId))
+      .filter(
+        (row) => row.favoriteId !== null && !favorites.has(row.favoriteId),
+      )
       .map((row) => row.slotId);
     if (unknown.length) throw new UnknownFavorite(unknown);
-    return menu.map((row) =>
+    const resolved = menu.map((row) =>
       row.favoriteId
         ? { ...row, title: favorite(input, row.favoriteId).title }
         : row,
     );
+    const conflicts: MenuConflict[] = [];
+    const seen = new Map<string, string>();
+    for (const { slotId, title, favoriteId } of resolved) {
+      const key = normal(title);
+      const historical = recent.get(key);
+      if (!favoriteId && historical)
+        conflicts.push({ slotId, reason: "cooldown", title: historical });
+      if (!dinners.has(slotId)) continue;
+      const earlierSlot = seen.get(key);
+      if (earlierSlot)
+        conflicts.push({ slotId, reason: "dinner", title, earlierSlot });
+      else seen.set(key, slotId);
+    }
+    if (conflicts.length) {
+      const replace = new Set(conflicts.map((c) => c.slotId));
+      for (const row of resolved)
+        if (!replace.has(row.slotId)) fixed.set(row.slotId, row);
+      throw new MenuConflictError(conflicts);
+    }
+    return resolved;
   });
 };
 
@@ -535,7 +599,7 @@ Never select an option. Return an empty options array if none work.`,
   return { options, explanation: result.explanation };
 };
 
-export const repair: Ports["repair"] = async (input, plan, issues) => {
+export const repair: Ports["repair"] = async (input, plan, issues, history) => {
   const errors = issues.filter((issue) => issue.severity === "error");
   if (!errors.length) return plan.meals;
   if (errors.some((issue) => issue.scope === "config"))
@@ -544,29 +608,29 @@ export const repair: Ports["repair"] = async (input, plan, issues) => {
     ? plan.meals.map((m) => m.slotId)
     : errors.flatMap((issue) => issue.slotIds);
   const affectedIds = affected(plan, targets);
-  const copies = repeatedRepairs(plan.week, plan.meals, affectedIds, errors);
+  const stalled = new Set(history?.stalled);
+  const copies = repeatedRepairs(
+    plan.week,
+    plan.meals,
+    affectedIds,
+    errors,
+    stalled,
+  );
   const ids = affectedIds.filter((id) => !copies.has(id));
-  // Replacing a duplicate dinner or a meal in cooldown must also change
-  // the identity used by the independent history and uniqueness checks.
-  const revisions = new Set(
-    ids.filter(
-      (id) =>
-        !errors.some(
-          (issue) =>
-            ["dinner", "cooldown"].includes(issue.code) &&
-            issue.slotIds.includes(id),
-        ),
-    ),
-  );
-  const reset = new Set(
-    errors
-      .filter((i) => accounting.has(i.code) || i.code === "excluded")
+  const replace = new Set([
+    ...stalled,
+    ...errors
+      .filter((i) => i.code === "cooldown" || i.code === "dinner")
       .flatMap((i) => i.slotIds),
+  ]);
+  const revisions = new Set(ids.filter((id) => !replace.has(id)));
+  const rejected = new Map(
+    history?.previous.meals.map((m) => [m.slotId, m.recipe]),
   );
-  const invalidInputs = new Set(
-    errors.filter((i) => i.code === "prepared_input").map((i) => i.path),
+  const dinners = new Set(
+    plan.week.slots.filter((s) => s.meal === "dinner").map((s) => s.id),
   );
-  const schedule = repairSchedule(plan.meals, reset, invalidInputs);
+  const schedule = repairSchedule(plan.meals, errors);
   const book = catalog(input, plan.meals);
   let meals = plan.meals;
   for (let i = 0; i < ids.length; i += 12) {
@@ -578,12 +642,52 @@ export const repair: Ports["repair"] = async (input, plan, issues) => {
       .map(({ slotId, recipe }) => ({
         slotId,
         title: recipe.title,
+        cuisine: recipe.cuisine,
+        method: recipe.method,
         components: recipe.components,
         lines: recipe.lines,
       }));
     const batchIssues = errors.filter(
       (issue) => !issue.slotIds.length || issue.slotIds.some(inBatch),
     );
+    const instructions = requested.map((slotId) => {
+      const relevant = batchIssues.filter(
+        (issue) => !issue.slotIds.length || issue.slotIds.includes(slotId),
+      );
+      const previous = rejected.get(slotId);
+      return {
+        slotId,
+        action: replace.has(slotId) ? "replace" : "edit",
+        rules: relevant.map((issue) => issue.code),
+        matches: relevant.flatMap((issue) =>
+          (issue.conflicts ?? []).map(({ field, source }) =>
+            typeof source === "number"
+              ? { field, historical: input.context.history[source] }
+              : { field, earlierDinner: source },
+          ),
+        ),
+        ...(stalled.has(slotId) && previous
+          ? {
+              rejected: {
+                title: previous.title,
+                method: previous.method,
+                lines: previous.lines,
+              },
+            }
+          : {}),
+      };
+    });
+    trace({
+      stage: "repair-batch",
+      round: history ? 2 : 1,
+      batch: 1 + i / 12,
+      slots: instructions.map(({ slotId, action, matches, rules }) => ({
+        slot: calendarSlot(slotId),
+        action,
+        rules,
+        fields: [...new Set(matches.map((m) => m.field))],
+      })),
+    });
     meals = await once("repair", 1 + i / 12, async (correction) => {
       const result = await ask(
         input,
@@ -591,11 +695,18 @@ export const repair: Ports["repair"] = async (input, plan, issues) => {
         recipeRules +
           allocationRules +
           `
-Edit only editableMeals to resolve the supplied issues with minimal changes. Return exactly
-${requested.length} meals, including unchanged requested meals. Preserve the existing dish unless the issue requires replacing it.
-referenceOnly describes fixed ingredients and dependencies. Do not reproduce those meals.`,
+Return exactly ${requested.length} editableMeals, including unchanged requested meals.
+Apply all rules for each slot together. For action replace, choose a new dish with
+a distinct title and different ingredients or method. Avoid both the current and
+rejected dishes. Compare every dinner against dinnerSlots across all batches.
+For action edit, make minimal changes. Use only the supplied allocations, even
+if previous recipes had other links. Preserve valid dependencies and portions.
+Lunch must be cold assembly from ready-to-eat inputs or supplied portions.
+referenceOnly is read-only. Do not reproduce those meals.`,
         {
           editableMeals,
+          instructions,
+          dinnerSlots: [...dinners],
           allocations: requested.map((slotId) => ({
             slotId,
             ...schedule.get(slotId),

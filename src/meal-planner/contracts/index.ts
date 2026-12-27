@@ -158,8 +158,13 @@ export const Plan = z.strictObject({
   meals: z.array(Meal).min(1),
 });
 export type Plan = z.infer<typeof Plan>;
+const Conflict = z.strictObject({
+  field: z.enum(["id", "title", "key"]),
+  source: z.union([z.int().nonnegative(), Id]), // history index or earlier dinner slot
+});
 export const Issue = z.strictObject({
   code: str,
+  conflicts: z.array(Conflict).optional(),
   path: str,
   message: str,
   severity: z.enum(["error", "warning"]),
@@ -302,6 +307,10 @@ export type Checks = {
   similarityKey: (recipe: Recipe) => string;
 };
 export type GroceryInput = { plan: Plan; projection: Projection };
+export type RepairHistory = {
+  previous: Plan;
+  stalled: string[];
+};
 export interface Ports {
   parseConfig(raw: unknown): Config;
   resolveWeek(config: Config, now: Date): Week;
@@ -319,7 +328,12 @@ export interface Ports {
     slotId: string,
     reason: string,
   ): Promise<{ options: Option[]; explanation: string }>;
-  repair(input: Input, plan: Plan, issues: Issue[]): Promise<Meal[]>;
+  repair(
+    input: Input,
+    plan: Plan,
+    issues: Issue[],
+    history?: RepairHistory,
+  ): Promise<Meal[]>;
   validatePlan(plan: Plan, checks: Checks): Issue[];
   projectRequirements(plan: Plan): Projection;
   buildContext(
@@ -375,7 +389,10 @@ export const Charge = z.strictObject({
 export type Charge = z.infer<typeof Charge>;
 export interface Runtime {
   approvalSaved?(identity: {
-    start: string; planId: string; revision: number; digest: string;
+    start: string;
+    planId: string;
+    revision: number;
+    digest: string;
   }): void;
   now(): Date;
   read(path: string): unknown;

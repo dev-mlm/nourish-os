@@ -1,6 +1,6 @@
-import { traceValidation } from "../trace.js";
+import { calendarSlot, trace, traceValidation } from "../trace.js";
 import { RecipeCatalog } from "../generation/identity.js";
-import { diagnostics } from "./diagnostics.js";
+import { diagnostics, repairOutcome } from "./diagnostics.js";
 import { z } from "zod";
 import {
   digest,
@@ -11,6 +11,7 @@ import {
   type Runtime,
   type Meal,
   type Issue,
+  type RepairHistory,
   type Model,
 } from "../contracts/index.js";
 import { localMidnight } from "../policy/index.js";
@@ -215,7 +216,9 @@ export async function run(
     const notes = await p.planComponents(input, menu);
     let plan = revision(await p.generateRecipes(input, menu, notes));
     let issues = validate(plan);
+    let history: RepairHistory | undefined;
     for (let i = 0; i < 2 && errors(issues); i++) {
+      if (rt.now() >= expiry) throw Error("Shopping cutoff passed");
       console.warn(
         "Planner validation before repair",
         JSON.stringify({
@@ -223,13 +226,28 @@ export async function run(
           issues: diagnostics(plan, issues),
         }),
       );
-      plan = revision(await p.repair(input, plan, issues));
+      const previous = plan;
+      const before = issues;
+      plan = revision(await p.repair(input, plan, issues, history));
       issues = validate(plan);
+      const outcome = repairOutcome(before, issues);
+      history = { previous, stalled: outcome.stalled };
+      const report = {
+        round: i + 1,
+        ...outcome,
+        stalled: outcome.stalled.map(calendarSlot),
+      };
+      trace({ stage: "repair-outcome", ...report });
+      console.info("Planner repair outcome", JSON.stringify(report));
     }
-    if (errors(issues) || rt.now() >= expiry) {
-      const error = Object.assign(new Error("Draft invalid or expired"), {
-        validationIssues: diagnostics(plan, issues),
-      });
+    if (rt.now() >= expiry) throw Error("Shopping cutoff passed");
+    if (errors(issues)) {
+      const error = Object.assign(
+        new Error("Draft invalid after two repair rounds"),
+        {
+          validationIssues: diagnostics(plan, issues),
+        },
+      );
       throw error;
     }
     const next = Review.parse({
@@ -302,7 +320,10 @@ export async function run(
     // The checkpoint has been pushed. Cart work below can still fail.
     if (event.type === "approve") {
       rt.approvalSaved?.({
-        start, planId: plan.id, revision: plan.revision, digest: digest(plan),
+        start,
+        planId: plan.id,
+        revision: plan.revision,
+        digest: digest(plan),
       });
     }
   }

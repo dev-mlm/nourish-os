@@ -2,6 +2,7 @@ import { z } from "zod";
 import {
   Meal,
   type Recipe,
+  type Issue,
   RecipeContent,
   RawLine,
   digest,
@@ -178,11 +179,27 @@ export function assemble(
 
 // For repair, preserve links exactly. Rebuild a broken allocation as independent
 // meals only when both ends are being rewritten, never by guessing quantities.
-export function repairSchedule(
-  meals: Meal[],
-  reset: Set<string>,
-  invalidInputs: Set<string>,
-): Schedule {
+export function repairSchedule(meals: Meal[], errors: Issue[]): Schedule {
+  const reset = new Set<string>();
+  const invalidInputs = new Set<string>();
+  const broken = new Set<string>();
+  for (const issue of errors) {
+    if (issue.code === "prepared_input") invalidInputs.add(issue.path);
+    if (!accounting.has(issue.code) && issue.code !== "excluded") continue;
+    // An accounting error can name both ends of a link. Use its indexed
+    // path to avoid dropping unrelated batches produced by either meal.
+    const parts = issue.path?.split(".");
+    const recipe = parts && meals[Number(parts[1])]?.recipe;
+    const line = recipe?.lines[Number(parts?.[4])];
+    const id =
+      parts?.[3] === "components"
+        ? recipe?.components[Number(parts[4])]?.id
+        : parts?.[3] === "lines" && line?.kind === "PREPARED"
+          ? line.componentId
+          : undefined;
+    if (id) broken.add(id);
+    else for (const slot of issue.slotIds) reset.add(slot);
+  }
   const removed = new Set(
     meals.flatMap(({ slotId, recipe }, i) => {
       if (reset.has(slotId)) return recipe.components.map((c) => c.id);
@@ -190,13 +207,18 @@ export function repairSchedule(
       // Release only the affected component and its downstream portions.
       const invalidNames = new Set(
         recipe.lines.flatMap((line, j) =>
-          line.kind !== "PREPARED" && invalidInputs.has(`meals.${i}.recipe.lines.${j}`)
+          line.kind !== "PREPARED" &&
+          invalidInputs.has(`meals.${i}.recipe.lines.${j}`)
             ? [key(line.name)]
             : [],
         ),
       );
       return recipe.components
-        .filter((c) => c.rawNames.some((name) => invalidNames.has(key(name))))
+        .filter(
+          (c) =>
+            broken.has(c.id) ||
+            c.rawNames.some((name) => invalidNames.has(key(name))),
+        )
         .map((c) => c.id);
     }),
   );
@@ -210,6 +232,7 @@ export function repairSchedule(
       const prepared = recipe.lines.filter(
         (l): l is Prepared =>
           l.kind === "PREPARED" &&
+          !broken.has(l.componentId) &&
           !removed.has(l.componentId) &&
           (!reset.has(slotId) ||
             meals.some((m) =>
@@ -222,6 +245,10 @@ export function repairSchedule(
 }
 
 export const guidance: Record<string, string> = {
+  cooldown:
+    "Replace the dish with a new title and different ingredients or method. Avoid all recent titles and signatures. Renaming or resizing is insufficient.",
+  dinner:
+    "Replace the later dinner with a distinct dish. Check titles, ingredients and methods against all other dinners, including replacements in this batch.",
   calories:
     "Adjust portion sizes and measured raw quantities to meet the per-person kcal target. Never report the household total.",
   "nutrition-target":

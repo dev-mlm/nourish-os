@@ -398,3 +398,21 @@ test("unknown favorites stop after two metered attempts with safe diagnostics", 
   assert.doesNotMatch(raw + JSON.stringify(logs), /private-forged-id/);
   assert.equal(files[state], undefined);
 });
+
+test("unresolved menu collisions stop before components with no third attempt", async () => {
+  const { outputs, calls, files, act } = household();
+  outputs.menu = structuredClone(outputs.menu);
+  outputs.menu.menu[2].title = outputs.menu.menu[0].title;
+  await assert.rejects(act("run-now"), /Menu repeats/);
+  assert.deepEqual(calls.map((c) => c.purpose), ["menu", "menu"]);
+  assert.equal(files[state], undefined);
+});
+
+test("an expired review window stops repair before another paid call", async () => {
+  const { outputs, calls, rt, act } = household();
+  outputs.recipes.meals[2].recipe.lines[0].display = "cooked rice";
+  rt.now = () => new Date(calls.some((c) => c.purpose === "recipes")
+    ? "2026-01-04T12:00:00Z" : week.trigger);
+  await assert.rejects(act("tick"), /Shopping cutoff passed/);
+  assert.ok(!calls.some((c) => c.purpose === "repair"));
+});

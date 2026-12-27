@@ -1,12 +1,7 @@
 import type { Config, Recipe } from "../contracts/index.js";
 
-export const normal = (value: string) =>
-  value
-    .normalize("NFKD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
-    .trim();
+import { normal } from "../normalize.js";
+export { normal };
 
 // Chilled alone can describe a retail product (e.g. yogurt). The ingredient
 // and its state can appear in separate fields, such as rice and "4 cups, chilled".

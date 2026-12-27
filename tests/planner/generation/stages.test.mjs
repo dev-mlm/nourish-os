@@ -484,3 +484,73 @@ test("repair can remove an invalid fixed batch input and its downstream portion"
   assert.deepEqual(result[0].recipe.lines, dinner.lines);
   assert.deepEqual(result[1].recipe.lines, lunch.lines);
 });
+
+test("menu retry replaces recent and duplicate titles while locking unaffected slots", async () => {
+  const bad = structuredClone(menu);
+  bad[2].title = "Café-rice";
+  bad[3].title = bad[0].title;
+  const corrected = structuredClone(menu);
+  corrected[0].title = "Unrequested change";
+  const { input, calls } = setup({ menu: bad }, { menu: corrected });
+  input.context.history = [{ title: "Cafe Rice", start: "2025-12-29", recipeId: "old", key: "old" }];
+  assert.deepEqual(await generateMenu(input), menu);
+  assert.deepEqual(calls[1].input.correction.conflicts, [
+    { slotId: menu[2].slotId, reason: "cooldown", title: "Cafe Rice" },
+    { slotId: menu[3].slotId, reason: "dinner", title: menu[0].title, earlierSlot: target },
+  ]);
+  assert.equal(calls[1].input.fixed.length, menu.length - 2);
+});
+
+test("a favorite bypasses history but cannot appear at two dinners", async () => {
+  const chosen = structuredClone(menu);
+  const saved = favorite.favorites[0];
+  chosen[2].favoriteId = saved.id;
+  const { input, calls } = setup({ menu: chosen });
+  input.context.favorites = [saved];
+  input.context.history = [{ title: saved.title, start: "2025-12-29", recipeId: saved.id, key: "old" }];
+  await generateMenu(input);
+  assert.equal(calls.length, 1);
+  chosen[3].favoriteId = saved.id;
+  const duplicate = setup({ menu: chosen }, { menu: chosen });
+  duplicate.input.context = input.context;
+  await assert.rejects(generateMenu(duplicate.input), /Menu repeats/);
+  assert.equal(duplicate.calls.length, 2);
+});
+
+test("repair across the batch boundary preserves a valid producer and its portion", async () => {
+  const rows = Array.from({ length: 11 }, (_, i) => ({
+    ...plan.meals[2], slotId: "early-" + i,
+  })).concat(plan.meals.slice(0, 2));
+  const full = { ...plan, meals: rows, week: { ...week, slots: rows.map(({slotId}, i) =>
+    ({ ...week.slots[i === 12 ? 1 : 0], id: slotId })) } };
+  const first = drafts(rows.slice(0, 12));
+  first[11].recipe.title = "Herb chicken";
+  const { input, calls } = setup({ meals: first }, { meals: drafts(rows.slice(12)) });
+  input.week = full.week;
+  const result = await repair(input, full, rows.slice(0, 12).map(({slotId}) =>
+    ({ severity: "error", code: "cooldown", slotIds: [slotId], scope: "menu" })));
+  assert.equal(calls[1].input.referenceOnly.at(-1).title, "Herb chicken");
+  assert.equal(calls[1].input.allocations[0].prepared[0].amount, 220);
+  assert.deepEqual(result[11].recipe.components, rows[11].recipe.components);
+  assert.equal(result[12].recipe.lines[0].componentId, result[11].recipe.components[0].id);
+  assert.notEqual(result[11].recipe.id, rows[11].recipe.id);
+});
+
+test("an overdrawn link releases only the affected batch", async () => {
+  const bad = structuredClone(plan);
+  const [producer, lunch] = bad.meals.map((m) => m.recipe);
+  const extra = { ...producer.components[0], id: "second", name: "beans", rawNames: ["beans"] };
+  producer.components.push(extra);
+  producer.lines.push({ ...producer.lines[0], name: "beans" });
+  lunch.lines.push({ ...lunch.lines[0], componentId: extra.id });
+  lunch.lines[0].amount = 999;
+  const { input, calls } = setup({ meals: drafts(bad.meals.slice(0, 2)) });
+  const result = await repair(input, bad, [{
+    code: "overdrawn", path: "meals.1.recipe.lines.0", severity: "error",
+    scope: "components", slotIds: [target, menu[1].slotId],
+  }]);
+  assert.deepEqual(calls[0].input.allocations[0].components, [extra]);
+  assert.deepEqual(result[0].recipe.components, [extra]);
+  assert.deepEqual(result[1].recipe.lines.filter((l) => l.kind === "PREPARED")
+    .map((l) => l.componentId), ["second"]);
+});

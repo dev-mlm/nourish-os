@@ -127,6 +127,7 @@ export function repeatedRepairs(
   meals: Meal[],
   targets: string[],
   errors: Issue[],
+  stalled = new Set<string>(),
 ) {
   const entries = new Map(meals.map((m) => [m.slotId, m.recipe]));
   const first = new Map<string, string>();
@@ -151,10 +152,12 @@ export function repeatedRepairs(
       slot.meal,
       slot.calories,
       recipe,
+      stalled.has(slot.id),
       issues.map((i) => [
         i.code,
         i.scope,
         i.message,
+        i.conflicts ?? [],
         i.path?.replace(/^meals\.\d+\./, ""),
       ]),
     ]);

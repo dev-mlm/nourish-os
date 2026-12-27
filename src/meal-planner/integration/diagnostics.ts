@@ -5,8 +5,13 @@ import { safeTool } from "../validation/checks.js";
 export function diagnostics(plan: Plan, issues: Issue[]) {
   return issues
     .filter((i) => i.severity === "error")
-    .map(({ code, path, scope, severity, slotIds, message }) => {
+    .map(({ code, path, scope, severity, slotIds, message, conflicts }) => {
       const fields = { code, path, scope, severity, slotIds };
+      if (conflicts?.length)
+        return {
+          ...fields,
+          matches: [...new Set(conflicts.map((c) => c.field))],
+        };
       const parts = path.split(".");
       const recipe = plan.meals[Number(parts[1])]?.recipe;
       const index = Number(parts[4]);
@@ -77,4 +82,33 @@ export function diagnostics(plan: Plan, issues: Issue[]) {
       }
       return fields;
     });
+}
+
+// Count each blocking rule once per slot. A change of rule can still leave
+// the same slot unusable (e.g. cooking at lunch becomes a prepared purchase).
+export function repairOutcome(before: Issue[], after: Issue[]) {
+  function blocking(issues: Issue[]) {
+    const rules = new Set<string>();
+    const slots = new Set<string>();
+    for (const issue of issues) {
+      if (issue.severity !== "error") continue;
+      if (!issue.slotIds.length) rules.add(issue.code);
+      for (const id of issue.slotIds) {
+        slots.add(id);
+        rules.add(id + ":" + issue.code);
+      }
+    }
+    return { rules, slots };
+  }
+  const old = blocking(before);
+  const next = blocking(after);
+  const persistent = [...old.rules].filter((rule) =>
+    next.rules.has(rule),
+  ).length;
+  return {
+    persistent,
+    cleared: old.rules.size - persistent,
+    introduced: next.rules.size - persistent,
+    stalled: [...next.slots].filter((id) => old.slots.has(id)),
+  };
 }

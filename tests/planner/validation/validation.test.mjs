@@ -1,3 +1,4 @@
+import { similarityKey } from "../../../src/meal-planner/memory/index.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { plan, context, config, week } from "../fixtures/index.mjs";
@@ -282,4 +283,26 @@ test("ordinary retail products and cooking from dry ingredients remain valid", (
       r.steps = ["Prepare the ingredients and serve."];
     }).errors, []);
   }
+});
+
+test("history and dinner conflicts retain all reasons and target only the later dinner", () => {
+  const { issues } = check((recipes, checks, p) => {
+    checks.similarityKey = similarityKey;
+    const r = recipes[2];
+    const old = { start: "2025-12-29", recipeId: "old", title: "Older", key: "old" };
+    checks.context.history.push(
+      { ...old, recipeId: r.id },
+      { ...old, title: r.title.toUpperCase() },
+      { ...old, key: similarityKey(r) },
+    );
+    checks.context.favorites.push({ ...r, calories: r.calories + 1 });
+    p.meals[3].recipe = r;
+  });
+  assert.deepEqual(issues.find((i) => i.code === "cooldown").conflicts, [
+    { field: "id", source: 0 }, { field: "title", source: 1 }, { field: "key", source: 2 },
+  ]);
+  const duplicate = issues.find((i) => i.code === "dinner");
+  assert.deepEqual(duplicate.slotIds, [week.slots[3].id]);
+  assert.deepEqual(duplicate.conflicts, ["id", "title", "key"].map((field) =>
+    ({ field, source: week.slots[2].id })));
 });

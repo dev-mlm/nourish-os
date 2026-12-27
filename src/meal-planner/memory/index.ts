@@ -8,14 +8,7 @@ import {
   type Recipe,
 } from "../contracts/index.js";
 
-function normalize(text: string) {
-  return text
-    .normalize("NFKD")
-    .toLowerCase()
-    .replace(/\p{M}/gu, "")
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
-    .trim();
-}
+import { normal as normalize } from "../normalize.js";
 
 // This is evidence of similarity, not identity. Component IDs are local to
 // producers and prepared display strings may contain changing quantities.

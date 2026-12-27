@@ -13,6 +13,26 @@ type Event =
       preferredUnit: string;
       packageUnit?: string;
     }
+  | { stage: "menu-conflict"; conflicts: { slot: string; reason: string }[] }
+  | {
+      stage: "repair-batch";
+      round: number;
+      batch: number;
+      slots: {
+        slot: string;
+        action: string;
+        rules: string[];
+        fields: string[];
+      }[];
+    }
+  | {
+      stage: "repair-outcome";
+      round: number;
+      persistent: number;
+      cleared: number;
+      introduced: number;
+      stalled: string[];
+    }
   | { stage: "attempt"; purpose: Purpose; batch: number; attempt: number }
   | { stage: "allocation"; reason: string; slot: string }
   | {
@@ -94,7 +114,8 @@ const known = new Set([
   "Weekly API cap exhausted",
   "Existing plan protected",
   "Shopping cutoff passed",
-  "Draft invalid or expired",
+  "Draft invalid after two repair rounds",
+  "Menu repeats a recent meal or dinner",
   "Invalid ingredient allocation",
   "Incomplete, duplicate or unexpected slot response",
   "Conflicting recipe version",

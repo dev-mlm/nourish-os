@@ -61,9 +61,11 @@ export const validatePlan: Ports["validatePlan"] = (
     slotIds: string[],
     scope: Issue["scope"] = "recipes",
     warn = false,
+    conflicts?: Issue["conflicts"],
   ) {
     issues.push({
       code,
+      ...(conflicts?.length ? { conflicts } : {}),
       path,
       message: message.slice(0, 1000),
       slotIds,
@@ -95,7 +97,7 @@ export const validatePlan: Ports["validatePlan"] = (
   }
   const batches = new Map<string, Batch>();
   const versions = new Map<string, string>();
-  const dinnerIds = new Set<string>();
+  const dinnerIds = new Map<string, string>();
   const kinds = new Map<string, string>();
   const staples = config.staples.map(normal);
   let cost = 0,
@@ -126,35 +128,46 @@ export const validatePlan: Ports["validatePlan"] = (
       );
     versions.set(version, digest(r));
     const key = similarityKey(r);
+    const values = { id: r.id, title: normal(r.title), key };
+    const fields = ["id", "title", "key"] as const;
     if (slot.meal === "dinner") {
-      const identifiers = [
-        "id:" + r.id,
-        "title:" + normal(r.title),
-        "key:" + key,
-      ];
-      if (identifiers.some((id) => dinnerIds.has(id)))
+      const duplicates: NonNullable<Issue["conflicts"]> = [];
+      for (const field of fields) {
+        const token = field + ":" + values[field];
+        const source = dinnerIds.get(token);
+        if (source) duplicates.push({ field, source });
+        else dinnerIds.set(token, slotId);
+      }
+      if (duplicates.length)
         add(
           "dinner",
           base + "title",
           "Dinners must be distinct.",
           [slotId],
           "menu",
+          false,
+          duplicates,
         );
-      identifiers.forEach((id) => dinnerIds.add(id));
     }
-    const recent = context.history.find(
-      (h) =>
-        h.recipeId === r.id ||
-        h.key === key ||
-        normal(h.title) === normal(r.title),
-    );
-    if (recent && !context.favorites.some((f) => digest(f) === digest(r)))
+    const matches: NonNullable<Issue["conflicts"]> = [];
+    context.history.forEach((h, source) => {
+      const prior = { id: h.recipeId, title: normal(h.title), key: h.key };
+      for (const field of fields)
+        if (prior[field] === values[field]) matches.push({ field, source });
+    });
+    if (
+      matches.length &&
+      !context.favorites.some((f) => digest(f) === digest(r))
+    )
       add(
         "cooldown",
         base + "id",
-        "Similar meal in week of " + recent.start,
+        "Similar meal in week of " +
+          context.history[Number(matches[0].source)].start,
         [slotId],
         "menu",
+        false,
+        matches,
       );
     if (r.people !== config.people || r.servings < r.people)
       add(
