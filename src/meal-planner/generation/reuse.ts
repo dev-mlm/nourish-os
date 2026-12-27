@@ -178,11 +178,27 @@ export function assemble(
 
 // For repair, preserve links exactly. Rebuild a broken allocation as independent
 // meals only when both ends are being rewritten, never by guessing quantities.
-export function repairSchedule(meals: Meal[], reset: Set<string>): Schedule {
+export function repairSchedule(
+  meals: Meal[],
+  reset: Set<string>,
+  invalidInputs: Set<string>,
+): Schedule {
   const removed = new Set(
-    meals
-      .filter((m) => reset.has(m.slotId))
-      .flatMap((m) => m.recipe.components.map((c) => c.id)),
+    meals.flatMap(({ slotId, recipe }, i) => {
+      if (reset.has(slotId)) return recipe.components.map((c) => c.id);
+      // A fixed batch would reinsert its invalid input on every repair.
+      // Release only the affected component and its downstream portions.
+      const invalidNames = new Set(
+        recipe.lines.flatMap((line, j) =>
+          line.kind !== "PREPARED" && invalidInputs.has(`meals.${i}.recipe.lines.${j}`)
+            ? [key(line.name)]
+            : [],
+        ),
+      );
+      return recipe.components
+        .filter((c) => c.rawNames.some((name) => invalidNames.has(key(name))))
+        .map((c) => c.id);
+    }),
   );
   return new Map(
     meals.map(({ slotId, recipe }) => {
@@ -216,6 +232,8 @@ export const guidance: Record<string, string> = {
     "Rewrite as cold assembly from ready-to-eat ingredients, without any cooking.",
   reheat: "Use cold assembly without heating.",
   assembly: "Provide concise ready-to-eat lunch assembly instructions.",
+  prepared_input:
+    "Remove the prepared shopping line. Use an existing supplied allocation, or measure raw inputs and add cooking and cooling steps where allowed. For lunch without a matching allocation choose a different cold assembly. Never invent links or just rename quantities. Update units, timing and nutrition.",
   classification: "Use PANTRY only for configured staples.",
   excluded:
     "Replace excluded ingredients throughout all lines and instructions.",

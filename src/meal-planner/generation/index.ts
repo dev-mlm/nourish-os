@@ -42,6 +42,8 @@ Vary cuisine when random, support goals and requested cuisines. Distinct dinners
 Repeat breakfasts and snacks deliberately. Avoid recent recipes and near duplicates except exact
 favorites compatible with current constraints. Lunch is premade or cold assembly only, with optional
 microwave reheating only if enabled and available. No dedicated prep unless enabled.
+Plan cold lunches alongside the previous dinner. For cooked grains or proteins,
+choose a compatible next-day reservation or a lunch that needs no cooking.
 Share raw ingredients across meals, use realistic packages and minimize waste.
 For each ingredient use the same purchase unit throughout the week, including allocations,
 fixed meals and replacements. For example, use OZ for carrots throughout instead of mixing
@@ -61,7 +63,13 @@ in order, measured household inputs and display measures, exact equipment names,
 minutes, servings including extras, people eating now, and estimated kcal per person eaten now
 (nutritionSource "model estimate"). Include lunch assembly. Use PANTRY exactly for config.staples.
 Use PURCHASE for all other raw inputs with consistent names, canonical retail units, dietary tags
-and precise amounts before retail rounding. Ordinary meals have no components. Cooking something for this meal never creates a reservation.
+and precise amounts before retail rounding. Both name and display must describe the input
+as bought, never a cooked, chilled,
+leftover or reserved portion. For example, list 150 g dry rice and give cooking
+steps, not 4 cups cooked rice. Include cooling in elapsed time when needed.
+Use supplied PREPARED portions for earlier cooking. Without one, change a lunch
+that needs cooked ingredients. Never relabel cooked quantities as raw.
+Cooking only for this meal needs no reservation.
 A producer cannot consume its own reservation. Only the following calendar day can use it.
 The planner assigns recipe identities and versions. Never edit a favorite in place.
 `;
@@ -286,9 +294,11 @@ export const planComponents: Ports["planComponents"] = async (input, menu) => {
       "components",
       `
 Coordinate the menu. Give instructions per slot for package use, freshness, shared raw amounts and waste reduction.
-Use reservations: [] by default, including for normal cooking, snacks, shared shopping and
-ingredients used the same day. Reserve only genuinely extra cooked portions needed by a
-specific slot the next calendar day. Choose only from eligibleConsumers[producerSlotId]. Each producer lists a unique batch ID, name, total
+Look for next-day lunches needing cooked grains or proteins. Reserve matching extra
+portions during a compatible dinner, even when dedicated prep sessions are disabled.
+Include cooking, portioning, cooling and storage in producer instructions. Use raw
+inputs and raw measures for the batch. Use reservations: [] for independent meals,
+shared shopping and same-day cooking. Choose only from eligibleConsumers[producerSlotId]. Each producer lists a unique batch ID, name, total
 cooked yield and unit, all measured raw inputs for the entire batch, and next-day consumers
 with amounts in the cooked unit. Total consumption must fit the yield. Never allocate a raw
 ingredient twice. Do not create a reservation for the portion eaten at the producer.
@@ -530,7 +540,10 @@ export const repair: Ports["repair"] = async (input, plan, issues) => {
       .filter((i) => accounting.has(i.code) || i.code === "excluded")
       .flatMap((i) => i.slotIds),
   );
-  const schedule = repairSchedule(plan.meals, reset);
+  const invalidInputs = new Set(
+    errors.filter((i) => i.code === "prepared_input").map((i) => i.path),
+  );
+  const schedule = repairSchedule(plan.meals, reset, invalidInputs);
   const book = catalog(input, plan.meals);
   let meals = plan.meals;
   for (let i = 0; i < ids.length; i += 12) {
